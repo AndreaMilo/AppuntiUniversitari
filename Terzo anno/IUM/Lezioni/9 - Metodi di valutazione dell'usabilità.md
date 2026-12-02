@@ -14,7 +14,7 @@ Nel sistema ci sono anche problemi che non vengono segnalati né dalle ispezioni
 Si rilasceranno nuove versioni del prodotto se si noteranno alcuni problemi.
 ## Stili di valutazione
 La valutazione di un sistema può aver luogo in ambienti differenti:
-- laboratori di usabilità, essi dispongono di attrezzature non tipiche degli ambienti di lavoro classici, come computer potenti ad esempio. Nei laboratori il contesto viene manipolato al fine di trovare più problemi possibili
+- laboratori di usabilità, essi dispongono di attrezzature non tipiche degli ambienti di lavoro classici, come computer potenti ad esempio. Nei laboratori il contesto viene manipolato al fine di trovare più problemi possibili, simulando 
 - ambiente di lavoro in cui gli utenti reali utilizzeranno il sistema
   
 La valutazione può essere effettuata da **esperti** o da l'unione di **utenti reali**
