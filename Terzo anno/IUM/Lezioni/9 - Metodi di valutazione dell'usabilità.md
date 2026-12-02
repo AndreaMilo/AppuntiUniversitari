@@ -95,3 +95,7 @@ Per garantire risultati attendibili e ridurre la soggettività, la valutazione e
 
 Nella **fase di progettazione** si costituisce innanzitutto il team di valutazione e si definiscono i compiti (task) specifici che ogni ispettore dovrà eseguire sul sistema. Si passa poi alla **fase di esecuzione**, nella quale ciascun membro del team svolge i compiti **in modo rigorosamente individuale**: lavorare separatamente permette di far emergere criticità diverse sul sistema o sul prototipo, che ogni ispettore annota nella propria tabella di valutazione. Infine, nella **fase di analisi dei problemi**, il team si riunisce per discutere e confrontare i difetti rilevati singolarmente. L'esito di questo confronto è la stesura di una tabella di valutazione finale, contenente l'elenco consolidato dei problemi unici di usabilità, ognuno corredato dal rispettivo **grado di severità**.
 ### Rivisitazione delle eurisitche di Giorgio Brajnik
+Proprio per ovviare al limite della genericità delle euristiche originali di Nielsen, Giorgio Brajnik ha proposto una versione rivista e leggermente annotata dei principi. L'idea alla base di questa revisione è affiancare a ogni euristica un insieme di **domande concrete e specifiche** che aiutino l'ispettore a condurre un'analisi più approfondita e meno dispersiva, ferma restando la necessità per il valutatore di integrare l'elenco con ulteriori domande pertinenti al contesto.
+![[Pasted image 20261202163502.png]]
+#### Esempio
+![[Pasted image 20261202163531.png]]
