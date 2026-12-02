@@ -67,4 +67,10 @@ Dopo di che l'esperto controlla che ciò che di grafico presenta lo schermo, sia
 Il termine _discount_ ("scontato / economico") introdotto da Nielsen nel 1993 indica che è un metodo **veloce e poco costoso** rispetto ai test di laboratorio con utenti reali. Nonostante il costo ridotto, riesce a individuare una grande quantità di problemi, garantendo un **ottimo rapporto costi-benefici**..
 
 ![[Pasted image 20261202161723.png]]
-Questo grafico riassume uno studio conseguito da Nielsen nel 1993 a
+Questo grafico riassume uno studio conseguito da Nielsen nel 1993 assieme a Landauer, lo studio si chiama ****Persone diverse trovano problemi diversi***. Ovvero ogni esperto nota alcuni diffetti e se ne lascia sfugire però altri, che troveranno altre persone e così via:
+- L'asse $x$ rappresenta il numero di valutatori indipendenti che analizzano la stessa interfaccia.
+- L'asse delle$y$ rappresenta la percentuale totale dei problemi scoperti.
+
+Analizzando la funzione scopriamo che:
+- **Circa 5 valutatori (il punto ottimale):** la curva sale rapidamente e si arriva a scoprire intorno al **75%** dei problemi.
+- **Da 10 a 15 valutatori:** la curva si appiattisce quasi del tutto; raddoppiare o triplicare gli esperti fa salire molto i costi ma porta a scoprire pochissimi errori nuovi (la maggior parte saranno doppioni già trovati dai primi 5).
