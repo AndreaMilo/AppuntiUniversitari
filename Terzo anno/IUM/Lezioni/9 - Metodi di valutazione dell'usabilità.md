@@ -82,4 +82,11 @@ L'origine del problema risiedeva nel funzionamento del software utilizzato (Orac
 
 Analizzando l'accaduto con la logica di una tabella di ispezione euristica, il difetto si colloca nella **schermata di pagamento**, dove l'importo effettivo in uscita non risultava evidente perché dipendeva da più impostazioni separate e poco autoesplicative. I principi violati sono due: la **prevenzione degli errori** e la **visibilità dello stato del sistema**. Una possibile soluzione progettuale sarebbe stata mostrare un riepilogo esplicito della somma reale in uscita, accompagnato da una conferma rafforzata in presenza di importi fuori scala. Le prime ricostruzioni tendevano a liquidare l'episodio come un semplice "errore umano", la valutazione di usabilità non cerca la colpa nella persona, ma indaga i difetti strutturali nel progetto dell'interfaccia.
 #### Grado di severità
+Quando si conduce una valutazione euristica, bisogna ricordare che il giudizio di un singolo esperto resta pur sempre un'opinione individuale e va trattato come tale. Il vero punto di forza del metodo emerge quando si combinano le analisi di 3–5 valutatori in un unico elenco più ampio, eliminando i duplicati. Una volta uniti i risultati, a ciascun valutatore viene chiesto di assegnare un punteggio a ogni problema presente nella lista, valutando sia le criticità scoperte personalmente sia quelle segnalate dai collegh
 
+Per questa operazione si adotta generalmente una **scala a 5 punti**, in cui il valore **0** indica che l'esperto non ritiene si tratti di un problema, mentre il valore **4** identifica una vera e propria "catastrofe di usabilità", lasciando ai punteggi intermedi i difetti di gravità minore. Calcolando la media dei voti ricevuti da ciascun problema si riesce a individuare quali sono le criticità più urgenti. Se tutti i valutatori concordano sul fatto che un difetto sia una catastrofe, quell'intervento andrà immediatamente in cima alla lista delle correzioni; gli errori classificati più in basso potranno invece essere risolti gradualmente.
+### Limiti del metodo
+Per quanto economico e rapido, la valutazione euristica presente 3 incovegnenti:
+- **Fortemente dipendente dall'esperienza del valutatore**
+- **Genericità delle euristiche**: come detto prima le epsressioni euristiche sono troppo generiche
+- **Terminologio poco rigorosa**
