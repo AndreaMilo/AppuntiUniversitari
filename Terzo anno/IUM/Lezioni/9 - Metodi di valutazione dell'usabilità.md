@@ -74,3 +74,4 @@ Questo grafico riassume uno studio conseguito da Nielsen nel 1993 assieme a Land
 Analizzando la funzione scopriamo che:
 - **Circa 5 valutatori (il punto ottimale):** la curva sale rapidamente e si arriva a scoprire intorno al **75%** dei problemi.
 - **Da 10 a 15 valutatori:** la curva si appiattisce quasi del tutto; raddoppiare o triplicare gli esperti fa salire molto i costi ma porta a scoprire pochissimi errori nuovi (la maggior parte saranno doppioni già trovati dai primi 5).
+### Caso Citibank 
