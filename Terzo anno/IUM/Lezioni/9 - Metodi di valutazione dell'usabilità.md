@@ -75,3 +75,11 @@ Analizzando la funzione scopriamo che:
 - **Circa 5 valutatori (il punto ottimale):** la curva sale rapidamente e si arriva a scoprire intorno al **75%** dei problemi.
 - **Da 10 a 15 valutatori:** la curva si appiattisce quasi del tutto; raddoppiare o triplicare gli esperti fa salire molto i costi ma porta a scoprire pochissimi errori nuovi (la maggior parte saranno doppioni già trovati dai primi 5).
 ### Caso Citibank 
+Per comprendere l'impatto concreto di una cattiva progettazione dell'interfaccia, si può analizzare il celebre incidente che ha coinvolto Citibank nell'agosto del 2020. La banca avrebbe dovuto accreditare ai creditori della società Revlon circa 7,8 milioni di dollari di soli interessi, ma per sbaglio finì per trasferire quasi 900 milioni di dollari, versando cioè l'intero capitale del prestito.
+
+(le fortune tutte agli altri)
+L'origine del problema risiedeva nel funzionamento del software utilizzato (Oracle Flexcube): per impedire il pagamento del capitale non bastava una singola opzione chiara, ma era necessario compilare più campi distinti, e l'operatore ne aveva impostato correttamente soltanto uno. La gravità della situazione è dimostrata dal fatto che nemmeno la procedura di controllo "a sei occhi", basata sulla verifica da parte di tre persone diverse, riuscì a individuare l'anomalia prima che il caso finisse in tribunale.
+
+Analizzando l'accaduto con la logica di una tabella di ispezione euristica, il difetto si colloca nella **schermata di pagamento**, dove l'importo effettivo in uscita non risultava evidente perché dipendeva da più impostazioni separate e poco autoesplicative. I principi violati sono due: la **prevenzione degli errori** e la **visibilità dello stato del sistema**. Una possibile soluzione progettuale sarebbe stata mostrare un riepilogo esplicito della somma reale in uscita, accompagnato da una conferma rafforzata in presenza di importi fuori scala. Le prime ricostruzioni tendevano a liquidare l'episodio come un semplice "errore umano", la valutazione di usabilità non cerca la colpa nella persona, ma indaga i difetti strutturali nel progetto dell'interfaccia.
+#### Grado di severità
+
