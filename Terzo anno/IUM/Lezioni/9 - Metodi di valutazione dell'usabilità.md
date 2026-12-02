@@ -44,4 +44,18 @@ A loro volta i metodi user-based sono divisibili in 3 classificazioni:
 	  - **Focus di gruppo**: Sono discussioni moderate da parte di un esperto di Human-Computer Interaction. 
 - #### Sperimentali
 ### Valutazioni basate sulle euristiche
-Il sistema viene analizzato verificandone delle conformità dogmatiche definite regole d'oro, per questo **euristiche**,
+Il sistema viene analizzato verificandone delle conformità dogmatiche definite regole d'oro, per questo **euristiche**, quindi generalmente accettate.
+Le euristiche possono essere differenti tra loro e più o meno dettagliate, ma principalmente si preferisce usare euristiche costituite da principi brevi e molto generali che linee guida troppo dettagliate.
+#### Euristiche nelle app odierne
+Le euristiche di Nielsen, viste nelle varie lezioni precedenti, sono differenti dalle euristiche che si usano nei giorni odierni nelle applicazioni, di fatto sono le seguenti 10:
+1. **Visibilità dello stato**: tracciamento in tempo reale
+2. **Corrispondenza col mondo reale**: portafolgio digitale disegnato con le carte come tessere fisiche
+3. **Libertà e controllo**: modificare o eliminare un mezzaggio appena inviato
+4. **Consistenza e standard**: gesti di navigazione coerenti con le linee guide di iOS e Android
+5. **Prevenzione degli errori**: il riepilogo prima di un bonifico istantaneo
+6. **Riconoscere, non ricordare**: ricerche recenti nelle mappe
+7. **Flessibilità ed efficienza**: scorciatoie e command palette come il Ctrl-K
+8. **Design minimalista**: Banner dei cookie, pop-up delle newsletter e chat che comprono parzialmente il contenuto appena si apre una pagina
+9. **Messaggi di errore**: Pagamento non riuscito
+10. **Guida e documentazione** Suggerimenti contestuali al primo utilizzo di una funzione e non scaricare l'intero manuale
+![[Pasted image 20261202160550.png]]
