@@ -1,3 +1,5 @@
+# Gestione degli errori
+
 Nell'interazione con un sistema informatico, anche l'utente più esperto finisce inevitabilmente per sbagliare. Per capire bene cosa si intende per errore e come affrontarlo, lo standard **ISO 9241-110** definisce **error-tolerant** quei sistemi che permettono all'utente di raggiungere gli obiettivi desiderati nonostante gli errori compiuti, con il minimo sforzo correttivo (o addirittura senza dover intervenire).
 
 Per classificare l'errore umano dal punto di vista psicologico e operativo, invece, si fa riferimento allo psicologo **James Reason** (*Human Error*, 1990), che dà questa definizione di errore:
