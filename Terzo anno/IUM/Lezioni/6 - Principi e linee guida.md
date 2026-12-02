@@ -1,5 +1,3 @@
-# Principi e linee guida
-
 Nel mondo dell'usabilità le indicazioni progettuali si distinguono lungo due dimensioni:
 - **Generalità**: indica quanto un'indicazione sia ampia e applicabile quasi in ogni situazione (da bassa ad alta generalità).
 - **Coercitività**: indica il grado di vincolo, cioè se le indicazioni sono seguite a discrezione del progettista (bassa coercitività) oppure se sono obbligatorie (alta coercitività).

@@ -1,5 +1,3 @@
-# Ingegneria dell'Usabilità e Human-Centred Design (HCD)
-
 ## Progettare vs realizzare
 > [!info] Definizione di Progettare e Realizzare
 > Prima di costruire qualsiasi sistema informatico, è fondamentale distinguere due concetti base:

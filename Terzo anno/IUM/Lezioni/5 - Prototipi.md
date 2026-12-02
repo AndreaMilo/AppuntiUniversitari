@@ -1,5 +1,3 @@
-# Prototipi
-
 Per avviare un progetto è necessario partire da un'idea chiara e ben consolidata, così da individuare le soluzioni progettuali migliori per la sua implementazione.
 Le fasi principali per trasformare l'idea in un sistema concreto sono:
 - **Comprendere il contesto d'uso**, gli utenti e i loro compiti, analizzando i casi d'uso e i sistemi già esistenti

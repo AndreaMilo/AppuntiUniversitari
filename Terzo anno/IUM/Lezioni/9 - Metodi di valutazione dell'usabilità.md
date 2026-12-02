@@ -1,5 +1,3 @@
-# Metodi di valutazione dell'usabilità
-
 I questionari permettono di raccogliere dati sia nella fase di valutazione sia per la raccolta di feedback, mentre le interviste sono un metodo per dialogare con l'utente e ottenere una sua valutazione diretta. La tecnica del focus group (intervista di gruppo) serve invece a discutere insieme a più utenti per confrontare opinioni e punti di vista sul sistema, mentre con l'osservazione (nei test d'uso) si guarda l'utente mentre interagisce col prototipo per comprendere, osservare e valutare quali problemi affronta e capire come migliorare il sistema per evitare quelle criticità.
 
 Queste tecniche sono definite **tecniche user-based**: le proprietà dell'usabilità vengono valutate osservando come il sistema, o un prototipo del sistema, viene utilizzato da utenti reali (o da loro rappresentanti) che svolgono compiti veri.

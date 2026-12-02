@@ -1,5 +1,3 @@
-# Interaction Design
-
 ## Obiettivi della grafica e comunicazione visiva
 ![[Pasted image 20261124134719.png]]
 
