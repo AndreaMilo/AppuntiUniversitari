@@ -98,5 +98,4 @@ Proprio per ovviare al limite della genericità delle euristiche originali di Ni
 ![[Pasted image 20261202163502.png]]
 #### Esempio
 ![[Pasted image 20261202163531.png]]
-
 Nell'esempio sopra, per verificare concretamente la **visibilità dello stato del sistema** su un sito web, Brajnik affianca al principio generale domande pratiche come *"Dove mi trovo?"*, *"La pagina ha un titolo informativo?"*, *"Dove posso andare?"* oppure *"Se la pagina è il risultato della compilazione di una form, è chiaro qual è stato l'esito?"*.
