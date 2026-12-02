@@ -18,3 +18,30 @@ La valutazione di un sistema può aver luogo in ambienti differenti:
 - Ambiente di lavoro in cui gli utenti reali utilizzeranno il sistema. Questi ambienti sono tipici di rumori alti garantendo così una difficoltà maggiore per lo studio e l'osservazione del dominio ma garantiscono anche la possibilità di osservare il sistema usato dagli utenti.
   
 La valutazione può essere effettuata da **esperti** o da l'unione di **utenti reali**.
+Come attuare la scelta del metodo di valutazione viene eseguita tramite una escalation di steps:
+- Progetto vs Implementazione
+- Stile di valutazione
+- Tipo di misure
+- Risorse richieste
+
+[ELENCO DI NON SO COSA SIANO]
+### Ispezioni
+Le ispezioni sono un tipo di stile di valutazione **economico**, sono **soggettivi** poiché basati dall'esperienza del valutatore, per questo sono difficili da stanzrdadizzare.
+Alcuni esempi sono i cognitive walktrough o la valutazione eurisitica.
+### Metodi user-based
+I metodi user-based sono **molto affidabili** ma richiedono una precisione maggiore nella scelta del campione e per questo trovarne uno vermanet valito risulta difficoltoso.
+Sono anche dispendiosi e complessi nell'esecuzione delle loro task nelle fasi successive al training [di cosa?] specialmente la loro breve durata.
+
+A loro volta i metodi user-based sono divisibili in 3 classificazioni:
+- #### Osservazione
+  I metodi basati sull'osservazione a loro volta sono divisi in due sottogruppi:
+	  - **Osservazione diretta**: dei supervisori osservano il lavoro degli utenti alle task da loro stessi assenganti nell'ambiente di lavoro.
+	  - **Thinking aloud**: il supervisore richiede un ragionamento a voce all'utilizzatore del sistema.
+- #### Survey
+  Le tecniche di survey si dividono in 3 concetti:
+	  - **Interviste**: gli sperimentatori trascrivono le esperienze degli utenti e le loro opinioni.
+	  - **Questionari**: Personale anche esterno alle caratteristiche del progetto può richiedere la compilazione di questionari da parte di coloro che hanno usato il sistema per avere risposte specifiche a determinate sistuauzioni.
+	  - **Focus di gruppo**: Sono discussioni moderate da parte di un esperto di Human-Computer Interaction. 
+- #### Sperimentali
+### Valutazioni basate sulle euristiche
+Il sistema viene analizzato verificandone delle conformità dogmatiche definite regole d'oro, per questo **euristiche**,
