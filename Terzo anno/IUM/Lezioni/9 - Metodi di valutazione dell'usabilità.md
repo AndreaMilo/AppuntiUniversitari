@@ -89,4 +89,9 @@ Per questa operazione si adotta generalmente una **scala a 5 punti**, in cui il 
 Per quanto economico e rapido, la valutazione euristica presente 3 incovegnenti:
 - **Fortemente dipendente dall'esperienza del valutatore**
 - **Genericità delle euristiche**: come detto prima le epsressioni euristiche sono troppo generiche
-- **Terminologio poco rigorosa**
+- **Terminologio poco rigorosa**: Il metodo offre un supporto limitato nell'uso di un vocabolario preciso, con il rischio che le segnalazioni prodotte dagli ispettori risultino troppo vaghe e difficili da tradurre in modifiche concrete.
+
+Per garantire risultati attendibili e ridurre la soggettività, la valutazione euristica segue una procedura organizzata in tre fasi distinte.
+
+Nella **fase di progettazione** si costituisce innanzitutto il team di valutazione e si definiscono i compiti (task) specifici che ogni ispettore dovrà eseguire sul sistema. Si passa poi alla **fase di esecuzione**, nella quale ciascun membro del team svolge i compiti **in modo rigorosamente individuale**: lavorare separatamente permette di far emergere criticità diverse sul sistema o sul prototipo, che ogni ispettore annota nella propria tabella di valutazione. Infine, nella **fase di analisi dei problemi**, il team si riunisce per discutere e confrontare i difetti rilevati singolarmente. L'esito di questo confronto è la stesura di una tabella di valutazione finale, contenente l'elenco consolidato dei problemi unici di usabilità, ognuno corredato dal rispettivo **grado di severità**.
+### Rivisitazione delle eurisitche di Giorgio Brajnik
