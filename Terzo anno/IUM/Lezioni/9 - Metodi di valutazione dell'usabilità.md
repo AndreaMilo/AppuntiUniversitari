@@ -59,3 +59,7 @@ Le euristiche di Nielsen, viste nelle varie lezioni precedenti, sono differenti 
 9. **Messaggi di errore**: Pagamento non riuscito
 10. **Guida e documentazione** Suggerimenti contestuali al primo utilizzo di una funzione e non scaricare l'intero manuale
 ![[Pasted image 20261202160550.png]]
+### Ma cos'è la valutazione euristica?
+La valutazione euristica la fanno **esperti di usabilità** che ispezionano l'interfaccia schermata per schermata.
+Generalmente le valutazioni euristiche si fanno tramite **task rappresentativi** conforntanto l'interfaccia con una lista di euristiche tipiche, come quelle di Nielsen.
+Dopo di che l'esperto controlla che ciò che di grafico presenta lo schermo, sia come funziona il sistema all'interazione con gli elementi sullo schermo. Valuta quindi sia l'estetica degli elementi **statici** che la loro **dinamicità**.
