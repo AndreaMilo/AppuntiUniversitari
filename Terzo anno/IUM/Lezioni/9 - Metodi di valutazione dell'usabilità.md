@@ -12,3 +12,9 @@ I test di usabilità sono tecniche user-based, che coinvolgono l'utente che sfru
 
 Nel sistema ci sono anche problemi che non vengono segnalati né dalle ispezioni ne dai test di usabilità, non tutti i problemi sono prevenibili e valutabili, è troppo costoso e oneroso, si osservano le parti più delicate e dove le perplessità sono più visibili.
 Si rilasceranno nuove versioni del prodotto se si noteranno alcuni problemi.
+## Stili di valutazione
+La valutazione di un sistema può aver luogo in ambienti differenti:
+- laboratori di usabilità, essi dispongono di attrezzature non tipiche degli ambienti di lavoro classici, come computer potenti ad esempio. Nei laboratori il contesto viene manipolato al fine di trovare più problemi possibili
+- ambiente di lavoro in cui gli utenti reali utilizzeranno il sistema
+  
+La valutazione può essere effettuata da **esperti** o da l'unione di **utenti reali**
