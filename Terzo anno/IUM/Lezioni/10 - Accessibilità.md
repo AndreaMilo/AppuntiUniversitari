@@ -1,61 +1,57 @@
-L'usabulità di un sistema è relativa a una specifica situazione.
-Un buon progettista deve soddisfare tutte le esigenze e fornire la possibilità di usare lo strumento / il sistema da tutti i tipi di persone.
+L'usabilità di un sistema è relativa a una specifica situazione (utenti, obiettivi e contesto d'uso).
+Un buon progettista deve soddisfare tutte le esigenze e permettere a tutti i tipi di persone di usare lo strumento o il sistema.
 
 >[!NOTE] Usabilità universale
->Un prodotto o servizio universalmente usabile pò essere utilizzato facilmente da tutti, senza discriminazioni
+>Un prodotto o servizio universalmente usabile può essere utilizzato facilmente da tutti, senza discriminazioni.
 
 ![[Pasted image 20261203143109.png]]
 
 ### Usare le parole
-Dal 2024 è diventato norma e di buon uso e costume definire una persona con problematiche fisiche o mentali, una persona con disabilità e non diversamente abile o altri termini. La parola riconosciuta ufficiale è disabilità, o a discrezione del nome che il soggetto disabile vuol farsi attribuire.
+Dal 2024 (con il D.Lgs. 62/2024) è diventato norma di legge e buona abitudine definire chi ha problematiche fisiche, sensoriali o mentali una **persona con disabilità**, e non *diversamente abile*, *handicappato* o altri termini superati. L'espressione riconosciuta ufficialmente mette quindi al centro la persona (*persona con disabilità*), lasciando comunque libertà al singolo sul modo in cui preferisce definirsi.
 ## Cos'è l'accessibilità?
-In architettura l'accessibilità  è la possibilità di usare spazi urbani ed edifici in sicurezza e autonomia, anche con ridotta capacità fisica e mentale.
+In architettura l'accessibilità è la possibilità di usare spazi urbani ed edifici in sicurezza e autonomia, anche con ridotta capacità fisica o mentale.
 
-Nel web invece [Da scrivere]
+Nel web invece indica la capacità dei sistemi informatici e dei siti di fornire servizi e informazioni fruibili da tutti senza discriminazioni, permettendo anche a chi ha una disabilità (o usa tecnologie assistive) di percepire, comprendere, navigare e interagire con i contenuti.
 ## Accessibilità vs usabilità
-L'ISO 9241-171 del 2008 dice che l'accessibilità è l'usabilità di un prodotto, servizio, ambiente o strumento per persone con diverso raggio di capacità.
+Lo standard **ISO 9241-171** del 2008 definisce l'accessibilità come l'usabilità di un prodotto, servizio, ambiente o strumento per persone con la più ampia gamma di capacità.
 Un sistema usabile non è detto che sia accessibile a tutti, e un sistema accessibile non è detto che sia facilmente usabile.
-## Le Barriere digitali riguardano molte persone
-Le persone in condizioni di svantaggio nel web sono definite **persone in condizione di svantaggio verso le barriere digitali**.
-In questa fasca di barriere sbattono contro le persone con disabilità, ma anche le persone inferme, momentaneamente disabili, lingua non conosciuta, genitori che richiedono una tastiera ad una mano mentre nell'altra si mantiene un neonato, ecc...
-### Come superare le bariere
-Per superare queste bariere digitali dobbiamo progettare strumenti che riescano ad appoggiarsi sui nostri sistemi in modo tale da essere usabili anche da loro in modo facile ed intuitivo come tutti. Anche gli hardware (tastiera, mouse, ecc...) devono essere di ausilio e presenti nella vita di queste persone in modo agevolo e facilmente usabili nei sistemi web di qualsiasi tipo.
+## Le barriere digitali riguardano molte persone
+Chi incontra ostacoli nell'uso del web si trova in una **condizione di svantaggio dovuta alle barriere digitali**.
+Contro queste barriere si scontrano non solo le persone con disabilità permanenti, ma anche persone malate o anziane, chi è momentaneamente infortunato, chi non conosce la lingua o chi ha limiti legati alla situazione (come un genitore che deve usare la tastiera con una mano sola mentre con l'altra tiene in braccio un neonato, ecc.).
+### Come superare le barriere
+Per superare queste barriere digitali dobbiamo progettare sistemi usabili anche da queste persone in modo facile e intuitivo come per tutti gli altri, facendo sì che eventuali strumenti di supporto possano appoggiarsi senza problemi ai nostri sistemi. Anche i dispositivi hardware (tastiera, mouse, ecc.) devono fare da ausilio in modo agevole ed essere facilmente utilizzabili nei sistemi web di qualsiasi tipo.
 
-Secondo una stima una persona su 6 nel mondo rientra in una fascia di disabilità.
+Secondo le stime dell'OMS, circa una persona su 6 nel mondo vive una condizione di disabilità.
 ### Tappe storiche
-Nella storia ci sono stati svariati anni di vittorie nell'ambito della disabilità:
-- 1973 negli USA avviene l'IWRA che definisce l'obbligo di eliminare l'accesso ad informazioni e servizi nel campo specifico della Information Tecnology
-- Nel 97 negli USA nel consorzio del W3C si attiva l'idea del WAI ovvero rendere tutti i contenuti ointernet accessibili  a tutti i disabili
-- 2000 al 2004: Anche in italia avviene la famosa legge **Stanca** che ha lo scopo di favorire l'accesso agli utenti disabili agli strumenti informatici
-- Giugno 2025: European Accessibility act, obbliga a tutti i siti tecnologici (banche, trasporti, e-commerce) ad essere accessibili verso tutti
+Nella storia ci sono state diverse conquiste importanti nell'ambito della disabilità e dell'accessibilità:
+- **1973 (USA)**: viene approvato il **Rehabilitation Act** (poi esteso con la *Section 508*), che introduce l'obbligo di eliminare le barriere all'accesso a informazioni e servizi anche nel campo specifico dell'*Information Technology*.
+- **1997**: nel consorzio **W3C** nasce la **WAI** (*Web Accessibility Initiative*), con l'obiettivo di rendere tutti i contenuti web accessibili alle persone con disabilità.
+- **2000–2004 (Italia)**: dopo i primi indirizzi di inizio anni 2000, nel 2004 entra in vigore la famosa **Legge Stanca** (Legge 4/2004), che ha lo scopo di favorire l'accesso delle persone con disabilità agli strumenti informatici.
+- **Giugno 2025**: entra in applicazione l'**European Accessibility Act**, che obbliga anche i servizi digitali privati (banche, trasporti, e-commerce, ecc.) a essere accessibili a tutti.
 ## Le tecnologie assistive
-Strumenti e soluzioni tenciche, hardware e software che permettono alla persona con disailità, superando o riducendo le condizioni di svantaggio di accedere alle informazioni e ai servizi in maniera facile e pulita.
+Sono gli strumenti e le soluzioni tecniche, hardware e software, che permettono alla persona con disabilità, superando o riducendo le condizioni di svantaggio, di accedere alle informazioni e ai servizi in maniera facile e autonoma.
 ## Esigenze diverse, soluzioni diverse
-Ogni disabilità è diversa e per cui bisogna attuare diverse soluzoni:
-- Vista -> [Scrivere soluzioni]
-- Motoria -> [Scrivere soluzioni]
-- Disabilità Psiche o cognitive -> [Scrivere soluzioni]
+Ogni disabilità è diversa, per cui bisogna attuare soluzioni diverse:
+- **Vista**: testi alternativi per le immagini, struttura semantica chiara, buon contrasto e caratteri ridimensionabili.
+- **Udito**: sottotitoli e trascrizioni per audio/video e avvisi visivi oltre che sonori.
+- **Motoria**: navigazione completa da tastiera, aree cliccabili ampie e supporto a comandi vocali o periferiche adattive.
+- **Disabilità psichiche o cognitive**: struttura semplice e coerente, linguaggio chiaro, niente distrazioni e tempi adeguati.
 
-Per esempio per le persone cieche, utile strumento ausiliare sono i lettori di schermo come JAWS e **display in Braile**. Le persone cieche scelgono quali blocchi leggere tramite intestazioni e struttura e comprendere a che servono le label e i tag tramite etichette corrette.
+Per esempio, per le **persone cieche** sono utili strumenti ausiliari i lettori di schermo (*screen reader*, come JAWS) e i **display Braille**. Le persone cieche scelgono quali blocchi leggere tramite le intestazioni e la struttura della pagina, e comprendono a cosa servono campi, link e immagini grazie a tag semantici ed etichette (*label*) corrette.
 
-Le persone ipovedenti devono poter ingrandiere i caratteri sezan che la pagina si rompa, devono avere un buon contrasto tra testo e sfondo e non basarci totalmente al colore. Gli **ausili** sono software di ingrandimento.
+Le **persone ipovedenti** devono poter ingrandire i caratteri senza che la pagina si rompa, avere un buon contrasto tra testo e sfondo e non doversi basare solo sul colore. Gli **ausili** principali sono i software di ingrandimento.
 
-Le persone sorde devono poter vedere gli avvissi in modo testuale, coi colori, e non solo sonoro. Inoltre i testi devono essere semplici così da essere tradotti nella lingua dei segni. Un ausilio è [Da inserie]
+Le **persone sorde** devono poter vedere gli avvisi in modo testuale o visivo (es. coi colori), e non solo sonoro, oltre ad avere sottotitoli nei video. Inoltre i testi devono essere semplici così da facilitarne la comprensione e la traduzione nella lingua dei segni (LIS). Tra gli **ausili** utili ci sono i software di sottotitolazione e trascrizione vocale (*speech-to-text*) e gli apparecchi acustici collegabili ai dispositivi.
 
-Le persone con disabilità motoria deve poter usare tastiere, controller e mouse che siano adatte alle loro eseigenze.
+Le **persone con disabilità motoria** devono poter interagire anche solo da tastiera o con la voce e usare tastiere speciali, controller, puntatori oculari o mouse adatti alle loro esigenze.
 
-Persone con disabilità cognitive invece hanno tutti esigenze diverse, tra problemi di memroia, attenzione, comprensione, lettura. IL linguaggio quindi dev'essere semplice, struttura coerente, istruzioni step by step.
-I tempi devono essere sufficneti a correggere gli errori e la sintesi vocale è un ottimo ausiliare.
-## 4 principi per costruire bene secondo WCAG
-- Percepibile -> Le informazioni e i componenti dell'interfaccia utente devono essere
-presentati agli utenti in modi in cui essi possano percepirli.
-- Utilizzabile -> I componenti e la navigazione dell'interfaccia utente devono essere
-utilizzabili.
-- Comprensibile -> Le informazioni e le operazioni dell'interfaccia utente devono essere
-comprensibili.
-- Robusto -> Il contenuto deve essere abbastanza robusto per essere interpretato
-in maniera affidabile da una grande varietà di programmi utente,
-comprese le tecnologie assistive.
+Le **persone con disabilità cognitive**, invece, hanno tutte esigenze diverse legate a problemi di memoria, attenzione, comprensione o lettura. Il linguaggio quindi dev'essere semplice, la struttura coerente e le istruzioni *step by step*. I tempi devono essere sufficienti a correggere gli errori e la **sintesi vocale** è un ottimo ausilio.
+## I 4 principi per costruire bene secondo le WCAG
+Le linee guida **WCAG** (*Web Content Accessibility Guidelines*) si basano su 4 principi fondamentali:
+- **Percepibile**: le informazioni e i componenti dell'interfaccia utente devono essere presentati agli utenti in modi in cui essi possano percepirli.
+- **Utilizzabile**: i componenti e la navigazione dell'interfaccia utente devono essere utilizzabili.
+- **Comprensibile**: le informazioni e le operazioni dell'interfaccia utente devono essere comprensibili.
+- **Robusto**: il contenuto deve essere abbastanza robusto da poter essere interpretato in maniera affidabile da una grande varietà di programmi utente, comprese le tecnologie assistive.
 
-Le WCAG dal 2025 sono diventati Standard intrisechi nell'ISO
+Dal 2025 le WCAG (versione 2.2) sono diventate ufficialmente uno standard **ISO** (**ISO/IEC 40500:2025**).
 
