@@ -1,9 +1,5 @@
 # Natural Language Processing (NLP) con Python e spaCy
 
-*Lezione di Laboratorio del 30/11*
-
----
-
 ## Introduzione a spaCy e alla Pipeline NLP
 
 **spaCy** è una libreria open-source in Python per il **Natural Language Processing (NLP)** progettata per l'uso pratico e industriale; uno dei suoi principali punti di forza è l'ottimizzazione su CPU (tramite Cython), che consente di eseguire le analisi linguistiche velocemente **senza richiedere necessariamente una GPU**.
@@ -50,9 +46,6 @@ Il metodo restituisce una **pipeline** (catena sequenziale di elaborazione) le c
 4. `attribute_ruler`: applica regole deterministiche che assegnano o sovrascrivono attributi dei token; in particolare ricava `pos_` (Universal POS) a partire dal `tag_` predetto dal `tagger`;
 5. `lemmatizer`: assegna a ogni token il suo `lemma_` (forma base o canonica del dizionario);
 6. `ner`: riconosce le entità nominate (*Named Entity Recognition*: persone, organizzazioni, luoghi, date, ecc.) e le salva in `doc.ents`.
-
----
-
 ## Tokenizzazione
 
 La **tokenizzazione** (suddivisione del testo grezzo in unità elementari dette *token*, come parole e segni di punteggiatura) è un componente speciale che viene **eseguito sempre per primo**, ancora prima dei moduli elencati in `nlp.pipe_names`. Proprio perché è un passaggio preliminare obbligatorio per costruire l'oggetto `Doc`, non compare in `nlp.pipe_names`: lo si dà per **scontato**.
@@ -129,11 +122,7 @@ for token in doc:
 che produrrà la tabella:
 
 ![[Python_5.png]]
-
----
-
 ## Sentence Segmentation
-
 La **sentence segmentation** è il processo che individua i confini tra le frasi all'interno di un testo (determinati in spaCy dal dependency `parser`), permettendo di analizzare ciascuna frase singolarmente.
 
 Per accedere alle frasi di un oggetto `Doc` si utilizza l'attributo `.sents`, il quale restituisce un **generatore** di oggetti di classe `Span` (dove uno `Span` rappresenta una porzione contigua di token di un `Doc`, ovvero `doc[start:end]`):
@@ -149,11 +138,7 @@ for i, sent in enumerate(doc.sents):
 ![[Python_6.png]]
 
 Poiché ogni `Span` è a sua volta una sequenza di oggetti `Token`, da ciascuna frase è possibile ricavare tutte le informazioni dei singoli token viste in precedenza.
-
----
-
 ## Gestione delle Stopword e Filtraggio dei Token
-
 Come studiato nella parte teorica di Information Retrieval, le **stopword** sono parole funzionali molto frequenti ma a basso contenuto informativo (articoli, preposizioni, pronomi, congiunzioni, verbi ausiliari, come *the, a, is, to, that*). Nella fase di pre-processing è spesso utile rimuoverle (insieme ad altri token non informativi come punteggiatura o spazi) per ridurre il rumore e concentrare l'analisi sui termini semanticamente rilevanti.
 
 Questa scelta rientra nel **feature engineering** (più precisamente nella *feature selection*) durante lo sviluppo di un modello di Machine Learning o di IR, poiché seleziona i segnali su cui l'algoritmo dovrà basarsi.
@@ -201,11 +186,7 @@ nlp.vocab["not"].is_stop = False
 ```
 
 *(Rieseguendo il filtro dopo questa modifica, l'output diventerà `['movie', 'night', 'not', 'good']`).*
-
----
-
 ## Lemmatizzazione e Stemming
-
 Come visto nella teoria di IR, **stemming** e **lemmatizzazione** hanno l'obiettivo di ricondurre le varianti flesse o derivate di una parola a una forma comune, riducendo la dimensione del vocabolario:
 
 - **Stemming** → taglia in modo euristico prefissi e suffissi applicando regole fisse per ottenere una radice morfologica (*stem*), che può anche non essere una parola reale del dizionario (es. *"correre"* → *"corr"*, *"studies"* → *"studi"*);
@@ -215,9 +196,7 @@ La lemmatizzazione è computazionalmente più onerosa dello stemming perché ric
 
 > [!NOTE] Disambiguazione grammaticale nella lemmatizzazione
 > In italiano: *"lui **legge**"* (verbo → lemma *leggere*) vs *"la **legge**"* (sostantivo → lemma *legge*). Uno stemmer applicherebbe la stessa regola cieca a entrambe le occorrenze; un lemmatizzatore le distingue grazie al POS tag.
-
 ### Lemmatizzazione in spaCy
-
 In spaCy la lemmatizzazione è integrata nativamente nella pipeline tramite l'attributo `.lemma_`:
 
 ```python
@@ -231,7 +210,6 @@ print("Lemmas:", lemmas)
 ![[Python_8.png]]
 
 ### Stemming con NLTK (`PorterStemmer`)
-
 Lo stemming, invece, **non è supportato nativamente da spaCy** (che privilegia la lemmatizzazione). Per effettuarlo si ricorre alla libreria **Natural Language Toolkit (NLTK)**, che implementa il classico algoritmo di **Porter**.
 
 Una volta installata la libreria:
@@ -257,11 +235,7 @@ print("Stems:", stems)
 > Confrontando i due risultati sulla frase `"The studies showed that the mice were running."` si nota chiaramente la differenza:
 > - `'studies'` diventa `'study'` con la lemmatizzazione, mentre viene troncato in `'studi'` dallo stemmer;
 > - le forme irregolari `'mice'` (plurale di *mouse*) e `'were'` (passato di *be*) vengono ricondotte correttamente ai lemmi `'mouse'` e `'be'` da spaCy, mentre rimangono invariate (`'mice'`, `'were'`) con il `PorterStemmer`, che opera solo per taglio di suffissi regolari.
-
----
-
 ## Part-Of-Speech (POS) Tagging
-
 Il **POS tagging** è il processo di analisi grammaticale automatica che assegna a ciascun token la propria categoria morfosintattica (sostantivo, verbo, aggettivo, articolo, preposizione, ecc.), fornendo informazioni essenziali sulle relazioni tra le parole e sul loro significato nel contesto.
 
 Come anticipato, spaCy mette a disposizione due livelli di granularità tramite gli attributi `.pos_` (Universal POS tag, più generico) e `.tag_` (Penn Treebank POS tag, più dettagliato):
@@ -281,11 +255,7 @@ print([(token.text, token.tag_) for token in doc])
 ```
 
 *(Si noti fin da ora un'imprecisione statistica del modello su `'fox'`, etichettato come nome proprio `PROPN`/`NNP` anziché comune `NOUN`/`NN`: vedremo nella sezione sul Dependency Parsing come correggerla tramite `attribute_ruler`).*
-
----
-
 ## Named Entity Recognition (NER)
-
 La **Named Entity Recognition (NER)** è il processo di estrazione di informazioni strutturate da testi non strutturati che consiste nell'individuare e classificare le **entità nominate** (nomi propri di persone, aziende, luoghi, date, importi monetari, percentuali, ecc.), fondamentale in applicazioni come il monitoraggio delle notizie o l'analisi di recensioni.
 
 I modelli inglesi di spaCy riconoscono le seguenti categorie di entità:
@@ -328,7 +298,6 @@ Entity text: Rome 	 Label: GPE 	 Start index: 30  	 End index: 34
 ```
 
 ### Notazione IOB (Inside, Outside, Beginning)
-
 Mentre `doc.ents` raggruppa già le entità multi-parola in oggetti `Span`, a livello di singolo `Token` si usa lo standard **IOB** per indicare se un token appartiene a un'entità e in quale posizione si trova:
 
 - **B** (*Beginning*) → indica il **primo** token di un'entità nominata (anche quando l'entità è formata da una sola parola, es. `Madrid` → `B-GPE`);
@@ -356,7 +325,6 @@ print(iob_tagged)
 ```
 
 ### Visualizzazione grafica con `displaCy`
-
 Ogni modello di spaCy riconosce specifici tipi di entità. Per ispezionare visivamente le entità o le relazioni sintattiche in un testo, spaCy include il modulo grafico **displaCy**:
 
 - `displacy.render(...)`: funzione che genera la visualizzazione;
@@ -375,10 +343,7 @@ displacy.render(doc, style='ent', jupyter=True)
 
 ![[Python_10.png]]
 
----
-
 ## Estrazione dei Noun Chunk
-
 Si definisce **noun chunk** (sintagma nominale base) un gruppo di parole che gravita attorno a un sostantivo principale, comprendendo tipicamente articoli, aggettivi o altri sostantivi modificatori (es. *"an interesting piece"*, *"large language models"*).
 
 L'attributo `doc.noun_chunks` permette di iterare sui noun chunk riconosciuti nel documento (restituiti come oggetti `Span`). Di ciascun chunk possiamo estrarre:
@@ -395,9 +360,6 @@ for chunk in doc.noun_chunks:
 ```
 
 ![[Python_11.png]]
-
----
-
 ## Dependency Parsing
 
 Il **dependency parsing** è l'analisi sintattica a dipendenze (analoga all'analisi logica) che individua le relazioni grammaticali tra le parole di una frase (es. soggetto, verbo principale, complemento). Ogni frase viene strutturata come un **albero orientato** in cui ogni token dipende da un singolo token reggente detto **head**, ad eccezione del verbo/elemento principale della frase (`ROOT`), che ha come `head` se stesso.
@@ -453,7 +415,6 @@ displacy.render(doc, style='dep', jupyter=True)
 ![[Python_13.png]]
 
 ### Correzione di errori del modello tramite `attribute_ruler`
-
 Osservando l'output (`fox/NNP` e `PROPN` nel grafico), si nota un errore del modello statistico: nella frase *"The quick brown fox..."*, la parola *fox* non è un nome proprio (`NNP` / `PROPN`), bensì un nome comune (`NN` / `NOUN`).
 
 Possiamo correggere questo comportamento aggiungendo una regola deterministica al componente `attribute_ruler` della pipeline, dicendogli di rimappare `fox` a `TAG="NN"` e `POS="NOUN"` ogni volta che viene erroneamente etichettato come `NNP`:
@@ -468,9 +429,6 @@ ruler.add(patterns=patterns, attrs=attrs)
 # Rieseguendo nlp(text), l'attribute_ruler applicherà la correzione sul nuovo Doc
 doc = nlp(text)
 ```
-
----
-
 ## Sentiment Analysis con VADER
 
 La **sentiment analysis** è una tecnica di NLP volta a identificare e quantificare l'orientamento emotivo (positivo, negativo o neutro) e l'intensità delle opinioni espresse in un testo.
@@ -515,9 +473,6 @@ for sent in doc.sents:
 ![[Python_15.png]]
 
 *(Ora la prima frase sul prodotto risulta nettamente positiva con `compound: 0.7841`, mentre la seconda sulla consegna risulta nettamente negativa con `compound: -0.6705`).*
-
----
-
 ## Estensioni e Componenti Custom in spaCy
 
 spaCy permette di integrare logiche esterne (*custom behaviour*) direttamente nei propri oggetti (`Doc`, `Span`, `Token`) secondo due modalità principali: tramite **attributi di estensione con *getter*** oppure tramite **componenti aggiuntive della pipeline**.
