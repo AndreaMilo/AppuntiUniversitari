@@ -1,16 +1,15 @@
-# Information Filtering e Recommender Systems
+
 
 ![[Pasted image 20261127164602.png]]
 L'obiettivo del filtraggio dell'informazione (**Information Filtering**) è individuare le informazioni interessanti andando a filtrare (ovvero **togliere**) tutto ciò che non è rilevante per l'utente.
-Nei classici motori di ricerca (**Information Retrieval**) il bisogno informativo è dinamico, ovvero cambia a ogni diversa ricerca, mentre la sorgente informativa è relativamente statica.
-Invece, nell'**Information Filtering** il bisogno informativo diventa stabile, ed è la sorgente a essere dinamica, ovvero varia continuamente nel tempo e può provenire da molteplici fonti.
+Nei classici motori di ricerca (**Information Retrieval**) il bisogno informativo è **dinamico**, ovvero cambia a ogni diversa ricerca, mentre la sorgente informativa è relativamente statica.
+Invece, nell'**Information Filtering** il bisogno informativo diventa **stabile**, ed è la sorgente a essere dinamica, ovvero varia continuamente nel tempo e può provenire da molteplici fonti.
 
 Questo concetto è alla base di piattaforme come TikTok: un algoritmo privo di ricerca esplicita dispone già dei contenuti e, in base alle interazioni dell'utente e al filtraggio delle informazioni, mostra ciò che può risultare più appagante.
 ![[Pasted image 20261127164953.png]]
 
 La sorgente informativa è dinamica perché il set di contenuti varia costantemente (Amazon, TikTok, Spotify, ecc.).
 Il bisogno informativo non viene esposto tramite una *query*, ma attraverso il **profilo utente** (*user model*): la piattaforma, in base alle esperienze e a ciò che l'utente guarda o con cui interagisce, sa cosa scartare e cosa mostrargli.
-
 ## Information Retrieval vs Information Filtering
 ![[Pasted image 20261127165302.png]]
 ### Sono ancora valide queste differenze?
@@ -29,11 +28,10 @@ Alla stessa logica appartengono le **recommendations**, ovvero la raccomandazion
 
 Tutti questi esempi usano algoritmi basati sull'Information Filtering.
 ![[Pasted image 20261127170723.png]]
-Gran parte dei video, prodotti e film guardati o acquistati deriva infatti dai contenuti consigliati e non da una ricerca diretta (come mostrano i dati nell'immagine: l'80% dei contenuti consumati su Netflix, il 60% dei click nella homepage di YouTube e il 35% dei ricavi di Amazon provengono dai sistemi di raccomandazione).
+Gran parte dei video, prodotti e film guardati o acquistati deriva infatti dai contenuti consigliati e non da una ricerca diretta.
 
 >[!NOTE] Definizione di Recommender System di Burke (2002)
 >I **Recommender Systems** guidano l'utente in modo **personalizzato** verso oggetti interessanti o utili all'interno di uno spazio in cui ci sono **tante possibili opzioni**.
-
 ## Il Problema
 ![[Pasted image 20261127173104.png]]
 Nella sua formulazione più comune, il problema della raccomandazione si riduce alla **stima dei rating** (valutazioni) per gli oggetti (*item*) che non sono ancora stati visti o valutati dall'utente. Nella matrice utente-item mostrata sopra, le celle azzurre rappresentano i rating osservati, mentre quelle viola con `?` indicano le valutazioni mancanti da predire (ad esempio $r_{A,3}, r_{A,4}, r_{B,2}, \dots$).
@@ -44,13 +42,11 @@ Formalmente, dati un insieme di utenti $U = \{u_1, \dots, u_M\}$ e un insieme di
 Una volta stimati i rating mancanti (come mostrato nella seconda matrice), per ciascun utente $u \in U$ il sistema raccomanda l'oggetto con il rating stimato più alto:
 $$\forall u \in U, \quad x'_u = \arg\max_{x \in X} f(u, x)$$
 Nell'esempio, gli oggetti consigliati (indicati con la corona) sono l'*Item 3* per l'Utente A ($4.6$), l'*Item 5* per l'Utente B ($4.1$) e l'*Item 4* per l'Utente C ($4.7$).
-
 ### Valore per l'utente e per il business
 ![[Pasted image 20261127175048.png]]
 Un Recommender System efficace deve mantenere un **equilibrio ottimale** (*optimal balance*) tra due prospettive diverse:
 - **Prospettiva dell'utente (*User Value*):** punta a massimizzare la rilevanza, la piacevolezza (*enjoyment*) e la scoperta (*discovery*), garantendo soddisfazione, novità e diversità nei suggerimenti.
 - **Prospettiva del fornitore (*Business Value*):** punta a massimizzare il profitto, il coinvolgimento (*engagement*), la fidelizzazione degli utenti (*retention*) e l'equità tra i contenuti proposti (*fairness*).
-
 ### Come funziona questo tipo di piattaforme
 Ci sono tre componenti fondamentali per il funzionamento di queste piattaforme:
 - L'**utente**, di cui è importante registrare le informazioni: cosa acquista, il profilo, quanto tempo rimane attivo sulla piattaforma, che tipo di contenuto guarda, ecc.
@@ -60,7 +56,6 @@ Ci sono tre componenti fondamentali per il funzionamento di queste piattaforme:
 Mettendo insieme le preferenze dell'utente e le informazioni sugli oggetti (in modo diverso per ogni algoritmo), avviene l'operazione di **Recommender System**, che comprende l'analisi delle preferenze utente, l'analisi delle caratteristiche degli item, il **ranking** (ordinamento) degli oggetti e la selezione delle **top-N recommendations**.
 
 Con i *top-N recommended items* possiamo poi stilare una lista personalizzata di prodotti o contenuti da mostrare all'utente.
-
 ## Tassonomia dei Recommender Systems
 ![[Pasted image 20261127175710.png]]
 Le strategie **non personalizzate** vengono utilizzate per mostrare qualcosa di sicuro che funziona bene a livello generale, senza adattarsi al singolo utente: ad esempio i contenuti più popolari (*Popular*), quelli aggiunti di recente (*Novel*), quelli in crescita di popolarità (*Trending*) o selezionati casualmente (*Random*).
@@ -69,5 +64,23 @@ Le strategie **personalizzate**, invece, adattano i suggerimenti (come contenuti
 ![[Pasted image 20261127180047.png]]
 - **Content-Based:** raccomanda oggetti simili a quelli apprezzati in passato dall'utente analizzandone il contenuto e le caratteristiche (tramite *Keywords / TF-IDF* o *Semantic Embeddings*).
 - **Collaborative Filtering:** sfrutta le preferenze e le interazioni passate di molti utenti per individuare pattern comuni, utilizzando metodi basati su vicinato (*Neighborhood*: User-/Item-kNN), fattori latenti (*Latent Factors*: MF / BPR) o reti neurali e grafi (*Neural / Graph*: NCF / LightGCN).
-- **Hybrid & Knowledge-Aware:** combina più strategie tra loro (ad esempio fondendo le feature di approcci diversi con tecniche di *Feature Fusion*) oppure integra basi di conoscenza esterne, come i **Knowledge Graphs**, per migliorare la qualità delle raccomandazioni.
-[Conitnuare da slide 59 a 75]
+- **Hybrid & Knowledge-Aware:** combina più strategie tra loro oppure integra basi di conoscenza esterne, come i **Knowledge Graphs**, per migliorare la qualità delle raccomandazioni.
+### Panoramica dei paradigmi
+I paradigmi di raccomandazione possono quindi essere:
+- **Non-personalized Recommendations**: un raccomandatore prende degli item e genera una lista ordinata tramite degli score non personalizzati.
+- **Personalized Recommendations**: si vanno a conoscere le abitudini dell'utente per produrre una lista di raccomandazioni su misura.
+- **Collaborative**: si basa sui dati della community, per esempio l'espressione di feedback.
+- **Content-Based**: Il famoso "*mostrami altro simile*", è una combinazione tra le informazioni del profilo utente e le caratteristiche del prodotto.
+- **Hybrid**: unisce più fonti informative (profilo/contesto, dati della community, feature degli item, modelli di conoscenza) e/o combina meccanismi diversi.
+#### Paradigmi, modelli e focus dei Recommender System
+I recommender system si classificano lungo due assi complementari:
+1. **Paradigma**: il paradigma valuta come generare le raccomandazioni, che possono essere generate tramite il **Memory-based** (senza apprendere un modello ma basandosi su similarità e confronti) e **Model-based** (apprendere un modello di dati).
+2. **Modello di raccomandazione**: il modello di raccomandazione è la forma informativa che può essere scelta tra i precedenti descritti, quindi Collaborative, Content-based o Hybrid.
+
+Il corso si concentrerà maggiormente sui **Content-based** (Articoli consigliati simili a quelli che un utente ha apprezzato in passato, basati sulle caratteristiche degli articoli stessi) e **Collaborative Filtering** (Sfruttamento dei pattern nelle interazioni utente-articolo per individuare utenti o articoli simili, tipicamente attraverso l'apprendimento di **rappresentazioni latenti** a partire dai dati di interazione.) 
+#### Esempi
+Nel box _"Chi ha acquistato questo articolo ha acquistato anche"_ di Amazon, il **Collaborative Filtering** sfrutta la _"wisdom of the crowd"_ partendo dall'assunto che persone con gusti simili in passato avranno gusti simili in futuro (Resnick e Varian, 1997). 
+Identifica utenti con profilo simile a quello target per generare raccomandazioni *Top-N*.
+
+**Esempio visivo di User-Based CF:** su una matrice utenti-item (con esempi di brani/artisti come Vinicio Capossela, The Strokes, Mannarino), si individua un utente target (es. _User 4_), si cercano i _vicini_ (_neighbor_, es. _User 2_) che condividono preferenze comuni (es. _Item 3_ e _Item 4_) e si propongono item apprezzati dal vicino ma non ancora visti dall'utente target (es. _Item 2_).
+![[Pasted image 20261128030320.png]]
