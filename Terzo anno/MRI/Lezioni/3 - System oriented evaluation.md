@@ -1,4 +1,4 @@
-## Valutazione dei Sistemi di Ritrovamento
+S## Valutazione dei Sistemi di Ritrovamento
 C’è la necessità di capire quali sono i sistemi di ritrovamento migliori in base alle necessità che si hanno (quali operazioni di preprocessing fare, sistemi di ranking più adatti, schema di pesatura migliore, ecc..).
 
 L’efficacia di un sistema è legato alla rilevanza, il quale è però un parametro sfumato, difficile da valutare in modo empirico.

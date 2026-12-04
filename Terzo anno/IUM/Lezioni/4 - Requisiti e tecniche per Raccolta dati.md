@@ -1,5 +1,3 @@
-# Requisiti e Tecniche per la Raccolta dei Dati nell'Interaction Design
-
 ## 1. Dai bisogni ai requisiti
 
 > [!info] Definizione di Requisiti di prodotto

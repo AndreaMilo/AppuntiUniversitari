@@ -1,3 +1,5 @@
+# Sistemi interattivi
+
 L'uomo si è sempre dotato di strumenti che permettessero di svolgere compiti che, senza questi, non riuscirebbe a portare a termine.
 
 L'informatica ha permesso di dotare dei sistemi non solo di autonomia, ma anche di **intelligenza**, attraverso una componente software che, negli anni, è divenuta sempre più evoluta e pervasiva.
@@ -9,7 +11,7 @@ L'utilizzo di questi sistemi non richiede più l'acquisizione di abilità manual
 > - **Donald A. Norman** (*"Designing the Future"*, Scientific American, 1995): *"…alle persone è richiesto di adattarsi alla tecnologia. È ora di cambiare questo, cioè di far sì che la tecnologia si adatti alle persone."*
 > - **Jef Raskin** (*"The Humane Interface"*, ACM Press, 2000): *"Creare un'interfaccia è come costruire una casa. Se non metti bene le fondamenta nessuna decorazione potrà correggerne la struttura."*
 
-# Sistema interattivo
+## Sistema interattivo
 > [!info] Definizione di sistema interattivo
 > Per **sistema interattivo** intendiamo, in modo del tutto generale, qualsiasi *"combinazione di componenti hardware e software che ricevono input da un utente umano, e gli forniscono un output, allo scopo di supportare l'effettuazione di un compito"*.
 > Si tratta di una definizione molto ampia: esclude solamente quei sistemi che interagiscono esclusivamente con altri sistemi, senza alcun intervento umano.
