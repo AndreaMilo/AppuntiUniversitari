@@ -84,3 +84,4 @@ Identifica utenti con profilo simile a quello target per generare raccomandazion
 
 **Esempio visivo di User-Based CF:** su una matrice utenti-item (con esempi di brani/artisti come Vinicio Capossela, The Strokes, Mannarino), si individua un utente target (es. _User 4_), si cercano i _vicini_ (_neighbor_, es. _User 2_) che condividono preferenze comuni (es. _Item 3_ e _Item 4_) e si propongono item apprezzati dal vicino ma non ancora visti dall'utente target (es. _Item 2_).
 ![[Pasted image 20261128030320.png]]
+
