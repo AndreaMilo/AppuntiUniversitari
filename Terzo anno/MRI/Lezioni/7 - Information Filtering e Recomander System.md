@@ -1,4 +1,4 @@
-![[Pasted image 20261127164602.png]]
+![[Pasted image 20261127164602.png|460]]
 L'obiettivo del filtraggio dell'informazione (**Information Filtering**) è individuare le informazioni interessanti andando a filtrare (ovvero **togliere**) tutto ciò che non è rilevante per l'utente.
 Nei classici motori di ricerca (**Information Retrieval**) il bisogno informativo è **dinamico**, ovvero cambia a ogni diversa ricerca, mentre la sorgente informativa è relativamente statica.
 Invece, nell'**Information Filtering** il bisogno informativo diventa **stabile**, ed è la sorgente a essere dinamica, ovvero varia continuamente nel tempo e può provenire da molteplici fonti.
@@ -177,4 +177,13 @@ In questo caso **simile** non è più con **preferenze simili** e non è basato 
 Nell'esempio mostrato in figura avremmo usato Pearson se lavoravamo su user-based, per parsi qui invece si usa la similarità del coseno (come quella vista precedentemente nell'user-based).
 Quindi il nostro vettore non sarà la riga di Alice ma la colonna dell'oggetto 1: $[5,3,4,3,1]$ (dove 5 sarà ignorato poiché manca per l'item5). Trovo i simili tra l'item4 e l'item5 ed eseguiamo banalmente il resto dell'operazione spiegata in precedenza.
 
-La predizione in questo caso [1.37.53]
+La predizione in questo caso funziona come prima ma adattata alla nuova concezione di questi algoritmi, quindi lavorando sugli oggetti simili e non gli utenti simili
+$$pred(u,p)=\frac{\sum_{i\in ratedItem(u)}sim(i,p)\times r_{u,i}}{\sum_{i\in ratedItem(u)} sim(i,p)}$$
+ Ne sussegue un esempio d'uso:
+ ![[Pasted image 20261208004730.png]]
+ (nello screen non si vede il risultato di $||v_{5}||$ ma è $\sqrt{51}$)
+La similarità del coseno si fa in questo caso facendo ([DA SPIEGARE IN MODO BREVE MA SOSTANZIOSO]).
+![[Pasted image 20261208005327.png]]
+Di fatto di quella tabella se prendiamo la similarità dei 2 oggetti più simili per calcolare l'item5, effettueremo la moltiplicazione della similarità dell'oggetto 1 per il punteggio della riga soprostante di alice (5 in questo caso) sommato alla stessa operazione del 1 ma eseguita per l'oggetto 4 che in questo caso viene moltiplicato al valore 4 però.
+
+Anche in questo caso sarà la traccia e la scelta progettuale a dirci quali elementi prendere dei più simili e dove fermarci.
