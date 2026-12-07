@@ -122,6 +122,15 @@ Eseguiamo il prodotto scalare: il primo elemento del primo vettore per il primo 
 
 Ovviamente la discrepanza tra la formula della similarità del coseno e quella di Pearson porta ad avere non sempre risultati simili tra loro.
 ![[Pasted image 20261207173952.png]]
-Da 
+Da qui si nota che un metodo fa avvicinare un utente più di un altro.
 C'è una versione miglirata che cerca di appiatire queste discrepanza, ma quelle che useremo sono queste 2.
+#### Come uso le preferenze per riempire la casella mancante?
+Lo si fa usando la seguente formula:
+$$pred(a,p)=\bar{r}_{a}+\frac{\sum_{b\in N}sim(a,b)\times(r_{b,p}-\bar{r}_{b})}{\sum_{b\in N}sim(a,b)}$$
+Qiesta formula calcola la **predizione** dell'utente $a$ per l'oggetto $p$.
+Per capire quanto l'utente $a$ gradisce l'oggetto $p$ bisogna sommare la media dei voti dell'utente $a$ con quanto piace ai vicini l'oggetto $p$ (se mediamente è piaciuto sarà >0 alterimenti <0) abbassando o alzando così il valore della media.
+
+$b\in N$ sono i vicini con la sommatoria sono tutti i vicini, scorro tutti gli utenti vicini, ed eseguo il prodotto tra quanto l'utente vicino ha gratito quell'oggetto ($r_{b,p}$ voto osservato) - la media del vicino osservato. Se lui è simile a me perché gli piace quell'oggetto è possibile che quindi piaccia anche all'utente $a$ e quindi lo portiamo nel ciclo, se invece l'ha gradito meno della media porterò nel ciclo dei valori negativi. Tutto questo valore viene **pesata** dalla similarità ($sim(a,b)$) così da vedere se è effettivamente simile a me, e se invece c'è discrepanza comunque la simalirtà farà abbassare il rating.
+>[!NOTE] Predizione
+>Prediction = target user's mean+weighted neighbor deviations for item $p$
 
