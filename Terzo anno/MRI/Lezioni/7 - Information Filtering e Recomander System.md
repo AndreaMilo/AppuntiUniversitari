@@ -83,3 +83,29 @@ Identifica utenti con profilo simile a quello target per generare raccomandazion
 **Esempio visivo di User-Based CF:** su una matrice utenti-item (con esempi di brani/artisti come Vinicio Capossela, The Strokes, Mannarino), si individua un utente target (es. _User 4_), si cercano i _vicini_ (_neighbor_, es. _User 2_) che condividono preferenze comuni (es. _Item 3_ e _Item 4_) e si propongono item apprezzati dal vicino ma non ancora visti dall'utente target (es. _Item 2_).
 ![[Pasted image 20261128030320.png]]
 
+[DA QUI]
+Abbiamo quindi un algoritmo dove l'input è una matrice, mentre l'ouptu è un numero che più è alto più l'utente gradirà un determinato oggetto.
+### User-based nearest-neighbor collaborative filtering
+Un esempio tipico di scenario che può anche capitare all'esame è un oggetto di cui non si sa la votazione, in una matrice dove ci sono le preferenze di altri utenti (ovvio che in un caso reale è molto peggio la situazione).
+![[Pasted image 20261207130548.png]]
+Per capire se l'oggetto 5 può piacere ad alice, bisogna rispondere a 3 domande guidate:
+- Come misurare la **similarità** (ovvero come capire quanto due persone sono simili)
+- Come faccio a considerare gli altri utenti vicini o meno di alice?
+- Dopo aver capito i vicini, come uso le loro preferenze per capire cosa inserire nel dato mancante?
+
+La formula più comune che si usa per calcolare quanto due utenti sono vicini tra loro è il **coefficente di correlazione di Pearson**:
+$$sim(a,b)=\frac{\sum_{p\in P}{(r_{a,p}-\bar{r}_{a})(r_{b,p}-\bar{r}_{b})}}{\sqrt{\sum_{p\in P(r_{a,p}-\bar{r}_{a})^2}}\times \sqrt{\sum_{p\in P}(r_{b,p}-\bar{r}_{b})^2}}$$
+Leggenda:
+- $a,b$ sono i due utenti (quanto $a$ è simile a $b$)
+- Il valore di similarità che può uscire è compreso tra $-1$ e $1$
+- $P$ è il set of items, rated both by $a$ and $b$
+- $r_{a,p}$ is reting of user $a$ for item $p$
+- $\bar{r}_{x}$ is avrage rating of user $x$
+Questa formula cicla tutit gli oggetti che hanno votatato entrambi gli utenti e una volta trovati valutiamo il voto dato dall'utente a per quell'oggetto ($r_{a,p}$) e stessa cosa nella parentesi successiva in $r_{bp}$.
+
+Calcolo la media dei voti del primo utente $\bar {r}_{a}$, questo mi serve per dargli un punteggio e per capire quindi se in media gli è piaciuto o no, se gli è piaciuto la prima espressione $(r_{a,p}-\bar{r}_{a})$ sarà $>0$ altrimenti $<0$.
+La stessa operazione viene eseguita per l'utente $b$.
+Per vedere se l'utente $a$ piace più della media il prodotto $p$, stessa cosa per $b$ e si moltiplica il loro risultato.
+Se sono concordi il valore tra i due è positivo ($>0$), se discordi è negativo ($<0$).
+
+La parte sottostante è un fattore di normalizzazione, che serve imparare a memoria ma non ha gran signficato, serve solo per poterla portare nel range $[-1,1]$.
