@@ -121,5 +121,7 @@ Eseguiamo il prodotto scalare: il primo elemento del primo vettore per il primo 
 >$$sim_{c}(u,v)=\frac{{r_{u}}\times {r_{v}}}{||r_{u}||\times||r_{v}||}$$
 
 Ovviamente la discrepanza tra la formula della similarità del coseno e quella di Pearson porta ad avere non sempre risultati simili tra loro.
+![[Pasted image 20261207173952.png]]
+Da 
 C'è una versione miglirata che cerca di appiatire queste discrepanza, ma quelle che useremo sono queste 2.
-[32.14]
+
