@@ -1,5 +1,3 @@
-
-
 ![[Pasted image 20261127164602.png]]
 L'obiettivo del filtraggio dell'informazione (**Information Filtering**) è individuare le informazioni interessanti andando a filtrare (ovvero **togliere**) tutto ciò che non è rilevante per l'utente.
 Nei classici motori di ricerca (**Information Retrieval**) il bisogno informativo è **dinamico**, ovvero cambia a ogni diversa ricerca, mentre la sorgente informativa è relativamente statica.
