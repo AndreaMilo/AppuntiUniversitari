@@ -83,54 +83,77 @@ Identifica utenti con profilo simile a quello target per generare raccomandazion
 **Esempio visivo di User-Based CF:** su una matrice utenti-item (con esempi di brani/artisti come Vinicio Capossela, The Strokes, Mannarino), si individua un utente target (es. _User 4_), si cercano i _vicini_ (_neighbor_, es. _User 2_) che condividono preferenze comuni (es. _Item 3_ e _Item 4_) e si propongono item apprezzati dal vicino ma non ancora visti dall'utente target (es. _Item 2_).
 ![[Pasted image 20261128030320.png]]
 
-[DA QUI]
-Abbiamo quindi un algoritmo dove l'input è una matrice, mentre l'ouptu è un numero che più è alto più l'utente gradirà un determinato oggetto.
-### User-based nearest-neighbor collaborative filtering
-Un esempio tipico di scenario che può anche capitare all'esame è un oggetto di cui non si sa la votazione, in una matrice dove ci sono le preferenze di altri utenti (ovvio che in un caso reale è molto peggio la situazione).
+Abbiamo quindi un algoritmo in cui l'input è una matrice, mentre l'output è un numero: più è alto, più l'utente gradirà un determinato oggetto.
+### Collaborative Filtering basato sugli utenti vicini (*User-based nearest-neighbor*)
+Un esempio tipico di scenario che può anche capitare all'esame è avere un oggetto di cui non si conosce la valutazione, all'interno di una matrice in cui ci sono le preferenze di altri utenti (ovviamente in un caso reale la situazione è molto peggiore).
 ![[Pasted image 20261207130548.png]]
-Per capire se l'oggetto 5 può piacere ad alice, bisogna rispondere a 3 domande guidate:
-- Come misurare la **similarità** (ovvero come capire quanto due persone sono simili)
-- Come faccio a considerare gli altri utenti vicini o meno di alice?
-- Dopo aver capito i vicini, come uso le loro preferenze per capire cosa inserire nel dato mancante?
+Per capire se l'oggetto 5 può piacere ad Alice, bisogna rispondere a 3 domande guida:
+- Come misurare la **similarità** (ovvero come capire quanto due persone sono simili)?
+- Come faccio a stabilire quali altri utenti considerare vicini o meno ad Alice?
+- Dopo aver individuato i vicini, come uso le loro preferenze per capire cosa inserire nel dato mancante?
 
-La formula più comune che si usa per calcolare quanto due utenti sono vicini tra loro è il **coefficente di correlazione di Pearson**:
-$$sim(a,b)=\frac{\sum_{p\in P}{(r_{a,p}-\bar{r}_{a})(r_{b,p}-\bar{r}_{b})}}{\sqrt{\sum_{p\in P(r_{a,p}-\bar{r}_{a})^2}}\times \sqrt{\sum_{p\in P}(r_{b,p}-\bar{r}_{b})^2}}$$
-Leggenda:
+La formula più comune che si usa per calcolare quanto due utenti sono simili (vicini) tra loro è il **coefficiente di correlazione di Pearson**:
+$$sim(a,b)=\frac{\sum_{p\in P}{(r_{a,p}-\bar{r}_{a})(r_{b,p}-\bar{r}_{b})}}{\sqrt{\sum_{p\in P}(r_{a,p}-\bar{r}_{a})^2}\times \sqrt{\sum_{p\in P}(r_{b,p}-\bar{r}_{b})^2}}$$
+Legenda:
 - $a,b$ sono i due utenti (quanto $a$ è simile a $b$)
-- Il valore di similarità che può uscire è compreso tra $-1$ e $1$
-- $P$ è il set of items, rated both by $a$ and $b$
-- $r_{a,p}$ is reting of user $a$ for item $p$
-- $\bar{r}_{x}$ is avrage rating of user $x$
-Questa formula cicla tutit gli oggetti che hanno votatato entrambi gli utenti e una volta trovati valutiamo il voto dato dall'utente a per quell'oggetto ($r_{a,p}$) e stessa cosa nella parentesi successiva in $r_{bp}$.
+- Il valore di similarità che può risultare è compreso tra $-1$ e $1$
+- $P$ è l'insieme degli oggetti valutati sia da $a$ che da $b$
+- $r_{a,p}$ è la valutazione (voto) dell'utente $a$ per l'oggetto $p$
+- $\bar{r}_{x}$ è la valutazione media dell'utente $x$
 
-Calcolo la media dei voti del primo utente $\bar {r}_{a}$, questo mi serve per dargli un punteggio e per capire quindi se in media gli è piaciuto o no, se gli è piaciuto la prima espressione $(r_{a,p}-\bar{r}_{a})$ sarà $>0$ altrimenti $<0$.
+Questa formula cicla su tutti gli oggetti che entrambi gli utenti hanno votato e, una volta trovati, considera il voto dato dall'utente $a$ per quell'oggetto ($r_{a,p}$), facendo la stessa cosa nella parentesi successiva per l'utente $b$ ($r_{b,p}$).
+
+Calcolo la media dei voti del primo utente $\bar{r}_{a}$: questo mi serve come punteggio di riferimento per capire se, rispetto alla sua media, l'oggetto gli è piaciuto o no; se gli è piaciuto più della media, la prima espressione $(r_{a,p}-\bar{r}_{a})$ sarà $>0$, altrimenti $<0$.
 La stessa operazione viene eseguita per l'utente $b$.
-Per vedere se l'utente $a$ piace più della media il prodotto $p$, stessa cosa per $b$ e si moltiplica il loro risultato.
-Se sono concordi il valore tra i due è positivo ($>0$), se discordi è negativo ($<0$).
+In questo modo si vede se all'utente $a$ il prodotto $p$ piace più della media, si fa la stessa cosa per $b$ e si moltiplicano i due risultati.
+Se i due valori sono concordi il prodotto è positivo ($>0$), se sono discordi è negativo ($<0$).
 
-La parte sottostante è un fattore di normalizzazione, che serve imparare a memoria ma non ha gran signficato, serve solo per poterla portare nel range $[-1,1]$.
-#### Altre similiarità
-Un altro metodo oltre al metodo di Pearson è la **similarità del coseno**, anche se meno utilizzata nell'ambito del Collaborative filtering, perché ogni caso ha la sua peculiarità.
-Si usa nello stesso modo dell'Information Retrival.
+La parte sottostante (al denominatore) è un fattore di normalizzazione, che bisogna imparare a memoria ma non ha un gran significato intuitivo: serve solo per riportare il valore nel range $[-1,1]$.
+#### Altre similarità
+Un altro metodo, oltre a quello di Pearson, è la **similarità del coseno**, anche se è meno utilizzata nell'ambito del Collaborative Filtering, perché ogni caso ha le sue peculiarità.
+Si usa nello stesso modo dell'Information Retrieval.
 ![[Pasted image 20261207133607.png]]
-Se vogliamo comprendere la similarità tra Alice e l'utente2, guardiamo il vettore di Alice $[5,3,4,4]$ e le componenti del vettore dell'utente2 $[4,3,4,3]$.
-Eseguiamo il prodotto scalare: il primo elemento del primo vettore per il primo del secondo vettore il secondo con il secondo e così via. i risultati sommati tra loro. Poi normalizzato per il valore di normalizzazione.
+Se vogliamo calcolare la similarità tra Alice e l'utente 2, guardiamo il vettore di Alice $[5,3,4,4]$ e le componenti del vettore dell'utente 2 $[4,3,4,3]$.
+Eseguiamo il prodotto scalare: moltiplichiamo il primo elemento del primo vettore per il primo del secondo vettore, il secondo per il secondo e così via, sommando poi i risultati tra loro. Infine, il tutto viene diviso per il fattore di normalizzazione.
 ![[Pasted image 20261207134524.png]]
 
->[!NOTE] Similarità del coseno formula generale:
->$$sim_{c}(u,v)=\frac{{r_{u}}\times {r_{v}}}{||r_{u}||\times||r_{v}||}$$
+>[!NOTE] Formula generale della similarità del coseno
+>$$sim_{c}(u,v)=\frac{{r_{u}}\cdot {r_{v}}}{||r_{u}||\times||r_{v}||}$$
 
-Ovviamente la discrepanza tra la formula della similarità del coseno e quella di Pearson porta ad avere non sempre risultati simili tra loro.
+Ovviamente, la differenza tra la formula della similarità del coseno e quella di Pearson porta a non avere sempre risultati simili tra loro.
 ![[Pasted image 20261207173952.png]]
-Da qui si nota che un metodo fa avvicinare un utente più di un altro.
-C'è una versione miglirata che cerca di appiatire queste discrepanza, ma quelle che useremo sono queste 2.
+Da qui si nota che un metodo fa risultare un utente più vicino rispetto a un altro.
+Esiste una versione migliorata che cerca di appiattire queste discrepanze, ma quelle che useremo sono queste due.
 #### Come uso le preferenze per riempire la casella mancante?
 Lo si fa usando la seguente formula:
 $$pred(a,p)=\bar{r}_{a}+\frac{\sum_{b\in N}sim(a,b)\times(r_{b,p}-\bar{r}_{b})}{\sum_{b\in N}sim(a,b)}$$
-Qiesta formula calcola la **predizione** dell'utente $a$ per l'oggetto $p$.
-Per capire quanto l'utente $a$ gradisce l'oggetto $p$ bisogna sommare la media dei voti dell'utente $a$ con quanto piace ai vicini l'oggetto $p$ (se mediamente è piaciuto sarà >0 alterimenti <0) abbassando o alzando così il valore della media.
+Questa formula calcola la **predizione** del voto dell'utente $a$ per l'oggetto $p$.
+Per capire quanto l'utente $a$ gradisce l'oggetto $p$, bisogna sommare alla media dei voti dell'utente $a$ quanto l'oggetto $p$ piace ai vicini (se mediamente è piaciuto sarà $>0$, altrimenti $<0$), alzando o abbassando così il valore della media.
 
-$b\in N$ sono i vicini con la sommatoria sono tutti i vicini, scorro tutti gli utenti vicini, ed eseguo il prodotto tra quanto l'utente vicino ha gratito quell'oggetto ($r_{b,p}$ voto osservato) - la media del vicino osservato. Se lui è simile a me perché gli piace quell'oggetto è possibile che quindi piaccia anche all'utente $a$ e quindi lo portiamo nel ciclo, se invece l'ha gradito meno della media porterò nel ciclo dei valori negativi. Tutto questo valore viene **pesata** dalla similarità ($sim(a,b)$) così da vedere se è effettivamente simile a me, e se invece c'è discrepanza comunque la simalirtà farà abbassare il rating.
+Con $b\in N$ si indicano i vicini: tramite la sommatoria scorro tutti gli utenti vicini e calcolo la differenza tra quanto il vicino ha gradito quell'oggetto ($r_{b,p}$, voto osservato) e la media dei voti del vicino stesso ($\bar{r}_{b}$). Dato che il vicino è simile all'utente $a$, se l'oggetto gli è piaciuto più della media è possibile che piaccia anche all'utente $a$ e quindi portiamo nel ciclo un valore positivo; se invece l'ha gradito meno della media, porteremo nel ciclo dei valori negativi. Tutto questo valore viene **pesato** dalla similarità ($sim(a,b)$), così da tenere conto di quanto il vicino sia effettivamente simile all'utente $a$; se invece c'è discrepanza, la similarità ne ridurrà il peso sul rating.
+
 >[!NOTE] Predizione
->Prediction = target user's mean+weighted neighbor deviations for item $p$
+>Predizione = media dell'utente target + deviazioni pesate dei vicini per l'oggetto $p$
 
+Questa tipologia di algoritmi è vantaggiosa poiché non richiede una conoscenza di base su ciò di cui trattano gli oggetti, né tantomeno sul loro dominio: sono quindi algoritmi molto universali e basati sulla matematica.
+Garantiscono inoltre suggerimenti simili ma non troppo tra di loro, così da non avere solo un tipo di consigli fissi.
+### Problemi degli algoritmi di Collaborative Filtering
+Il primo problema è detto **avvio a freddo** (*cold start*): sappiamo che ogni utente rappresenta una riga nella matrice delle preferenze, ma questo funziona solo per utenti già presenti. Di fatto, per un utente nuovo (con un account appena creato) è impossibile calcolare i vicini; per questo molte piattaforme richiedono inizialmente di votare dei generi preferiti o degli oggetti a cui si può essere interessati, così da iniziare a popolare parzialmente la matrice.
+Un'altra alternativa per risolvere l'avvio a freddo (*cold start*) è fornire gli oggetti di tendenza come proposte iniziali, dato che generalmente tutti li conoscono.
+
+Un altro problema è la **sparsità dei dati**: nei casi d'uso reali, infatti (come Amazon e Netflix), le matrici non sono interamente popolate (come quelle d'esempio viste prima), ma sono più di questo tipo:
+![[Pasted image 20261207182252.png]]
+Si tratta di una matrice molto grande e poco popolata. Infatti, le piattaforme con pochi utenti attivi non useranno mai il Collaborative Filtering come algoritmo, poiché risulterebbe difficoltoso e poco efficace.
+
+Infatti, osservando l'esempio mostrato in figura, è difficile individuare un vicino per Alice, perché è diversa da tutti gli altri utenti; l'unica persona che le si avvicina, seppur molto poco, è Bob.
+
+Un problema legato ai precedenti è quello della **pecora grigia** (*grey sheep problem*):
+![[Pasted image 20261207182521.png]]
+Il nome spiega bene cosa si intende: Emma è la "pecora grigia" (in senso figurato, come una pecora nera fuori dal gregge) della matrice, poiché per l'oggetto 1 ha preferenze uguali a quelle di Alice e Bob ma totalmente lontane da Carol e David, mentre è vicina a Carol per l'oggetto 3 e lontana da Alice e Bob per l'oggetto 2. Quindi non si potrà mai individuare a pieno chi sia il vicino giusto per Emma, poiché rappresenta una tipologia di utente a sé stante.
+
+Un altro aspetto è legato alle **misure di similarità**: come detto prima, cambiando l'algoritmo di similarità si avranno risultati diversi; perciò bisogna calibrare e testare molte volte gli algoritmi per capire quale funziona meglio ed è il più efficace. Ovviamente, portando tutto questo in produzione in un'azienda, sarà richiesto un test molto lungo.
+
+Un altro problema dipende dalle **preferenze dell'utente**: ogni mia preferenza viene registrata sulla piattaforma, ma se dopo alcuni anni i miei gusti cambiano, di base non c'è modo di modificare o aggiornare queste preferenze passate (anche se molti software usano un peso temporale, si tratta comunque di soluzioni che si applicano sulla matrice e non sull'algoritmo stesso).
+Anche la **vulnerabilità alla manipolazione** di questo approccio crea problemi, poiché la creazione di profili falsi (*fake*) con specifiche preferenze può permetterci di far aumentare i voti dei nostri contenuti che vogliamo far salire di gradimento.
+
+Infine, la formula per il calcolo della similarità presenta un problema di **scalabilità**, poiché la similarità viene calcolata a coppie ($a,b$ ; $b,c$ ; ecc.), quindi la complessità è **quadratica** (su tutte le possibili coppie di utenti). In casi reali con un milione di utenti, dover effettuare nell'ordine di un milione $\times$ un milione di calcoli di similarità rende poco scalabile l'algoritmo standard di Collaborative Filtering.
