@@ -109,3 +109,17 @@ Per vedere se l'utente $a$ piace più della media il prodotto $p$, stessa cosa p
 Se sono concordi il valore tra i due è positivo ($>0$), se discordi è negativo ($<0$).
 
 La parte sottostante è un fattore di normalizzazione, che serve imparare a memoria ma non ha gran signficato, serve solo per poterla portare nel range $[-1,1]$.
+#### Altre similiarità
+Un altro metodo oltre al metodo di Pearson è la **similarità del coseno**, anche se meno utilizzata nell'ambito del Collaborative filtering, perché ogni caso ha la sua peculiarità.
+Si usa nello stesso modo dell'Information Retrival.
+![[Pasted image 20261207133607.png]]
+Se vogliamo comprendere la similarità tra Alice e l'utente2, guardiamo il vettore di Alice $[5,3,4,4]$ e le componenti del vettore dell'utente2 $[4,3,4,3]$.
+Eseguiamo il prodotto scalare: il primo elemento del primo vettore per il primo del secondo vettore il secondo con il secondo e così via. i risultati sommati tra loro. Poi normalizzato per il valore di normalizzazione.
+![[Pasted image 20261207134524.png]]
+
+>[!NOTE] Similarità del coseno formula generale:
+>$$sim_{c}(u,v)=\frac{{r_{u}}\times {r_{v}}}{||r_{u}||\times||r_{v}||}$$
+
+Ovviamente la discrepanza tra la formula della similarità del coseno e quella di Pearson porta ad avere non sempre risultati simili tra loro.
+C'è una versione miglirata che cerca di appiatire queste discrepanza, ma quelle che useremo sono queste 2.
+[32.14]
