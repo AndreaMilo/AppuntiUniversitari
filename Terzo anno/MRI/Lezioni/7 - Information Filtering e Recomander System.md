@@ -157,3 +157,24 @@ Un altro problema dipende dalle **preferenze dell'utente**: ogni mia preferenza 
 Anche la **vulnerabilità alla manipolazione** di questo approccio crea problemi, poiché la creazione di profili falsi (*fake*) con specifiche preferenze può permetterci di far aumentare i voti dei nostri contenuti che vogliamo far salire di gradimento.
 
 Infine, la formula per il calcolo della similarità presenta un problema di **scalabilità**, poiché la similarità viene calcolata a coppie ($a,b$ ; $b,c$ ; ecc.), quindi la complessità è **quadratica** (su tutte le possibili coppie di utenti). In casi reali con un milione di utenti, dover effettuare nell'ordine di un milione $\times$ un milione di calcoli di similarità rende poco scalabile l'algoritmo standard di Collaborative Filtering.
+### Improve the predictions [DA QUI]
+![[Pasted image 20261207192931.png]]
+Se un certo oggetto è stato votato da meno utenti totali è un informazione importante, poiché possiamo usarlo come fattore di pesature per complicare la legge di Pearson. Con questa nuova informazione data dall'IUF (che si comporta come l'IDF), la nuova formula di Pearson diventa:
+$$FWPC(u,v)=\frac{\sum_{i\in I_{uv}}\lambda_{i}(r_{ui}-\bar{r}_{u})(r_{vi}-\bar{r}_{v})}{\sqrt{ \sum_{i\in I_{uv}}\lambda_{i}(r_{ui}-\bar{r}_{u})^2 \sum_{i\in I_{uv}}\lambda_{i}(r_{vi}-\bar{r}_{v})^2}}$$
+Il lambda sta a raffigurare la pesatura aggiunta. Ora da PC (Pearson Correlation) abbiamo FWPC (Frequency-Weighted Pearson Correlation). La similitudine precedente viene moltiplicata al fattore lambda, dove sarà >0 se d'accordo con l'utente o <0 se disaccordo con l'utente. Il tutto sarà un valore piccolo se l'oggetto è comune, grande se l'oggetto è votato da una nicchia di persone.
+
+Utile per gli oggetti popolari ma non famosi.
+### Item-based Collaborative Filtering
+Un approccio alternativo di Collaborative Filtering non più basato sulla simalirità tra utenti è quello basato sugli oggetti, chiamato **Item-based collaborative filtering**.
+Amazon ad esempio lo usa, da ciò lo slogan: "se ti piace questo oggetto ti piacerà anche questo".
+
+Per comprenderlo riusciamo l'esempio di Alice:
+![[Pasted image 20261207194142.png]]
+
+Non lavoriamo più sulle righe, per trovare la similarità di alice, ma lavoriamo sulle colonne (di fatto gli oggetti simili al n.5).
+In questo caso **simile** non è più con **preferenze simili** e non è basato su **caratterisitche simili** (i metadati sono tipici del Contend-Based non del Collaborative Filtering), in questo caso il principio di similarità è il **voto simile da parte degli utenti**.
+
+Nell'esempio mostrato in figura avremmo usato Pearson se lavoravamo su user-based, per parsi qui invece si usa la similarità del coseno (come quella vista precedentemente nell'user-based).
+Quindi il nostro vettore non sarà la riga di Alice ma la colonna dell'oggetto 1: $[5,3,4,3,1]$ (dove 5 sarà ignorato poiché manca per l'item5). Trovo i simili tra l'item4 e l'item5 ed eseguiamo banalmente il resto dell'operazione spiegata in precedenza.
+
+La predizione in questo caso [1.37.53]
