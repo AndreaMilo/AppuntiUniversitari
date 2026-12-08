@@ -187,3 +187,11 @@ La similarità del coseno si fa in questo caso facendo ([DA SPIEGARE IN MODO BRE
 Di fatto di quella tabella se prendiamo la similarità dei 2 oggetti più simili per calcolare l'item5, effettueremo la moltiplicazione della similarità dell'oggetto 1 per il punteggio della riga soprostante di alice (5 in questo caso) sommato alla stessa operazione del 1 ma eseguita per l'oggetto 4 che in questo caso viene moltiplicato al valore 4 però.
 
 Anche in questo caso sarà la traccia e la scelta progettuale a dirci quali elementi prendere dei più simili e dove fermarci.
+#### Discussioni
+Anche in questo caso la scalabilità è un grande problema, per lo stesso motivo della versione utente. Amazon questo problema lo risolve ingegneristicamente eseguendo dei backup notturni delle similirità calcolati e non gli esegue invece a runtime nel momento che l'utente entra nella pagina, lo esegue in background e salvano le coppie così da presentarlo subito appena l'utente logga.
+Questo è più efficiente rispetto agli utenti, poiché gli oggetti ricevono meno voti rispetto alle mille attività che gli utenti possono eseguire. **Le righe si aggiornarno più frequentemente delle colonne**, per questo calcolare le similirità prima lo rende efficiente ancora usabile tutt'oggi con mille oggetti e utenti nella piattaforma.
+
+## Model-Based
+Tutte le tecniche viste fin ora fanno tutte parte della famiglia del **Memory-based** ed esegue le logiche bene o male simile all'information Retrival applicandoli a set diversi.
+
+I **Model-Based** invece sono la famiglia più vicina all'AI perché tendono quasi ad imparare un modello, non cerco utenti o oggetti simili, ma copstruisco un modello matematico che trova gli interessi dell'utente.
