@@ -228,18 +228,44 @@ $4$ sarà il risultato che si inserirà nella matrice dei film sotto Matrix.
 ![[Pasted image 20261208020743.png]]
 
 Questa tecnica richiede più tempo all'inizio per fattorizzare alle tabelle ma a lungo termine è migliore rispetto alla soluzione basata sui vicini.
-[DA QUI]
 >[!WARNING] Per l'esame
->Non dobbiamo calcolare la fattorizzazione della matrici, ma calcolare lo score del rating o altri dati, le tabelle fattorizzate ci saranno già fornite
-
-## Algoritmi Content-Based
-Questi algoritmi, rispetto a quelli collaborativi, tendono a consigliare oggetti in base a quelli già visualizzati in passato.
-Gli **attributi** e le **preferenze** che ruotano attorno ad essi sono il fulcro di questi algoritmi.
+>Non dobbiamo calcolare la fattorizzazione delle matrici, ma calcolare il punteggio della valutazione (*rating*) o altri dati; le tabelle già fattorizzate ci verranno fornite.
+## Algoritmi basati sul contenuto (*Content-Based*)
+Questi algoritmi, rispetto a quelli collaborativi, tendono a consigliare oggetti in base a quelli già visualizzati o apprezzati dall'utente in passato.
+Gli **attributi** degli oggetti e le **preferenze** che ruotano attorno ad essi sono il fulcro di questi algoritmi.
 ![[Pasted image 20261208022115.png]]
-Facendo un parallelo su come funziona questo paradigma è:
-- il profilo dell'utente con le sue preferenze
-- gli oggetti con le **descrizioni**, ovvero gli attributi e le caratteristiche degli oggetti
-Questi veranno posti nel Recommender System e saranno poi fornite le raccomandazioni.
+Schematizzando come funziona questo paradigma, abbiamo:
+- il profilo dell'utente con le sue preferenze;
+- gli oggetti con le rispettive **descrizioni**, ovvero i loro attributi e le loro caratteristiche.
+Questi elementi vengono dati in ingresso al sistema di raccomandazione (*Recommender System*), che fornirà poi i suggerimenti.
 
 Ogni utente della piattaforma è indipendente da tutti gli altri.
-E' un algoritmo che funziona su piattaforme anche con solo un utente, poiché forniscono oggetti simili a quelli già gradito da noi stessi. Possiamo quindi definire che ogni utente è totalmente **indipendente** viene definita **entità atomica** e ogni oggetto deve essere descritto da caratteristiche **testuali**.
+È un algoritmo che funziona anche su piattaforme con un solo utente, poiché fornisce oggetti simili a quelli già graditi dall'utente stesso. Possiamo quindi dire che ogni utente è totalmente **indipendente** (viene definito un'**entità atomica**) e che ogni oggetto deve essere descritto da caratteristiche (spesso **testuali**).
+
+Si confrontano le caratteristiche descrittive del profilo di un utente, costruito sulla base delle sue preferenze, per abbinarle agli articoli con descrizioni simili.
+Per esempio, se un profilo ha attributi legati allo sport, andremo ad associarlo a oggetti che hanno attributi riguardanti lo sport e non la cucina.
+
+Questo algoritmo comporta lo **svantaggio** di mantenere l'utente legato ad articoli della stessa zona di comfort, riproponendo molto spesso contenuti dello stesso tipo.
+I **vantaggi** principali rispetto al filtraggio collaborativo sono invece il non avere più:
+- l'**avvio a freddo sui nuovi oggetti** (*item cold start*): un nuovo oggetto viene inserito nel catalogo con i suoi attributi, i quali possono essere subito collegati a un utente con preferenze compatibili anche se nessun utente ha ancora votato quell'oggetto;
+- la **scarsa trasparenza delle raccomandazioni** (*less transparent recommendations*): le spiegazioni ora sono esplicite e testuali, quindi c'è un motivo ben chiaro per cui viene consigliato quel prodotto;
+- l'**impossibilità di sfruttare il contenuto degli oggetti** (*cannot exploit item content*): per natura in questo paradigma esistono gli attributi descrittivi, quindi gli oggetti avranno sempre un contesto informativo.
+### Architettura generale di un sistema basato sul contenuto (CBRS)
+![[Pasted image 20261208023409.png]]
+- **Passaggio 1 – Contenuto dell'oggetto:**
+  Partiamo dal prodotto e utilizziamo l'analizzatore del contenuto (*Content Analyzer*), che estrae gli attributi per gli oggetti; tutte queste informazioni vengono salvate, così da ottenere una **rappresentazione dell'oggetto**.
+- **Passaggio 2 – Profilazione:**
+  Nella profilazione si usano le conoscenze che si hanno sull'utente e le rappresentazioni degli oggetti costruite in precedenza. Il modulo di apprendimento del profilo (*Profile Learner*) mette in relazione queste caratteristiche tra loro creando un **profilo utente**.
+- **Passaggio 3 – Filtraggio e feedback dell'utente:**
+  Il componente di filtraggio finale (*Filtering Component*) confronta gli oggetti del catalogo con il profilo dell'utente (costruito precedentemente), individuando oggetti simili o con attributi sovrapposti a quelli del profilo per consigliarli all'utente.
+### Cos'è il contenuto?
+![[Pasted image 20261208024218.png]]
+Alla luce dello schema qui presente, si comprende bene che un oggetto può essere descritto sia tramite un **contenuto strutturato** sia tramite uno **non strutturato**.
+Il tipo di contenuto è particolarmente importante nella fase 1.
+#### Panoramica dei sistemi basati sul contenuto di base
+Gli approcci più moderni usano entrambe le tipologie di contenuto combinate insieme.
+Generalmente, però, lungo i tre passaggi precedenti, i contenuti vengono elaborati in modo diverso a seconda che abbiano o meno una struttura:
+- Nell'**analisi del contenuto** (*Content Analysis*), in caso di contenuto strutturato dobbiamo semplicemente recuperare i dati e salvarli. Se il testo invece non è strutturato, utilizziamo concetti già visti nell'*Information Retrieval*: tutta la pre-elaborazione dei dati (*preprocessing*: rimozione delle *stopword*, tokenizzazione, ecc.) verrà eseguita sul testo per estrapolare i termini chiave (o etichette, *tag*).
+- La **profilazione utente**, nel caso strutturato, inserisce le caratteristiche (*feature*) dei prodotti apprezzati dal mio account direttamente all'interno del mio profilo. Nel testo non strutturato, invece, rappresentiamo queste informazioni sotto forma di vettori: se mi piacciono 5 oggetti (ovvero 5 vettori), il mio profilo sarà costruito sulla base dell'algoritmo di Rocchio, cioè tramite il **centroide** di tali vettori.
+- Nella **raccomandazione**, nel caso strutturato avviene il calcolo della sovrapposizione (*overlap*) tra gli insiemi di parole chiave (*keyword*), così da stabilire se l'oggetto sia rilevante o meno. In quello non strutturato, invece, dobbiamo usare la **similarità del coseno** per capire quali sono gli oggetti più simili che possono interessare all'utente.
+![[Pasted image 20261208025209.png]]
