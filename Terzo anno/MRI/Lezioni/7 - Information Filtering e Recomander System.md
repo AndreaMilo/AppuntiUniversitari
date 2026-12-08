@@ -157,67 +157,66 @@ Un altro problema dipende dalle **preferenze dell'utente**: ogni mia preferenza 
 Anche la **vulnerabilità alla manipolazione** di questo approccio crea problemi, poiché la creazione di profili falsi (*fake*) con specifiche preferenze può permetterci di far aumentare i voti dei nostri contenuti che vogliamo far salire di gradimento.
 
 Infine, la formula per il calcolo della similarità presenta un problema di **scalabilità**, poiché la similarità viene calcolata a coppie ($a,b$ ; $b,c$ ; ecc.), quindi la complessità è **quadratica** (su tutte le possibili coppie di utenti). In casi reali con un milione di utenti, dover effettuare nell'ordine di un milione $\times$ un milione di calcoli di similarità rende poco scalabile l'algoritmo standard di Collaborative Filtering.
-### Improve the predictions [DA QUI]
+### Migliorare le predizioni
 ![[Pasted image 20261207192931.png]]
-Se un certo oggetto è stato votato da meno utenti totali è un informazione importante, poiché possiamo usarlo come fattore di pesature per complicare la legge di Pearson. Con questa nuova informazione data dall'IUF (che si comporta come l'IDF), la nuova formula di Pearson diventa:
+Il fatto che un certo oggetto sia stato votato da meno utenti in totale è un'informazione importante, poiché possiamo usarla come fattore di pesatura per affinare la formula di Pearson. Con questa nuova informazione data dall'**IUF** (frequenza inversa degli utenti, *Inverse User Frequency*, che si comporta come l'IDF), la nuova formula di Pearson diventa:
 $$FWPC(u,v)=\frac{\sum_{i\in I_{uv}}\lambda_{i}(r_{ui}-\bar{r}_{u})(r_{vi}-\bar{r}_{v})}{\sqrt{ \sum_{i\in I_{uv}}\lambda_{i}(r_{ui}-\bar{r}_{u})^2 \sum_{i\in I_{uv}}\lambda_{i}(r_{vi}-\bar{r}_{v})^2}}$$
-Il lambda sta a raffigurare la pesatura aggiunta. Ora da PC (Pearson Correlation) abbiamo FWPC (Frequency-Weighted Pearson Correlation). La similitudine precedente viene moltiplicata al fattore lambda, dove sarà >0 se d'accordo con l'utente o <0 se disaccordo con l'utente. Il tutto sarà un valore piccolo se l'oggetto è comune, grande se l'oggetto è votato da una nicchia di persone.
+Il parametro $\lambda_{i}$ rappresenta la pesatura aggiunta: si passa così dalla correlazione di Pearson semplice (**PC**, *Pearson Correlation*) alla correlazione di Pearson pesata sulla frequenza (**FWPC**, *Frequency-Weighted Pearson Correlation*). Il contributo sulla similarità del singolo oggetto (che sarà $>0$ se i due utenti sono concordi rispetto alla propria media, oppure $<0$ se sono in disaccordo) viene moltiplicato per il fattore $\lambda_{i}$: questo peso avrà un valore piccolo se l'oggetto è molto comune, e grande se invece l'oggetto è votato da una nicchia di persone.
 
-Utile per gli oggetti popolari ma non famosi.
-### Item-based Collaborative Filtering
-Un approccio alternativo di Collaborative Filtering non più basato sulla simalirità tra utenti è quello basato sugli oggetti, chiamato **Item-based collaborative filtering**.
-Amazon ad esempio lo usa, da ciò lo slogan: "se ti piace questo oggetto ti piacerà anche questo".
+Questo risulta utile per valorizzare gli oggetti apprezzati in una certa cerchia, ma non universalmente famosi.
+### Collaborative Filtering basato sugli oggetti (*Item-based Collaborative Filtering*)
+Un approccio alternativo di filtraggio collaborativo, non più basato sulla similarità tra utenti, è quello basato sugli oggetti, chiamato **Collaborative Filtering basato sugli oggetti** (*Item-based Collaborative Filtering*).
+Amazon ad esempio lo utilizza, e da ciò deriva la formula: *"Se ti piace questo oggetto, ti piacerà anche questo"*.
 
-Per comprenderlo riusciamo l'esempio di Alice:
+Per comprenderlo, riprendiamo l'esempio di Alice:
 ![[Pasted image 20261207194142.png]]
 
-Non lavoriamo più sulle righe, per trovare la similarità di alice, ma lavoriamo sulle colonne (di fatto gli oggetti simili al n.5).
-In questo caso **simile** non è più con **preferenze simili** e non è basato su **caratterisitche simili** (i metadati sono tipici del Contend-Based non del Collaborative Filtering), in questo caso il principio di similarità è il **voto simile da parte degli utenti**.
+Non lavoriamo più sulle righe per trovare gli utenti simili ad Alice, ma lavoriamo sulle colonne (cercando, di fatto, gli oggetti simili all'oggetto 5).
+In questo caso **simile** non significa più avere **preferenze simili** tra utenti e non si basa su **caratteristiche simili** degli oggetti (i metadati sono infatti tipici degli approcci basati sul contenuto, *Content-Based*, e non del *Collaborative Filtering*): qui il principio di similarità è aver ricevuto **voti simili da parte degli utenti**.
 
-Nell'esempio mostrato in figura avremmo usato Pearson se lavoravamo su user-based, per parsi qui invece si usa la similarità del coseno (come quella vista precedentemente nell'user-based).
-Quindi il nostro vettore non sarà la riga di Alice ma la colonna dell'oggetto 1: $[5,3,4,3,1]$ (dove 5 sarà ignorato poiché manca per l'item5). Trovo i simili tra l'item4 e l'item5 ed eseguiamo banalmente il resto dell'operazione spiegata in precedenza.
+Nell'esempio mostrato in figura avremmo usato Pearson se avessimo lavorato con un approccio basato sugli utenti (*user-based*); per prassi, qui si usa invece la **similarità del coseno** (già vista in precedenza).
+Quindi il nostro vettore non sarà più la riga di Alice, ma la colonna dell'oggetto 1: $[5,3,4,3,1]$ (dove il primo voto, $5$, verrà ignorato poiché per l'oggetto 5 manca la valutazione di Alice). Calcoliamo allo stesso modo la similarità con l'oggetto 5 per tutti gli altri oggetti (fino all'oggetto 4) ed eseguiamo il resto dell'operazione spiegata in precedenza.
 
-La predizione in questo caso funziona come prima ma adattata alla nuova concezione di questi algoritmi, quindi lavorando sugli oggetti simili e non gli utenti simili
+La predizione in questo caso funziona in modo analogo a prima, ma adattata alla nuova logica dell'algoritmo, lavorando quindi sugli oggetti simili (tra quelli già valutati dall'utente $u$, indicati con $ratedItem(u)$) e non sugli utenti simili:
 $$pred(u,p)=\frac{\sum_{i\in ratedItem(u)}sim(i,p)\times r_{u,i}}{\sum_{i\in ratedItem(u)} sim(i,p)}$$
- Ne sussegue un esempio d'uso:
- ![[Pasted image 20261208004730.png]]
- (nello screen non si vede il risultato di $||v_{5}||$ ma è $\sqrt{51}$)
-La similarità del coseno si fa in questo caso facendo ([DA SPIEGARE IN MODO BREVE MA SOSTANZIOSO]).
+Segue un esempio d'uso:
+![[Pasted image 20261208004730.png]]
+(nell'immagine non si vede il risultato di $||v_{5}||$, ma è $\sqrt{51}$)
+La similarità del coseno tra due oggetti si calcola considerando i rispettivi vettori colonna limitati ai soli utenti che hanno valutato entrambi gli oggetti (escludendo quindi Alice): al **numeratore** si esegue il prodotto scalare tra i due vettori (moltiplicando a coppie i voti dati dallo stesso utente ai due oggetti e sommando i risultati), mentre al **denominatore** si moltiplicano le norme euclidee dei due vettori, ciascuna ottenuta come radice quadrata della somma dei quadrati dei voti (ad esempio, per l'oggetto 5: $||v_5|| = \sqrt{3^2+5^2+4^2+1^2} = \sqrt{51}$).
 ![[Pasted image 20261208005327.png]]
-Di fatto di quella tabella se prendiamo la similarità dei 2 oggetti più simili per calcolare l'item5, effettueremo la moltiplicazione della similarità dell'oggetto 1 per il punteggio della riga soprostante di alice (5 in questo caso) sommato alla stessa operazione del 1 ma eseguita per l'oggetto 4 che in questo caso viene moltiplicato al valore 4 però.
+Di fatto, da quella tabella, se prendiamo la similarità dei 2 oggetti più simili per calcolare la predizione sull'oggetto 5, moltiplicheremo la similarità dell'oggetto 1 per il punteggio presente nella riga soprastante di Alice ($5$, in questo caso) e sommeremo il risultato alla stessa operazione eseguita per l'oggetto 4, la cui similarità viene invece moltiplicata per il valore $4$ (dividendo infine il tutto per la somma delle due similarità).
 
-Anche in questo caso sarà la traccia e la scelta progettuale a dirci quali elementi prendere dei più simili e dove fermarci.
-#### Discussioni
-Anche in questo caso la scalabilità è un grande problema, per lo stesso motivo della versione utente. Amazon questo problema lo risolve ingegneristicamente eseguendo dei backup notturni delle similirità calcolati e non gli esegue invece a runtime nel momento che l'utente entra nella pagina, lo esegue in background e salvano le coppie così da presentarlo subito appena l'utente logga.
-Questo è più efficiente rispetto agli utenti, poiché gli oggetti ricevono meno voti rispetto alle mille attività che gli utenti possono eseguire. **Le righe si aggiornarno più frequentemente delle colonne**, per questo calcolare le similirità prima lo rende efficiente ancora usabile tutt'oggi con mille oggetti e utenti nella piattaforma.
+Anche in questo caso saranno la traccia o la scelta progettuale a dirci quali e quanti elementi prendere tra i più simili e dove fermarci.
+#### Discussione
+Anche in questo caso la scalabilità è un grande problema, per lo stesso motivo della versione basata sugli utenti. Amazon risolve questo problema a livello ingegneristico eseguendo calcoli e salvataggi periodici notturni delle similarità, invece di calcolarle in tempo reale (*a runtime*) nel momento in cui l'utente entra nella pagina: l'operazione viene svolta in secondo piano (*in background*) salvando le coppie di oggetti simili, così da poter mostrare subito i suggerimenti appena l'utente effettua l'accesso.
+Questo approccio è più efficiente rispetto a quello basato sugli utenti, poiché gli oggetti sono più stabili rispetto alle mille attività che i singoli utenti possono eseguire. **Le righe si aggiornano più frequentemente e significativamente delle colonne**: per questo motivo, precalcolare le similarità rende il metodo efficiente e tuttora utilizzabile anche su piattaforme con moltissimi oggetti e utenti.
 
-## Model-Based
-Tutte le tecniche viste fin ora fanno tutte parte della famiglia del **Memory-based** ed esegue le logiche bene o male simile all'information Retrival applicandoli a set diversi.
+## Approcci basati su modello (*Model-Based*)
+Tutte le tecniche viste finora fanno parte della famiglia dei metodi basati sulla memoria (**Memory-Based**) e seguono logiche simili a quelle dell'*Information Retrieval*, applicandole però a insiemi di dati diversi.
 
-I **Model-Based** invece sono la famiglia più vicina all'AI perché tendono quasi ad imparare un modello, non cerco utenti o oggetti simili, ma copstruisco un modello matematico che trova gli interessi dell'utente.
+I metodi basati su modello (**Model-Based**), invece, rappresentano la famiglia più vicina all'intelligenza artificiale perché tendono ad apprendere un modello dai dati: non cerco più utenti o oggetti simili, ma costruisco un modello matematico che individua gli interessi dell'utente.
 
-Il motivo per cui Amazon è uno dei pochi macro che usa il sistema dei Neighborhood-based CF è perché è impostato da anni in queste matrici, molti altri sistemi marco (come Netflix) non usano questo sistema perché vittime dei problemi tipici della matrici elencati prima (scalabilità, utente nuovo, ecc...).
-Le piattaforme moderne come Netflix usano altre tecniche basato sull'idea di **fattorizzare la matrice**.
-Nella pratica questa tecnica viene fatta tramite
+Il motivo per cui Amazon è uno dei pochi grandi sistemi che usa l'approccio di *Collaborative Filtering* basato sul vicinato (*Neighborhood-based CF*) è che è impostato da anni su queste matrici; molti altri grandi sistemi (come Netflix), invece, non usano questo approccio perché risentirebbero dei problemi tipici delle matrici elencati prima (scalabilità, nuovo utente, sparsità, ecc.).
+Le piattaforme moderne come Netflix usano altre tecniche basate sull'idea di **fattorizzare la matrice**.
+Nella pratica, questa tecnica viene realizzata tramite:
 >[!WARNING] SVD
->SVD= Decomposizione valori singolari
+>SVD = Decomposizione ai valori singolari (*Singular Value Decomposition*)
 
-L'obiettivo della fattorizzazione delle matrici è rendere più compatta la matrice senza perdere informazioni.
-Questa è una possibile soluzione nei recommender per eliminare il problema della **sparsità** ed evitare la ricerca dei vicini oggetti/utenti ogni volta che si deve eseguire una ricerca.
+L'obiettivo della fattorizzazione delle matrici è rendere più compatta la matrice senza perdere le informazioni rilevanti.
+Questa è una possibile soluzione nei sistemi di raccomandazione per superare il problema della **sparsità** ed evitare la ricerca degli utenti o oggetti vicini ogni volta che si deve generare una raccomandazione.
 ### SVD
-La formula dell'SVD ci dice che una generica matrice $M$ formata dalla $n\times m$, si può scomporre in tre matrici:
-- $U$: matrice con stesse righe di quella iniziale e $k$ colonne
-- $\sum$: matrice quadrata con dimensioni $k\times k$. Utile per eseguire il ponte tra le due matrici $U$ e $V^T$. Chiamata S o SUM
-- $V^T$: matrice trasposta che avrà dimensioni $k\times m$
-$$M=U\sum V^T$$
-Dove $k<n$ e supponendo che $k=10$ che il valore che vogliamo rendere compatta la nostra matrice di fine.
-Dove:
-- $n$: utenti - righe
-- $m$: oggetti - colonne
+La formula della SVD ci dice che una generica matrice $M$ di dimensioni $n\times m$ si può scomporre (o approssimare) in tre matrici:
+- $U$: matrice con lo stesso numero di righe di quella iniziale e $k$ colonne ($n\times k$)
+- $\Sigma$: matrice diagonale quadrata di dimensioni $k\times k$, utile per fare da ponte tra le due matrici $U$ e $V^T$; è chiamata $\Sigma$ (*Sigma*) o $S$
+- $V^T$: matrice trasposta di dimensioni $k\times m$
+$$M \approx U\Sigma V^T$$
+Dove $k < n$ (e $k < m$): supponiamo ad esempio $k=10$, che è la dimensione con cui vogliamo rendere compatta la nostra matrice finale, sapendo che:
+- $n$: utenti (righe)
+- $m$: oggetti (colonne)
 
-Questa decomposizione segue le regole basiche della matrici, quindi dividendo una matrice in 3 matrici che tra loro danno quella iniziale.
-$k$ viene definito **fattore latente**, dove in matematica sono l'unione di tante colonne in una colonna sola. Nel nostro caso quindi gli oggetti delle colonne diventeranno compattati in un unica colonna di un unico genere (esempio). Ovviamente per esser funzionante $k\ll m$
+Questa decomposizione segue le regole di base del prodotto tra matrici, scomponendo una matrice in tre matrici che, moltiplicate tra loro, restituiscono (o approssimano) quella iniziale.
+$k$ rappresenta il numero di **fattori latenti**, che intuitivamente riassumono l'informazione di tante colonne in poche dimensioni. Nel nostro caso, ad esempio, tante colonne relative ai singoli oggetti verranno compattate in un'unica colonna associata a un certo genere. Ovviamente, perché ciò sia efficace, deve valere $k\ll m$ (e $k\ll n$).
 ![[Pasted image 20261208012909.png]]
 
-Dopo aver creato le due colonne compattate $U$ e $V^T$ eseguo il prodotto scalare tra riga di $U$ e colonna di $V^T$ per controllare un certo utente verso un certo oggetto, così da non cercare più i vicini ed eliminare sparsità e scalabilità.
-Qui si crea un altro problema però, perdo il signficato a discapito di non avere caselle vuote, non so più chi ha votato cosa.
+Dopo aver ottenuto le matrici compattate $U$ e $V^T$, eseguo il prodotto scalare tra la riga dell'utente in $U$ e la colonna dell'oggetto in $V^T$ (tenendo conto dei pesi in $\Sigma$) per stimare l'interesse di un certo utente verso un determinato oggetto, così da non dover più cercare i vicini e superare i problemi di **sparsità** e **scalabilità**.
+Qui però si crea un altro problema: a fronte del vantaggio di non avere più caselle vuote, si perde il **significato diretto** (l'interpretabilità) dei dati, poiché dai fattori latenti non si legge più direttamente chi ha votato cosa.
