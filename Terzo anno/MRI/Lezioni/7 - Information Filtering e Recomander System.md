@@ -207,7 +207,7 @@ Questa è una possibile soluzione nei recommender per eliminare il problema dell
 ### SVD
 La formula dell'SVD ci dice che una generica matrice $M$ formata dalla $n\times m$, si può scomporre in tre matrici:
 - $U$: matrice con stesse righe di quella iniziale e $k$ colonne
-- $\sum$: matrice quadrata con dimensioni $k\times k$
+- $\sum$: matrice quadrata con dimensioni $k\times k$. Utile per eseguire il ponte tra le due matrici $U$ e $V^T$. Chiamata S o SUM
 - $V^T$: matrice trasposta che avrà dimensioni $k\times m$
 $$M=U\sum V^T$$
 Dove $k<n$ e supponendo che $k=10$ che il valore che vogliamo rendere compatta la nostra matrice di fine.
@@ -216,4 +216,8 @@ Dove:
 - $m$: oggetti - colonne
 
 Questa decomposizione segue le regole basiche della matrici, quindi dividendo una matrice in 3 matrici che tra loro danno quella iniziale.
-$k$ viene definito **fattore latente**, dove in matematica sono l'unione di tante colonne 
+$k$ viene definito **fattore latente**, dove in matematica sono l'unione di tante colonne in una colonna sola. Nel nostro caso quindi gli oggetti delle colonne diventeranno compattati in un unica colonna di un unico genere (esempio). Ovviamente per esser funzionante $k\ll m$
+![[Pasted image 20261208012909.png]]
+
+Dopo aver creato le due colonne compattate $U$ e $V^T$ eseguo il prodotto scalare tra riga di $U$ e colonna di $V^T$ per controllare un certo utente verso un certo oggetto, così da non cercare più i vicini ed eliminare sparsità e scalabilità.
+Qui si crea un altro problema però, perdo il signficato a discapito di non avere caselle vuote, non so più chi ha votato cosa.
