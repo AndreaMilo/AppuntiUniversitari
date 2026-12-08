@@ -269,50 +269,53 @@ Generalmente, però, lungo i tre passaggi precedenti, i contenuti vengono elabor
 - La **profilazione utente**, nel caso strutturato, inserisce le caratteristiche (*feature*) dei prodotti apprezzati dal mio account direttamente all'interno del mio profilo. Nel testo non strutturato, invece, rappresentiamo queste informazioni sotto forma di vettori: se mi piacciono 5 oggetti (ovvero 5 vettori), il mio profilo sarà costruito sulla base dell'algoritmo di Rocchio, cioè tramite il **centroide** di tali vettori.
 - Nella **raccomandazione**, nel caso strutturato avviene il calcolo della sovrapposizione (*overlap*) tra gli insiemi di parole chiave (*keyword*), così da stabilire se l'oggetto sia rilevante o meno. In quello non strutturato, invece, dobbiamo usare la **similarità del coseno** per capire quali sono gli oggetti più simili che possono interessare all'utente.
 ![[Pasted image 20261208025209.png]]
-#### Similarità di Dice [DA QUI]
-La similarità di Dice si calcola facendo la cardinalità dell'intersezione delle features presenti nel profilo con quelle del catalogo, moltiplicata per la coppia sul totale possibile delle features. Quindi un certo tipo di dato strutturato non testo usa questa formula.
+#### Similarità di Dice
+La **similarità di Dice** si calcola prendendo la cardinalità dell'intersezione tra le *feature* presenti nel profilo e quelle dell'oggetto nel catalogo, moltiplicata per $2$ e divisa per la somma totale delle *feature* dei due insiemi. Quindi, per questo tipo di dato **strutturato** (non testuale), si usa questa formula.
 Avendo:
 - $u$: utente
 - $b$: oggetto
-- $k_{u}$: features utente
-- $k_{b}$: features oggetto
+- $k_{u}$: insieme delle *feature* dell'utente
+- $k_{b}$: insieme delle *feature* dell'oggetto
 $$sim(u,b)=\frac{2|k_{u}\cap k_{b}|}{|k_{u}|+|k_{b}|}$$
 ![[Pasted image 20261208193053.png]]
 ![[Pasted image 20261208192915.png]]
->[!ERROR] Attenzione Errata corrige
->Le features del libro *The Night of the Gun* è 8 e non 9, basta contarle
+>[!ERROR] Attenzione: Errata corrige
+>Le *feature* del libro *The Night of the Gun* sono $8$ e non $9$, basta contarle.
 
 Guardando lo schema possiamo capire cosa viene raccomandato al primo utente.
 
-Da notare però che con questo approccio tutte le colonne della tabella hanno tutte la stessa importanza, ciò ovviamente non ci permette di dare pesi diversi alle categorie.
-Un altro problema è legato ai valori numerici, il libro raccomandato nell'esempio ha un prezzo totalmente sproporzionato rispetto a quello consigliato, mentre con qualche matching in meno si avrebbe avuto un libro con un prezzo già più simile a quello iniziale.
+Da notare però che con questo approccio tutte le colonne della tabella hanno la stessa importanza; ciò ovviamente non ci permette di dare **pesi diversi** alle categorie.
+Un altro problema è legato ai **valori numerici**: il libro raccomandato nell'esempio ha un prezzo totalmente sproporzionato rispetto a quello gradito dall'utente, mentre con qualche *matching* in meno si sarebbe avuto un libro con un prezzo già più simile a quello iniziale.
 
-Con questo tipo di approcci ci serve quindi qualcosa di molto più **flessibile**.
-Per rendere questo sistema più flessibile è l'aggiunta del **testo**, quindi implementarte dei reccomendem system content-based seguendo le strutture del Vector Space Model, dato che funziona con l'information retrivial funzionerà anche per il filtering.
-Usando questa nuova implementazione avremo sempre una matrice solo che la matrice non è termine-documento ma termine-oggetto.
-Ciascun oggetto del catalogo sarà usata come se fosse un testo di un documento.
-Possiamo ereditere tutte le definizione, tecniche e specifiche dell'IR anche nell'ambito dei Recomander content-based. Al posto di query avremo i profili e al posto di documenti avremo degli oggetti.
+Con questo tipo di approccio ci serve quindi qualcosa di molto più **flessibile**.
+La soluzione per rendere questo sistema più flessibile è l'aggiunta del **testo**, quindi implementare dei Recommender System *Content-Based* seguendo la struttura del **Vector Space Model**: dato che funziona con l'*Information Retrieval*, funzionerà anche per l'*Information Filtering*.
+Usando questa nuova implementazione avremo sempre una matrice, solo che non sarà più *termine-documento* ma **termine-oggetto**.
+Ciascun oggetto del catalogo sarà usato come se fosse il testo di un documento.
+Possiamo ereditare tutte le definizioni, le tecniche e le specifiche dell'IR anche nell'ambito dei Recommender System *Content-Based*. Al posto delle *query* avremo i **profili** e al posto dei documenti avremo gli **oggetti**.
 
-Sulle righe quindi andranno i generi, tag, autori, ciò che può aiutare a descrivere l'oggetto.
-Andando ad avere questa matrice vettoriale.
-Dove ogni colonna sarà un vettore.
+Sulle righe andranno quindi i generi, i *tag*, gli autori e tutto ciò che può aiutare a descrivere l'oggetto.
+Andremo così ad avere una matrice nello spazio vettoriale in cui ogni colonna sarà un **vettore**.
 ![[Pasted image 20261208194406.png]]
-In questo caso Matrix sarà: $v_{1}=(1.204,0.903,0,0.125,0)^T$ e così via per ognuno.
-Essendo vettori possiamo porli sullo spazio
+In questo caso *Matrix* sarà: $v_{1}=(1.204,0.903,0,0.125,0)^T$, e così via per ognuno.
+Essendo vettori, possiamo porli nello spazio.
 ![[Pasted image 20261208194534.png]]
-I film simili nello spazio saranno quindi più vicini tra loro.
+Nello spazio, i film simili saranno quindi più vicini tra loro.
 
-In questo scenario il profilo dell'utente viene creato tramite **centroide** ovvero il vettore medio che fonde tra di loro i diversi vettori.
-Supponiamo di avere l'utente che gradisce *Matrix* e *Ritorno al Futuro*, il suo vettore avrà il valore medio tra quei due punti
+In questo scenario il profilo dell'utente viene creato tramite il **centroide**, ovvero il vettore medio che fonde tra di loro i diversi vettori.
+Supponiamo di avere un utente che gradisce *Matrix* e *Ritorno al Futuro*: il suo vettore avrà il valore medio tra quei due punti.
 ![[Pasted image 20261208194736.png]]
-Non creo più un insieme di parole chiave, ma creo un vettore che si pone a metà tra tutte le preferenze.
+Non creo più un insieme di parole chiave (*keyword*), ma creo un vettore che si pone a metà tra tutte le preferenze.
 
-Una volta fatto ciò, bisogna rappresentarlo, per farlo usiamo lo stesso ragionamento del Retrival, porre quindi il profilo utente come se fosse la query e i gli oggetti sono i documenti e quindi dobbiamo trovare la similarità tra essi e ciò che si avvicina sarà la **raccomandazione**.
+Una volta fatto ciò, bisogna rappresentarlo nello spazio: per farlo usiamo lo stesso ragionamento dell'*Information Retrieval*, ponendo quindi il **profilo utente** come se fosse la *query* e gli **oggetti** come se fossero i documenti; dobbiamo quindi trovare la **similarità** tra essi e ciò che si avvicina di più sarà la **raccomandazione**.
 ![[Pasted image 20261208195101.png]]
 ### Approcci alternativi
-Un altra metodologia è il **kNN Content-based**. Dove k è una costante a nostra scelta e NN sta per Neirest Neighbour, questa metodologia fa sempre riferimento all'algoritmo di Rocchio e pone nello spazio sia gli oggetti che ho votato che qeulli che non ho votato.
-L'approccio funziona sulla base degli oggetti che non sono stati votati, si va a cercare i k oggetti più vicini nello spazio.
-Per vicinanza non si intende il voto ma le caratterisitiche testuali.
-Se i 3 (ponendo k a 3) più vicini non sono stati graditi allora anche quello consigliato si presume che non sia gradito e viceversa.
+#### kNN
+Un'altra metodologia è il **kNN Content-Based**, dove $k$ è una costante a nostra scelta e *NN* sta per *Nearest Neighbor*. Questa metodologia fa sempre riferimento al **Vector Space Model** e pone nello spazio sia gli oggetti che ho votato sia quelli che non ho votato.
+Per valutare gli oggetti che non sono stati votati, si vanno a cercare nello spazio i $k$ oggetti (già votati) più vicini.
+Per **vicinanza** non si intende il voto, ma le **caratteristiche testuali**.
+Se i $3$ più vicini (ponendo $k=3$) non sono stati graditi, allora anche l'oggetto in esame si presume che non sia gradito, e viceversa.
 ![[Pasted image 20261208195800.png]]
-Gli oggetti sconosciuti nello spazio ereditano l'etichetta delle preferenze che le stanno attorno.
+Gli oggetti sconosciuti nello spazio ereditano l'etichetta delle preferenze che gli stanno attorno.
+#### Rocchio
+Un altro approccio alternativo è l'**algoritmo di Rocchio**. Questo perché nei metodi visti finora (tranne il *kNN*) non andavamo a dare peso alle cose non piaciute, ma solo a quelle che piacciono, cosa che invece nel *Collaborative Filtering* si faceva. Rocchio quindi ci permette di creare un **centroide** degli oggetti graditi a partire da ciò che piace (come visto prima per il contenuto) e uno per quelli non graditi (come visto nella *Text Categorization*). In questo modo creiamo due vettori diversi e quindi due centroidi, estendendo il *Vector Space Model* classico. Rocchio viene applicato in modo abbastanza simile al precedente *kNN*: gli oggetti ignoti più vicini al centroide delle preferenze positive diventano *like*, mentre quelli più vicini al centroide dei *dislike* vengono posti tra i non piaciuti.
+![[Pasted image 20261208200907.png]]
