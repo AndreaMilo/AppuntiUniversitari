@@ -195,3 +195,25 @@ Questo è più efficiente rispetto agli utenti, poiché gli oggetti ricevono men
 Tutte le tecniche viste fin ora fanno tutte parte della famiglia del **Memory-based** ed esegue le logiche bene o male simile all'information Retrival applicandoli a set diversi.
 
 I **Model-Based** invece sono la famiglia più vicina all'AI perché tendono quasi ad imparare un modello, non cerco utenti o oggetti simili, ma copstruisco un modello matematico che trova gli interessi dell'utente.
+
+Il motivo per cui Amazon è uno dei pochi macro che usa il sistema dei Neighborhood-based CF è perché è impostato da anni in queste matrici, molti altri sistemi marco (come Netflix) non usano questo sistema perché vittime dei problemi tipici della matrici elencati prima (scalabilità, utente nuovo, ecc...).
+Le piattaforme moderne come Netflix usano altre tecniche basato sull'idea di **fattorizzare la matrice**.
+Nella pratica questa tecnica viene fatta tramite
+>[!WARNING] SVD
+>SVD= Decomposizione valori singolari
+
+L'obiettivo della fattorizzazione delle matrici è rendere più compatta la matrice senza perdere informazioni.
+Questa è una possibile soluzione nei recommender per eliminare il problema della **sparsità** ed evitare la ricerca dei vicini oggetti/utenti ogni volta che si deve eseguire una ricerca.
+### SVD
+La formula dell'SVD ci dice che una generica matrice $M$ formata dalla $n\times m$, si può scomporre in tre matrici:
+- $U$: matrice con stesse righe di quella iniziale e $k$ colonne
+- $\sum$: matrice quadrata con dimensioni $k\times k$
+- $V^T$: matrice trasposta che avrà dimensioni $k\times m$
+$$M=U\sum V^T$$
+Dove $k<n$ e supponendo che $k=10$ che il valore che vogliamo rendere compatta la nostra matrice di fine.
+Dove:
+- $n$: utenti - righe
+- $m$: oggetti - colonne
+
+Questa decomposizione segue le regole basiche della matrici, quindi dividendo una matrice in 3 matrici che tra loro danno quella iniziale.
+$k$ viene definito **fattore latente**, dove in matematica sono l'unione di tante colonne 
