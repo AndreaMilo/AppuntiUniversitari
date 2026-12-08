@@ -319,3 +319,45 @@ Gli oggetti sconosciuti nello spazio ereditano l'etichetta delle preferenze che 
 #### Rocchio
 Un altro approccio alternativo è l'**algoritmo di Rocchio**. Questo perché nei metodi visti finora (tranne il *kNN*) non andavamo a dare peso alle cose non piaciute, ma solo a quelle che piacciono, cosa che invece nel *Collaborative Filtering* si faceva. Rocchio quindi ci permette di creare un **centroide** degli oggetti graditi a partire da ciò che piace (come visto prima per il contenuto) e uno per quelli non graditi (come visto nella *Text Categorization*). In questo modo creiamo due vettori diversi e quindi due centroidi, estendendo il *Vector Space Model* classico. Rocchio viene applicato in modo abbastanza simile al precedente *kNN*: gli oggetti ignoti più vicini al centroide delle preferenze positive diventano *like*, mentre quelli più vicini al centroide dei *dislike* vengono posti tra i non piaciuti.
 ![[Pasted image 20261208200907.png]]
+## Recommendation as Text Classification
+[DA QUI]
+Dobbiamo classificare un documento in una categoria, quando vogliamo costruire un classificiatroe per la raccomandazione dobbiamo classificiarlo nelle due classi a noi disponibli, like e dislike, sulla base delle loro descrizioni.
+Partiamo dalla matrice dei nostri documenti (immaginandoli come item)
+![[Pasted image 20261208203258.png]]
+Definiamo il vocabolario delle preferenze e in fine andiamo ad introdurre il problema della classificazione, ovvero aggiungere la colonna del training set. Voglio predirre sulla base delle caraterisitfche presenti se l'utente preferisce o meno l'oggetto 6.
+![[Pasted image 20261208203455.png]]
+Da qui l'utente preferisce l'oggetto 1,3,4 e non preferisce il 2 e il 5.
+
+Sto costruendo un classificatore di testo per un utente specifico, questo porta ad un problema, perché costruire questo classificatore per ogni utente diventa dispendioso, specialmente calcolarlo per ogni preferenza.
+
+Per comprendere cosa va nella label6 usiamo la **probabilità Baiesiana**. Applico il teorema di Bayes per la probabilità che il documento sia 1 e sia 0 dato il documento.
+Spacchetto il documento nelle features che lo rappresentano, quindi andando a calcolar ela probabilità di quando ogni singola features (recommender, intelligent, learing, school) sia 1 o sia 0
+![[Pasted image 20261208203813.png]]
+- Andiamo a vedere quante volte Recommender è 1 quando la Label è 1 (La label 1 appare 3 volte), ci da probabilità 3 su 3.
+- Così stessa cosa per intelligent, appare 2 volte su 3
+- Learnign seguendo lo stesso passaggio sarà 1 su 3, quante volte learning è 0 quando label è 1
+- Anche school nella riga 6 è 0 quindi quante volte appare lo 0 in corrispondenza della label 1 è 2 su 3.
+Andando a fare il prodotto delle probabilità singole ci da la Probabilità ad 1 che è la probabiltià complessiva
+
+Ripetiamo la stessa procedura per label a 0
+![[Pasted image 20261208204324.png]]
+
+L'etichetta sarà 1 se A>B altirmento sarà 0. Dove A è l'operazione di like e B quella di dislike.
+Come si evince la probabilità che sia 1 è maggiore rispetto a quella che sarà 0, allora il nostro classificatore avrà 1 nel punto che stavamo scoprendo.
+
+Alcuni esercizi di Text Classification quindi potranno essere applicati anche alla Raccomandetion.
+### Problemi e cambiamenti
+Questi approcci content-based sono basilari ed è vero che risolvono i problemi dei collaborative filtering ma hanno anche degli svantaggi:
+- **Feature coverage**: trovare del testo è problematico e non è semplice raccogliere il testo disponibile con l'analyzer
+- **Sovraspecializzazione (Overspecialization)**: I recommender sono content-based, e i loro vantaggi cadono nel problema di andare a consigliare sempre cose simili e mai nuove
+- **User Cold Start**: Come il collaborative-filtering anche qui abbiamo problemi nella raccomandazione, per gli item abbiamo visto che non si pone questo problema, ma per quanto riguarda un utente nuovo alla creazione del suo profilo non ho features che possono farmi capire cosa può interessargli
+- **Scarsa comprensione del testo**: per quanto questi modelli lavorano sul testo, questo è proprio il problema alla base di questi modelli, lo si comprende dall'esempio sottostante:
+  ![[Pasted image 20261208205237.png]]
+  Come si evince molte parole sono trattate con leggerezza, python è si il codice di programmazione ma anche l'animale o java che può essere anche la marca di caffé.
+  Supponiamo che l'utente è interessato alla programmazione, avrà dei pesi alti nelle parole chiave di code, java, python, programming e 0 al caffe e ai rettili.
+  
+  Eseguendo la similarità del coseno avremo un metch sbagliato, poiché Pyhon sarà trattato come stringa e non un significato pensato alle spalle.
+  ![[Pasted image 20261208205739.png]]
+#### Soluzione
+Per andare controtendenza al problema della comprensione del testo è passare ad approcci più intelligenti, chiamati **Knowledge-Aware**, quindi ci si sposta in un altro paradigma rispetto ai **Conent-Based**.
+Non ci si basa più sule keywords ma sui concetti, ogni parola chiave ha una sua semantica così da non avere casi ambigui come quello precedente. Tutt'ora questa è la frontiera più moderna su cui si sta avanzando ancora la ricerca informatico tecnologica.
