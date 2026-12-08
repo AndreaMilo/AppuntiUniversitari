@@ -229,3 +229,17 @@ $4$ sarà il risultato che si inserirà nella matrice dei film sotto Matrix.
 
 Questa tecnica richiede più tempo all'inizio per fattorizzare alle tabelle ma a lungo termine è migliore rispetto alla soluzione basata sui vicini.
 [DA QUI]
+>[!WARNING] Per l'esame
+>Non dobbiamo calcolare la fattorizzazione della matrici, ma calcolare lo score del rating o altri dati, le tabelle fattorizzate ci saranno già fornite
+
+## Algoritmi Content-Based
+Questi algoritmi, rispetto a quelli collaborativi, tendono a consigliare oggetti in base a quelli già visualizzati in passato.
+Gli **attributi** e le **preferenze** che ruotano attorno ad essi sono il fulcro di questi algoritmi.
+![[Pasted image 20261208022115.png]]
+Facendo un parallelo su come funziona questo paradigma è:
+- il profilo dell'utente con le sue preferenze
+- gli oggetti con le **descrizioni**, ovvero gli attributi e le caratteristiche degli oggetti
+Questi veranno posti nel Recommender System e saranno poi fornite le raccomandazioni.
+
+Ogni utente della piattaforma è indipendente da tutti gli altri.
+E' un algoritmo che funziona su piattaforme anche con solo un utente, poiché forniscono oggetti simili a quelli già gradito da noi stessi. Possiamo quindi definire che ogni utente è totalmente **indipendente** viene definita **entità atomica** e ogni oggetto deve essere descritto da caratteristiche **testuali**.
