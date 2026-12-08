@@ -186,11 +186,11 @@ La similarità del coseno tra due oggetti si calcola considerando i rispettivi v
 ![[Pasted image 20261208005327.png]]
 Di fatto, da quella tabella, se prendiamo la similarità dei 2 oggetti più simili per calcolare la predizione sull'oggetto 5, moltiplicheremo la similarità dell'oggetto 1 per il punteggio presente nella riga soprastante di Alice ($5$, in questo caso) e sommeremo il risultato alla stessa operazione eseguita per l'oggetto 4, la cui similarità viene invece moltiplicata per il valore $4$ (dividendo infine il tutto per la somma delle due similarità).
 
-Anche in questo caso saranno la traccia o la scelta progettuale a dirci quali e quanti elementi prendere tra i più simili e dove fermarci.
+>[!NOTE] Quando fermarsi?
+>Anche in questo caso saranno la traccia o la scelta progettuale a dirci quali e quanti elementi prendere tra i più simili e dove fermarci.
 #### Discussione
 Anche in questo caso la scalabilità è un grande problema, per lo stesso motivo della versione basata sugli utenti. Amazon risolve questo problema a livello ingegneristico eseguendo calcoli e salvataggi periodici notturni delle similarità, invece di calcolarle in tempo reale (*a runtime*) nel momento in cui l'utente entra nella pagina: l'operazione viene svolta in secondo piano (*in background*) salvando le coppie di oggetti simili, così da poter mostrare subito i suggerimenti appena l'utente effettua l'accesso.
 Questo approccio è più efficiente rispetto a quello basato sugli utenti, poiché gli oggetti sono più stabili rispetto alle mille attività che i singoli utenti possono eseguire. **Le righe si aggiornano più frequentemente e significativamente delle colonne**: per questo motivo, precalcolare le similarità rende il metodo efficiente e tuttora utilizzabile anche su piattaforme con moltissimi oggetti e utenti.
-
 ## Approcci basati su modello (*Model-Based*)
 Tutte le tecniche viste finora fanno parte della famiglia dei metodi basati sulla memoria (**Memory-Based**) e seguono logiche simili a quelle dell'*Information Retrieval*, applicandole però a insiemi di dati diversi.
 
@@ -202,7 +202,7 @@ Nella pratica, questa tecnica viene realizzata tramite:
 >[!WARNING] SVD
 >SVD = Decomposizione ai valori singolari (*Singular Value Decomposition*)
 
-L'obiettivo della fattorizzazione delle matrici è rendere più compatta la matrice senza perdere le informazioni rilevanti.
+L'obiettivo della fattorizzazione delle matrici è rendere più **compatta** la matrice senza perdere le informazioni rilevanti.
 Questa è una possibile soluzione nei sistemi di raccomandazione per superare il problema della **sparsità** ed evitare la ricerca degli utenti o oggetti vicini ogni volta che si deve generare una raccomandazione.
 ### SVD
 La formula della SVD ci dice che una generica matrice $M$ di dimensioni $n\times m$ si può scomporre (o approssimare) in tre matrici:
@@ -215,8 +215,17 @@ Dove $k < n$ (e $k < m$): supponiamo ad esempio $k=10$, che è la dimensione con
 - $m$: oggetti (colonne)
 
 Questa decomposizione segue le regole di base del prodotto tra matrici, scomponendo una matrice in tre matrici che, moltiplicate tra loro, restituiscono (o approssimano) quella iniziale.
-$k$ rappresenta il numero di **fattori latenti**, che intuitivamente riassumono l'informazione di tante colonne in poche dimensioni. Nel nostro caso, ad esempio, tante colonne relative ai singoli oggetti verranno compattate in un'unica colonna associata a un certo genere. Ovviamente, perché ciò sia efficace, deve valere $k\ll m$ (e $k\ll n$).
+$k$ rappresenta il numero di **fattori latenti**, che intuitivamente riassumono l'informazione di tante colonne in poche dimensioni. Nel nostro caso, ad esempio, tante colonne relative ai singoli oggetti verranno compattate in un'unica colonna associata a un certo genere musicale o di prodotti. Ovviamente, perché ciò sia efficace, deve valere $k\ll m$ (e $k\ll n$).
 ![[Pasted image 20261208012909.png]]
 
 Dopo aver ottenuto le matrici compattate $U$ e $V^T$, eseguo il prodotto scalare tra la riga dell'utente in $U$ e la colonna dell'oggetto in $V^T$ (tenendo conto dei pesi in $\Sigma$) per stimare l'interesse di un certo utente verso un determinato oggetto, così da non dover più cercare i vicini e superare i problemi di **sparsità** e **scalabilità**.
-Qui però si crea un altro problema: a fronte del vantaggio di non avere più caselle vuote, si perde il **significato diretto** (l'interpretabilità) dei dati, poiché dai fattori latenti non si legge più direttamente chi ha votato cosa.
+Qui però si crea un altro problema: a fronte del vantaggio di non avere più caselle vuote, si perde il **significato diretto** dei dati, poiché dai fattori latenti non si legge più direttamente chi ha votato cosa.
+
+Per capire che voto Giulia darebbe a Matrix, ad esempio, bisogna eseguire il prodotto scalare.
+Contando che $p(Giulia)=(1.1,2.1,0.3)$ ogni elemento di questo vettore sarà moltiplicato per $q$. Andando ad avere:
+![[Pasted image 20261208020651.png]]
+$4$ sarà il risultato che si inserirà nella matrice dei film sotto Matrix.
+![[Pasted image 20261208020743.png]]
+
+Questa tecnica richiede più tempo all'inizio per fattorizzare alle tabelle ma a lungo termine è migliore rispetto alla soluzione basata sui vicini.
+[DA QUI]
