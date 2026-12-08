@@ -63,20 +63,22 @@ Le strategie **personalizzate**, invece, adattano i suggerimenti (come contenuti
 - **Content-Based:** raccomanda oggetti simili a quelli apprezzati in passato dall'utente analizzandone il contenuto e le caratteristiche (tramite *Keywords / TF-IDF* o *Semantic Embeddings*).
 - **Collaborative Filtering:** sfrutta le preferenze e le interazioni passate di molti utenti per individuare pattern comuni, utilizzando metodi basati su vicinato (*Neighborhood*: User-/Item-kNN), fattori latenti (*Latent Factors*: MF / BPR) o reti neurali e grafi (*Neural / Graph*: NCF / LightGCN).
 - **Hybrid & Knowledge-Aware:** combina più strategie tra loro oppure integra basi di conoscenza esterne, come i **Knowledge Graphs**, per migliorare la qualità delle raccomandazioni.
-### Panoramica dei paradigmi
-I paradigmi di raccomandazione possono quindi essere:
+### Riepilogo delle modalità e dei modelli
+Riassumendo quanto visto finora, le principali modalità e fonti informative di raccomandazione sono quindi:
 - **Non-personalized Recommendations**: un raccomandatore prende degli item e genera una lista ordinata tramite degli score non personalizzati.
 - **Personalized Recommendations**: si vanno a conoscere le abitudini dell'utente per produrre una lista di raccomandazioni su misura.
 - **Collaborative**: si basa sui dati della community, per esempio l'espressione di feedback.
 - **Content-Based**: Il famoso "*mostrami altro simile*", è una combinazione tra le informazioni del profilo utente e le caratteristiche del prodotto.
 - **Hybrid**: unisce più fonti informative (profilo/contesto, dati della community, feature degli item, modelli di conoscenza) e/o combina meccanismi diversi.
-#### Paradigmi, modelli e focus dei Recommender System
-I recommender system si classificano lungo due assi complementari:
-1. **Paradigma**: il paradigma valuta come generare le raccomandazioni, che possono essere generate tramite il **Memory-based** (senza apprendere un modello ma basandosi su similarità e confronti) e **Model-based** (apprendere un modello di dati).
-2. **Modello di raccomandazione**: il modello di raccomandazione è la forma informativa che può essere scelta tra i precedenti descritti, quindi Collaborative, Content-based o Hybrid.
+#### I due assi di classificazione: paradigmi e modelli
+Per mettere ordine, i Recommender System si classificano lungo due assi complementari:
+1. **Paradigma** (*come* vengono generate le raccomandazioni): tramite approccio **Memory-based** (senza apprendere un modello, ma basandosi direttamente su similarità e confronti) oppure **Model-based** (apprendendo un modello matematico dai dati).
+2. **Modello di raccomandazione** (*quale* fonte informativa viene usata): può essere scelto tra quelli appena riassunti sopra, quindi *Collaborative*, *Content-Based* o *Hybrid*.
 
-Il corso si concentrerà maggiormente sui **Content-based** (Articoli consigliati simili a quelli che un utente ha apprezzato in passato, basati sulle caratteristiche degli articoli stessi) e **Collaborative Filtering** (Sfruttamento dei pattern nelle interazioni utente-articolo per individuare utenti o articoli simili, tipicamente attraverso l'apprendimento di **rappresentazioni latenti** a partire dai dati di interazione.) 
-#### Esempi
+Il corso si concentrerà maggiormente sui **Content-Based** (articoli consigliati simili a quelli che un utente ha apprezzato in passato, basati sulle caratteristiche degli articoli stessi) e sul **Collaborative Filtering** (sfruttamento dei pattern nelle interazioni utente-articolo per individuare utenti o articoli simili, anche attraverso l'apprendimento di **rappresentazioni latenti** a partire dai dati di interazione).
+## Filtraggio Collaborativo (*Collaborative Filtering*)
+Iniziamo dal primo grande modello su cui si concentra il corso, partendo dagli approcci **Memory-Based** (basati sul vicinato) per poi passare più avanti a quelli *Model-Based*.
+### Idea di base ed esempi
 Nel box _"Chi ha acquistato questo articolo ha acquistato anche"_ di Amazon, il **Collaborative Filtering** sfrutta la _"wisdom of the crowd"_ partendo dall'assunto che persone con gusti simili in passato avranno gusti simili in futuro (Resnick e Varian, 1997). 
 Identifica utenti con profilo simile a quello target per generare raccomandazioni *Top-N*.
 
@@ -124,6 +126,8 @@ Ovviamente, la differenza tra la formula della similarità del coseno e quella d
 ![[Pasted image 20261207173952.png]]
 Da qui si nota che un metodo fa risultare un utente più vicino rispetto a un altro.
 Esiste una versione migliorata che cerca di appiattire queste discrepanze, ma quelle che useremo sono queste due.
+#### Come stabilire quali utenti considerare vicini?
+Una volta calcolata la similarità (rispondendo alla prima domanda guida), passiamo alla seconda domanda: per stabilire chi entra nell'insieme $N$ dei **vicini** di Alice si selezionano i **top-$k$** utenti con valore di similarità più alto, oppure tutti quelli che superano una certa **soglia** prefissata (negli esercizi sarà la traccia o una scelta progettuale a indicarci quanti vicini considerare).
 #### Come uso le preferenze per riempire la casella mancante?
 Lo si fa usando la seguente formula:
 $$pred(a,p)=\bar{r}_{a}+\frac{\sum_{b\in N}sim(a,b)\times(r_{b,p}-\bar{r}_{b})}{\sum_{b\in N}sim(a,b)}$$
@@ -157,9 +161,10 @@ Un altro problema dipende dalle **preferenze dell'utente**: ogni mia preferenza 
 Anche la **vulnerabilità alla manipolazione** di questo approccio crea problemi, poiché la creazione di profili falsi (*fake*) con specifiche preferenze può permetterci di far aumentare i voti dei nostri contenuti che vogliamo far salire di gradimento.
 
 Infine, la formula per il calcolo della similarità presenta un problema di **scalabilità**, poiché la similarità viene calcolata a coppie ($a,b$ ; $b,c$ ; ecc.), quindi la complessità è **quadratica** (su tutte le possibili coppie di utenti). In casi reali con un milione di utenti, dover effettuare nell'ordine di un milione $\times$ un milione di calcoli di similarità rende poco scalabile l'algoritmo standard di Collaborative Filtering.
-### Migliorare le predizioni
+### Migliorare le predizioni: affinare la similarità di Pearson
+Prima di vedere varianti pensate per mitigare problemi strutturali come la scalabilità (come l'approccio *Item-Based* nella sezione successiva), vediamo un modo per migliorare la qualità delle predizioni nel caso *User-Based*, affinando il calcolo della similarità.
 ![[Pasted image 20261207192931.png]]
-Il fatto che un certo oggetto sia stato votato da meno utenti in totale è un'informazione importante, poiché possiamo usarla come fattore di pesatura per affinare la formula di Pearson. Con questa nuova informazione data dall'**IUF** (frequenza inversa degli utenti, *Inverse User Frequency*, che si comporta come l'IDF), la nuova formula di Pearson diventa:
+Non tutti gli oggetti votati in comune hanno infatti lo stesso peso informativo: il fatto che un certo oggetto sia stato votato da meno utenti in totale è un'informazione importante, poiché possiamo usarla come fattore di pesatura per affinare la formula di Pearson. Con questa nuova informazione data dall'**IUF** (frequenza inversa degli utenti, *Inverse User Frequency*, che si comporta come l'IDF), la nuova formula di Pearson diventa:
 $$FWPC(u,v)=\frac{\sum_{i\in I_{uv}}\lambda_{i}(r_{ui}-\bar{r}_{u})(r_{vi}-\bar{r}_{v})}{\sqrt{ \sum_{i\in I_{uv}}\lambda_{i}(r_{ui}-\bar{r}_{u})^2 \sum_{i\in I_{uv}}\lambda_{i}(r_{vi}-\bar{r}_{v})^2}}$$
 Il parametro $\lambda_{i}$ rappresenta la pesatura aggiunta: si passa così dalla correlazione di Pearson semplice (**PC**, *Pearson Correlation*) alla correlazione di Pearson pesata sulla frequenza (**FWPC**, *Frequency-Weighted Pearson Correlation*). Il contributo sulla similarità del singolo oggetto (che sarà $>0$ se i due utenti sono concordi rispetto alla propria media, oppure $<0$ se sono in disaccordo) viene moltiplicato per il fattore $\lambda_{i}$: questo peso avrà un valore piccolo se l'oggetto è molto comune, e grande se invece l'oggetto è votato da una nicchia di persone.
 
@@ -269,8 +274,9 @@ Generalmente, però, lungo i tre passaggi precedenti, i contenuti vengono elabor
 - La **profilazione utente**, nel caso strutturato, inserisce le caratteristiche (*feature*) dei prodotti apprezzati dal mio account direttamente all'interno del mio profilo. Nel testo non strutturato, invece, rappresentiamo queste informazioni sotto forma di vettori: se mi piacciono 5 oggetti (ovvero 5 vettori), il mio profilo sarà costruito sulla base dell'algoritmo di Rocchio, cioè tramite il **centroide** di tali vettori.
 - Nella **raccomandazione**, nel caso strutturato avviene il calcolo della sovrapposizione (*overlap*) tra gli insiemi di parole chiave (*keyword*), così da stabilire se l'oggetto sia rilevante o meno. In quello non strutturato, invece, dobbiamo usare la **similarità del coseno** per capire quali sono gli oggetti più simili che possono interessare all'utente.
 ![[Pasted image 20261208025209.png]]
-#### Similarità di Dice
-La **similarità di Dice** si calcola prendendo la cardinalità dell'intersezione tra le *feature* presenti nel profilo e quelle dell'oggetto nel catalogo, moltiplicata per $2$ e divisa per la somma totale delle *feature* dei due insiemi. Quindi, per questo tipo di dato **strutturato** (non testuale), si usa questa formula.
+#### Caso strutturato: Similarità di Dice
+Partendo dal primo caso visto nella panoramica sopra, ovvero quello con **contenuto strutturato** (non testuale), per misurare la sovrapposizione (*overlap*) tra profilo utente e oggetto si usa la **similarità di Dice**.
+Questa si calcola prendendo la cardinalità dell'intersezione tra le *feature* presenti nel profilo e quelle dell'oggetto nel catalogo, moltiplicata per $2$ e divisa per la somma totale delle *feature* dei due insiemi.
 Avendo:
 - $u$: utente
 - $b$: oggetto
@@ -286,9 +292,9 @@ Guardando lo schema possiamo capire cosa viene raccomandato al primo utente.
 
 Da notare però che con questo approccio tutte le colonne della tabella hanno la stessa importanza; ciò ovviamente non ci permette di dare **pesi diversi** alle categorie.
 Un altro problema è legato ai **valori numerici**: il libro raccomandato nell'esempio ha un prezzo totalmente sproporzionato rispetto a quello gradito dall'utente, mentre con qualche *matching* in meno si sarebbe avuto un libro con un prezzo già più simile a quello iniziale.
-
-Con questo tipo di approccio ci serve quindi qualcosa di molto più **flessibile**.
-La soluzione per rendere questo sistema più flessibile è l'aggiunta del **testo**, quindi implementare dei Recommender System *Content-Based* seguendo la struttura del **Vector Space Model**: dato che funziona con l'*Information Retrieval*, funzionerà anche per l'*Information Filtering*.
+#### Caso non strutturato: Vector Space Model e centroide
+Visti i limiti del caso strutturato sui pesi uguali e sui valori numerici, con questo tipo di approccio ci serve quindi qualcosa di molto più **flessibile**.
+La soluzione per rendere questo sistema più flessibile è passare al **contenuto non strutturato** tramite l'aggiunta del **testo**, andando quindi a implementare dei Recommender System *Content-Based* seguendo la struttura del **Vector Space Model**: dato che funziona con l'*Information Retrieval*, funzionerà anche per l'*Information Filtering*.
 Usando questa nuova implementazione avremo sempre una matrice, solo che non sarà più *termine-documento* ma **termine-oggetto**.
 Ciascun oggetto del catalogo sarà usato come se fosse il testo di un documento.
 Possiamo ereditare tutte le definizioni, le tecniche e le specifiche dell'IR anche nell'ambito dei Recommender System *Content-Based*. Al posto delle *query* avremo i **profili** e al posto dei documenti avremo gli **oggetti**.
@@ -320,44 +326,43 @@ Gli oggetti sconosciuti nello spazio ereditano l'etichetta delle preferenze che 
 Un altro approccio alternativo è l'**algoritmo di Rocchio**. Questo perché nei metodi visti finora (tranne il *kNN*) non andavamo a dare peso alle cose non piaciute, ma solo a quelle che piacciono, cosa che invece nel *Collaborative Filtering* si faceva. Rocchio quindi ci permette di creare un **centroide** degli oggetti graditi a partire da ciò che piace (come visto prima per il contenuto) e uno per quelli non graditi (come visto nella *Text Categorization*). In questo modo creiamo due vettori diversi e quindi due centroidi, estendendo il *Vector Space Model* classico. Rocchio viene applicato in modo abbastanza simile al precedente *kNN*: gli oggetti ignoti più vicini al centroide delle preferenze positive diventano *like*, mentre quelli più vicini al centroide dei *dislike* vengono posti tra i non piaciuti.
 ![[Pasted image 20261208200907.png]]
 ## Recommendation as Text Classification
-[DA QUI]
-Dobbiamo classificare un documento in una categoria, quando vogliamo costruire un classificiatroe per la raccomandazione dobbiamo classificiarlo nelle due classi a noi disponibli, like e dislike, sulla base delle loro descrizioni.
-Partiamo dalla matrice dei nostri documenti (immaginandoli come item)
+Dobbiamo classificare un documento in una categoria: quando vogliamo costruire un **classificatore** per la raccomandazione, dobbiamo classificare gli oggetti nelle due classi a noi disponibili, *like* e *dislike*, sulla base delle loro descrizioni.
+Partiamo dalla matrice dei nostri documenti (immaginandoli come *item*).
 ![[Pasted image 20261208203258.png]]
-Definiamo il vocabolario delle preferenze e in fine andiamo ad introdurre il problema della classificazione, ovvero aggiungere la colonna del training set. Voglio predirre sulla base delle caraterisitfche presenti se l'utente preferisce o meno l'oggetto 6.
+Definiamo il **vocabolario**, le **preferenze** e infine andiamo a introdurre il problema della classificazione, ovvero aggiungiamo la colonna del *training set*. Voglio predire, sulla base delle caratteristiche presenti, se l'utente preferisce o meno l'oggetto 6.
 ![[Pasted image 20261208203455.png]]
-Da qui l'utente preferisce l'oggetto 1,3,4 e non preferisce il 2 e il 5.
+Da qui vediamo che l'utente preferisce gli oggetti 1, 3, 4 e non preferisce il 2 e il 5.
 
-Sto costruendo un classificatore di testo per un utente specifico, questo porta ad un problema, perché costruire questo classificatore per ogni utente diventa dispendioso, specialmente calcolarlo per ogni preferenza.
+Sto costruendo un **classificatore di testo** per un utente specifico: questo porta a un problema, perché costruire questo classificatore per ogni utente diventa dispendioso, specialmente dovendolo calcolare per ogni preferenza.
 
-Per comprendere cosa va nella label6 usiamo la **probabilità Baiesiana**. Applico il teorema di Bayes per la probabilità che il documento sia 1 e sia 0 dato il documento.
-Spacchetto il documento nelle features che lo rappresentano, quindi andando a calcolar ela probabilità di quando ogni singola features (recommender, intelligent, learing, school) sia 1 o sia 0
+Per comprendere cosa va nella *Label6* usiamo la **probabilità bayesiana**. Applico il **teorema di Bayes** per calcolare la probabilità che la *label* sia $1$ oppure $0$ dato il documento.
+Spacchetto il documento nelle *feature* che lo rappresentano, andando quindi a calcolare la probabilità che ogni singola *feature* (*recommender*, *intelligent*, *learning*, *school*) sia $1$ o $0$ data la classe.
 ![[Pasted image 20261208203813.png]]
-- Andiamo a vedere quante volte Recommender è 1 quando la Label è 1 (La label 1 appare 3 volte), ci da probabilità 3 su 3.
-- Così stessa cosa per intelligent, appare 2 volte su 3
-- Learnign seguendo lo stesso passaggio sarà 1 su 3, quante volte learning è 0 quando label è 1
-- Anche school nella riga 6 è 0 quindi quante volte appare lo 0 in corrispondenza della label 1 è 2 su 3.
-Andando a fare il prodotto delle probabilità singole ci da la Probabilità ad 1 che è la probabiltià complessiva
+- Andiamo a vedere quante volte *recommender* è $1$ quando la *label* è $1$ (la *label* $1$ appare 3 volte): ci dà probabilità 3 su 3.
+- Stessa cosa per *intelligent*: appare 2 volte su 3.
+- *Learning*, seguendo lo stesso passaggio, sarà 1 su 3, ovvero quante volte *learning* è $0$ quando la *label* è $1$.
+- Anche *school* nella riga 6 è $0$, quindi vediamo quante volte appare lo $0$ in corrispondenza della *label* $1$: è 2 su 3.
 
-Ripetiamo la stessa procedura per label a 0
+Andando a fare il prodotto delle singole probabilità otteniamo la probabilità associata al valore $1$, che è la **probabilità complessiva**.
+
+Ripetiamo la stessa procedura per la *label* a $0$.
 ![[Pasted image 20261208204324.png]]
+L'**etichetta** sarà $1$ se $A > B$, altrimenti sarà $0$, dove $A$ corrisponde al calcolo per *like* e $B$ a quello per *dislike*.
+Come si evince, la probabilità che sia $1$ è maggiore rispetto a quella che sia $0$: allora il nostro classificatore assegnerà $1$ nel punto che stavamo scoprendo.
 
-L'etichetta sarà 1 se A>B altirmento sarà 0. Dove A è l'operazione di like e B quella di dislike.
-Come si evince la probabilità che sia 1 è maggiore rispetto a quella che sarà 0, allora il nostro classificatore avrà 1 nel punto che stavamo scoprendo.
-
-Alcuni esercizi di Text Classification quindi potranno essere applicati anche alla Raccomandetion.
+Alcuni esercizi di *Text Classification*, quindi, potranno essere applicati anche alla *Recommendation*.
 ### Problemi e cambiamenti
-Questi approcci content-based sono basilari ed è vero che risolvono i problemi dei collaborative filtering ma hanno anche degli svantaggi:
-- **Feature coverage**: trovare del testo è problematico e non è semplice raccogliere il testo disponibile con l'analyzer
-- **Sovraspecializzazione (Overspecialization)**: I recommender sono content-based, e i loro vantaggi cadono nel problema di andare a consigliare sempre cose simili e mai nuove
-- **User Cold Start**: Come il collaborative-filtering anche qui abbiamo problemi nella raccomandazione, per gli item abbiamo visto che non si pone questo problema, ma per quanto riguarda un utente nuovo alla creazione del suo profilo non ho features che possono farmi capire cosa può interessargli
-- **Scarsa comprensione del testo**: per quanto questi modelli lavorano sul testo, questo è proprio il problema alla base di questi modelli, lo si comprende dall'esempio sottostante:
+Questi approcci *Content-Based* sono basilari ed è vero che risolvono alcuni problemi del *Collaborative Filtering*, ma hanno anche degli **svantaggi**:
+- **Feature Coverage**: trovare del testo è problematico e non è semplice raccogliere il testo disponibile con l'*analyzer*.
+- **Sovraspecializzazione (*Overspecialization*)**: i recommender sono *Content-Based* e cadono nel problema di andare a consigliare sempre cose simili e mai nuove.
+- **User Cold Start**: come nel *Collaborative Filtering*, anche qui abbiamo problemi nella raccomandazione iniziale; per gli *item* abbiamo visto che non si pone questo problema, ma per quanto riguarda un utente nuovo, alla creazione del suo profilo non ho *feature* che possano farmi capire cosa può interessargli.
+- **Scarsa comprensione del testo**: per quanto questi modelli lavorino sul testo, proprio questo è il problema alla loro base, come si comprende dall'esempio sottostante:
   ![[Pasted image 20261208205237.png]]
-  Come si evince molte parole sono trattate con leggerezza, python è si il codice di programmazione ma anche l'animale o java che può essere anche la marca di caffé.
-  Supponiamo che l'utente è interessato alla programmazione, avrà dei pesi alti nelle parole chiave di code, java, python, programming e 0 al caffe e ai rettili.
+  Come si evince, molte parole sono trattate con leggerezza: *Python* è sì il linguaggio di programmazione ma anche l'animale, così come *Java*, che può essere anche una marca di caffè.
+  Supponiamo che l'utente sia interessato alla programmazione: avrà dei pesi alti nelle parole chiave *code*, *java*, *python*, *programming* e $0$ per il caffè e i rettili.
   
-  Eseguendo la similarità del coseno avremo un metch sbagliato, poiché Pyhon sarà trattato come stringa e non un significato pensato alle spalle.
+  Eseguendo la **similarità del coseno** avremo un *match* sbagliato, poiché *Python* sarà trattato come semplice stringa e non con un significato alle spalle.
   ![[Pasted image 20261208205739.png]]
 #### Soluzione
-Per andare controtendenza al problema della comprensione del testo è passare ad approcci più intelligenti, chiamati **Knowledge-Aware**, quindi ci si sposta in un altro paradigma rispetto ai **Conent-Based**.
-Non ci si basa più sule keywords ma sui concetti, ogni parola chiave ha una sua semantica così da non avere casi ambigui come quello precedente. Tutt'ora questa è la frontiera più moderna su cui si sta avanzando ancora la ricerca informatico tecnologica.
+La soluzione per andare in controtendenza rispetto al problema della comprensione del testo è passare ad approcci più intelligenti, chiamati **Knowledge-Aware**: ci si sposta quindi in un altro paradigma rispetto ai **Content-Based**.
+Non ci si basa più sulle *keyword* ma sui **concetti**: ogni parola chiave ha una sua **semantica**, così da non avere casi ambigui come quello precedente. Tuttora questa è la frontiera più moderna su cui sta ancora avanzando la ricerca informatico-tecnologica.
