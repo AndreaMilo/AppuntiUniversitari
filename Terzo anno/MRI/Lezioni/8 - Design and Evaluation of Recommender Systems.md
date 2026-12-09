@@ -33,6 +33,10 @@ Il sistema deve conoscere e deve saper adattarsi all'utente, per questo la **qua
 Il **tempo di risposta** anche è fodnamentale per non perdere i clienti, poiché al momento della ricerca la risposta deve essere entro i 3 secondi, perché dopo quella soglia si è studiato che l'utente perde interesse trasformando un potenziale cliente in un utente che darà feedback negativo. La scalabilità come già speigat nelle lezioni precedenti è importante perché dobbiamo risucre a reggere tot numero di persone che si collegnao al servizio contemporaneamente e lasciando il servizio solido senza latenze.
 La scalabilità può essere misurata in **massimo quante racommandazione on-line si riescano per secondo ad eseguire**.
 a low response time is not necessary and not sufficient for scalability • a RS with all the logic embedded in the client-side may take 100 ms to provide recommendations, regardless of the number of users (scalable) • a RS with all the logic is the server, might require 10 ms to recommend one user and 10 secs to recommend 1000 users (not scalable).
+A livello di **performance** invece è importante avere una CPU, memoria e storage ottimali per far girare il loro servizio online e senza problemi di sistema.
+La **sicurezza** è uno dei problema da gestire in modo delicato perché dare accesso ad un RS a tutti i lati aziendali porterebbe a sbalsi, errori tipici e aumentare il costo dei token dell'LLM utilizzato per gestire il tutto esaurendo i token e rimandendo fermo in attesa a livello aziendlae. Solo alcuni tipi di informazione utente possono essere collezionate e immagazzinate, se no si sfocia in violazione della privacy e un ottima sicurazza aumenta la robustezza agli attacchi.
+Se sento che i miei dati sono minacciati posso richiedere (secondo la legge Americana) la sottomissione di quei dati, bisogna stare attenti da software a software e da paese a paese in base alle leggi sulla privacy.
+
 #### Dominio
 Il recommender varia a seconda del dominio applicativo, infatti un recommender
 di alimentari non dovrebbe continuare a consigliare un prodtto che è esaurito.
