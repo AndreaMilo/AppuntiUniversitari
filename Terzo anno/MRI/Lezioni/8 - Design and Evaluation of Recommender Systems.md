@@ -25,4 +25,12 @@ Dal lato utente un recommender fornisce:
 ![[Pasted image 20261209164744.png]]
 Gli algortimi non personallizati sono basati sulla **popolarità**, ovvero i più famosi vengono fortniti.
 Quelli personallizzati gli abbiamo già affrontanti nelle lezione 7 (link al PDF della lezione 7).
+### The design space
+Un recommander ha sia requisiti funzionali che non funzionali, essendo un prodtto software.
+I requisiti funzionali di un racommender sono gli obietivi e le motiviazioni che deve ragiungere. Non funzionale invece è la perfromacne e la sicurezza.
 
+####
+Il recommender varia a seconda del dominio applicativo, infatti un recommender
+di alimentari non dovrebbe continuare a consigliare un prodtto che è esaurito.
+Un altra dipendenza dal dominio è How items are generated and change as time passes, infatti se una news passa di tempo non ha senso riproorla.
+Il contesto anche dipende, per esempio filtrare la ricerca di un ristorante dipende da tanti contesti, per esempio l'orario, la compagnia, dove ci troviamo, ecc...
