@@ -50,6 +50,7 @@ Un'altra forte dipendenza dal dominio riguarda **il modo in cui gli oggetti veng
 
 Anche il **contesto** dipende strettamente dal dominio: per esempio, filtrare o raccomandare un ristorante dipende da molteplici fattori contestuali, come l'orario, la compagnia, il luogo in cui ci troviamo e così via.
 ### Perché abbiamo bisogno di collezionare i feedback
+[DA QUI]
 Perché ci aiuta per il famoso **cold-start** nel caso dell'utilità della comunity, ci fa capire all'utente che all'utente che piace $A$ gli piacerà $B$ e sulla base di ciò l'algoritmo impara questa fase, eliciting ratings for items that don’t have many.
 Per il nuovo utente invece per acquisire preferenze possono essere poste domande su prodotti popolari, che potrebbe esserci la possibilità che siano più visti di altri, l'algoritmo esegue la fase di **raccomandazione** applicando le regole di raccomandazione (a Paolo piacciono i sci-fi movie, mi baserò su quelli).
 eliciting ratings from new users.
@@ -77,3 +78,10 @@ I primi due però non sono sinonimo di ottimi risultati, infatti la presentazion
 - ...
 
 ### Design tradeoffs
+The system must collect enough information in order to learn user’s preferences and improve utility of recommendations.
+Gathering information adds a burden on the user, and may negatively affect the user experience.
+![[Pasted image 20261209182020.png]]
+Quality of recommendations vs. – elicitation effort – cost of data enrichment – computational complexity – ecc...
+#### Esempio [Spiegare questo esempio]
+![[Pasted image 20261209182105.png|616]]![[Pasted image 20261209182120.png|618]]![[Pasted image 20261209182142.png|599]]
+![[Pasted image 20261209182158.png|571]]
