@@ -49,39 +49,59 @@ La progettazione di un *Recommender System* varia sensibilmente a seconda del **
 Un'altra forte dipendenza dal dominio riguarda **il modo in cui gli oggetti vengono generati e cambiano con il passare del tempo**: nel caso delle notizie (*news*), ad esempio, un articolo perde rapidamente attualità col passare del tempo e non ha senso continuare a riproporlo quando è ormai datato.
 
 Anche il **contesto** dipende strettamente dal dominio: per esempio, filtrare o raccomandare un ristorante dipende da molteplici fattori contestuali, come l'orario, la compagnia, il luogo in cui ci troviamo e così via.
-### Perché abbiamo bisogno di collezionare i feedback
-[DA QUI]
-Perché ci aiuta per il famoso **cold-start** nel caso dell'utilità della comunity, ci fa capire all'utente che all'utente che piace $A$ gli piacerà $B$ e sulla base di ciò l'algoritmo impara questa fase, eliciting ratings for items that don’t have many.
-Per il nuovo utente invece per acquisire preferenze possono essere poste domande su prodotti popolari, che potrebbe esserci la possibilità che siano più visti di altri, l'algoritmo esegue la fase di **raccomandazione** applicando le regole di raccomandazione (a Paolo piacciono i sci-fi movie, mi baserò su quelli).
-eliciting ratings from new users.
+### Perché abbiamo bisogno di raccogliere i feedback
+La raccolta dei feedback (*rating elicitation*) è fondamentale soprattutto per affrontare il problema dell'**avvio a freddo** (*cold start*), declinandosi secondo due obiettivi principali:
+- **Utilità per la community:** si sollecitano valutazioni per gli oggetti che ne possiedono ancora poche (*item cold start*). Raccogliendo questi dati, l'algoritmo impara a individuare correlazioni tra i prodotti (ad esempio comprendendo che a un utente a cui piace $A$ probabilmente piacerà anche $B$), migliorando così il servizio per l'intera piattaforma.
+- **Profilazione del nuovo utente:** si sollecitano valutazioni dai nuovi iscritti (*user cold start*) per acquisirne rapidamente le preferenze iniziali. A questo scopo possono essere poste domande su prodotti molto **popolari**, poiché è più probabile che l'utente li abbia già visti o li conosca rispetto ad altri; una volta raccolte queste informazioni, l'algoritmo può eseguire la fase di **raccomandazione** applicando le relative regole (ad esempio: se emerge che a Paolo piacciono i film di fantascienza, *sci-fi*, i suggerimenti si baseranno su quel genere).
 
-Posso affiancere a questa ricera di feeback e informazioni delle richieste esplicite (recensioni, testo libero estraendo testo e comprendere il giudizio su quel prodotto, gradimento di stelle, ecc...) o implicite (acquisti fatti).
-Si può notare quindi che il processo di elicitation dipende dagli obiettivi e dalle strategie, quindi comunity vs new user o esplciti vs impliciti.
+A questa ricerca di informazioni e preferenze si possono affiancare due diverse modalità di raccolta:
+- **Feedback espliciti:** richieste dirette rivolte all'utente, come il gradimento tramite stelle, le recensioni o i commenti in testo libero (da cui estrarre informazioni testuali per comprendere il giudizio espresso sul prodotto), ecc.
+- **Feedback impliciti:** segnali dedotti indirettamente dal comportamento dell'utente, come gli acquisti effettuati.
 
-Il metodo migliore è meglio una scala discreta a 5 valori, a 10, testuale, binario. C'è uno studio appositio per comprendere qual'è il rating scale migliori da sperimenta, eseguendo in base alla piattaforma degli AB-Test, chiedendo a questi utenti vari modelli di rating e vedendo come loro si gestiscono.
+Si può notare quindi che il processo di raccolta delle preferenze (*elicitation*) dipende sia dagli **obiettivi** (*community* vs *nuovo utente*) sia dalle **strategie** adottate (*feedback espliciti* vs *impliciti*).
+
+Anche la scelta della migliore **scala di valutazione** (*rating scale*) — ad esempio una scala discreta a 5 o a 10 valori, un giudizio testuale oppure una scelta binaria — non è banale: esistono studi specifici per individuare la scala più efficace da adottare sulla singola piattaforma attraverso degli **A/B test**, proponendo a diversi gruppi di utenti vari modelli di valutazione e osservando come interagiscono con ciascuno di essi.
 
 ![[Pasted image 20261209180511.png]]
-## Qualità di un Recommendem Systems
-La qualità è fondamentale e si divide in sottolivelli:
-- data quality, ovvero metadati e profilo utente
-- algoritmi funzionanti
-- qualità di presentazione
-- qualità di perceived
+## Qualità di un Recommender System
+La qualità di un sistema di raccomandazione è fondamentale e si articola su quattro livelli:
+- **Qualità dei dati (*Data quality*):** bontà e completezza dei metadati degli oggetti e delle informazioni del profilo utente.
+- **Qualità degli algoritmi:** corretto funzionamento ed efficacia dei modelli di raccomandazione.
+- **Qualità della presentazione:** modo in cui i suggerimenti vengono mostrati e offerti all'interazione con l'utente.
+- **Qualità percepita (*Perceived quality*):** valore e soddisfazione effettivamente percepiti dall'utente finale.
 
-I primi due però non sono sinonimo di ottimi risultati, infatti la presentazione e l'interazione è uno dei punti di qualità che punta sul 45% del prodotto, se queste raccomandazioni sono viste male ma con un algoritmo efficace sempre l'utente scapperà dal mio sito.
-### Indicatori della qualità di un RS
-- RIlevanza: quanto piacciono a me e quanti sono interessanti per quanto riguarda il mio profilo
-- Coverage: copertura del catalogo basso, avrò sempre gli stessi prodotti e il catalogo non venderà mai tutti i prodotti, andando a consigliare gli stessi è uno svantaggio
-- Diversity: è chiaro che se mi piacciono i primi 3 capitoli di un libro mi interesseranno i capitoli successivi, quindi consigliare oggetti diversi tra loro su quel genere lì sarebbe perfetto, da più scelta
-- Serendipity: Cercare qualcosa e trovare altro di sconosciuto ma ancora più interessante
-- Stabilità
-- ...
+I primi due livelli, da soli, non sono però sinonimo di ottimi risultati: la presentazione e l'interazione rappresentano infatti una componente decisiva, che incide per circa il **45%** sul successo complessivo del prodotto. Anche in presenza di un algoritmo molto efficace, se le raccomandazioni vengono presentate male l'utente finirà comunque per abbandonare il sito.
+### Indicatori della qualità di un Recommender System
+- **Rilevanza (*Relevance*):** indica quanto gli oggetti consigliati piacciano effettivamente all'utente e quanto risultino interessanti rispetto al suo profilo.
+- **Copertura (*Coverage*):** misura la porzione del catalogo che il sistema riesce a consigliare. Una copertura del catalogo bassa rappresenta uno svantaggio, perché porta a proporre sempre gli stessi articoli impedendo di valorizzare e vendere il resto dei prodotti disponibili.
+- **Diversità (*Diversity*):** misura quanto siano vari tra loro i suggerimenti proposti. È chiaro, ad esempio, che se a un utente piacciono i primi tre capitoli (o volumi) di un libro sarà già interessato ai successivi; consigliare invece oggetti diversi tra loro ma affini a quel genere risulta molto più utile, perché offre una scelta più ampia.
+- **Serendipità (*Serendipity*):** la capacità di sorprendere positivamente l'utente, permettendogli di cercare qualcosa e imbattersi in un altro contenuto sconosciuto ma ancora più interessante.
+- **Stabilità (*Stability*):** coerenza delle predizioni e dei suggerimenti forniti dal sistema nel tempo.
+- ecc.
+### Compromessi progettuali (*Design Trade-offs*)
+Nella progettazione di un sistema di raccomandazione emerge una tensione fondamentale:
+- da un lato, il sistema deve raccogliere informazioni sufficienti per apprendere le preferenze dell'utente e migliorare l'utilità delle raccomandazioni;
+- dall'altro, raccogliere informazioni comporta un onere (*burden*) per l'utente e può influire negativamente sulla sua esperienza d'uso (*user experience*).
 
-### Design tradeoffs
-The system must collect enough information in order to learn user’s preferences and improve utility of recommendations.
-Gathering information adds a burden on the user, and may negatively affect the user experience.
 ![[Pasted image 20261209182020.png]]
-Quality of recommendations vs. – elicitation effort – cost of data enrichment – computational complexity – ecc...
-#### Esempio [Spiegare questo esempio]
-![[Pasted image 20261209182105.png|616]]![[Pasted image 20261209182120.png|618]]![[Pasted image 20261209182142.png|599]]
-![[Pasted image 20261209182158.png|571]]
+Occorre quindi trovare un equilibrio (*trade-off*) tra la **qualità delle raccomandazioni** e diversi fattori di costo:
+- lo **sforzo richiesto per la raccolta dei feedback** (*elicitation effort*);
+- il **costo di arricchimento dei dati** (*cost of data enrichment*);
+- la **complessità computazionale** (*computational complexity*);
+- ecc.
+#### Esempio: lunghezza del profilo vs soddisfazione dell'utente
+Questo esperimento mostra concretamente il compromesso tra la **quantità di informazioni richieste all'utente** (*profile length*, ovvero il numero di oggetti da valutare nella fase iniziale di profilazione) e la **soddisfazione percepita**.
+
+![[Pasted image 20261209182105.png|616]]![[Pasted image 20261209182120.png|618]]
+Osservando i primi due grafici messi a confronto (ed evidenziati dalle frecce nella seconda immagine), emergono due andamenti opposti al crescere della lunghezza del profilo (*profile length*):
+- **Accuratezza (*Accuracy*, grafico a sinistra — freccia verde in salita):** confrontando diversi algoritmi (*PureSVD*, *AsySVD* e *DirectContent*), all'aumentare del numero di valutazioni fornite dall'utente (da $5$ fino a $40$) l'accuratezza delle raccomandazioni **aumenta**, crescendo rapidamente tra $5$ e $15$-$20$ oggetti per poi stabilizzarsi gradualmente (rendimenti decrescenti).
+- **Soddisfazione per il processo di raccolta (*Satisfaction of the elicitation process*, grafico a destra — freccia rossa in discesa):** chiedendo all'utente di valutare più oggetti (passando da un profilo di $5$ a uno di $10$ elementi), la soddisfazione verso la fase di inserimento dei feedback **cala sensibilmente** (la mediana su scala $1$-$5$ scende da $3$ a $2$), poiché aumenta la fatica e il fastidio percepito dall'utente (*burden*).
+
+![[Pasted image 20261209182142.png|599]]![[Pasted image 20261209182158.png|571]]
+Valutando infine la **soddisfazione globale** (*Global satisfaction*) dell'utente con l'algoritmo *PureSVD* al variare della lunghezza del profilo ($5$, $10$ e $20$ valutazioni), si ottiene un caratteristico **andamento a campana** (evidenziato dalla curva arancione):
+- **Profilo corto ($5$ oggetti):** lo sforzo richiesto all'utente è minimo, ma le informazioni raccolte sono ancora poche e le raccomandazioni risultano meno accurate, portando a una soddisfazione complessiva moderata (mediana intorno a $3.6$).
+- **Lunghezza ottimale ($10$ oggetti):** si raggiunge il **picco di soddisfazione globale** (mediana pari a $4$), poiché l'accuratezza cresce in modo netto senza ancora affaticare eccessivamente l'utente.
+- **Profilo lungo ($20$ oggetti):** nonostante l'accuratezza algoritmica sia leggermente più alta rispetto al caso con $10$ oggetti, lo sforzo eccessivo richiesto nella fase di profilazione penalizza l'esperienza d'uso e fa **scendere nuovamente la soddisfazione globale** (mediana di nuovo intorno a $3.6$).
+
+>[!NOTE] Conclusione
+>Massimizzare la sola **accuratezza algoritmica** non equivale a massimizzare la **soddisfazione complessiva dell'utente**: oltre una certa soglia (nell'esempio $10$ valutazioni), il peso imposto all'utente per raccogliere nuovi feedback supera il piccolo guadagno marginale nella qualità delle predizioni.
