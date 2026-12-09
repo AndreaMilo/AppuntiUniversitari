@@ -60,7 +60,7 @@ A questa ricerca di informazioni e preferenze si possono affiancare due diverse 
 
 Si può notare quindi che il processo di raccolta delle preferenze (*elicitation*) dipende sia dagli **obiettivi** (*community* vs *nuovo utente*) sia dalle **strategie** adottate (*feedback espliciti* vs *impliciti*).
 
-Anche la scelta della migliore **scala di valutazione** (*rating scale*) — ad esempio una scala discreta a 5 o a 10 valori, un giudizio testuale oppure una scelta binaria — non è banale: esistono studi specifici per individuare la scala più efficace da adottare sulla singola piattaforma attraverso degli **A/B test**, proponendo a diversi gruppi di utenti vari modelli di valutazione e osservando come interagiscono con ciascuno di essi.
+Anche la scelta della migliore **scala di valutazione** (*rating scale*) — ad esempio una scala discreta a 5 o a 10 valori, un giudizio testuale oppure una scelta binaria — non è banale: esistono studi specifici per individuare la scala più efficace da adottare sulla singola piattaforma attraverso degli **A/B test**, proponendo a diversi gruppi di utenti, vari modelli di valutazione e osservando come interagiscono con ciascuno di essi.
 
 ![[Pasted image 20261209180511.png]]
 ## Qualità di un Recommender System
