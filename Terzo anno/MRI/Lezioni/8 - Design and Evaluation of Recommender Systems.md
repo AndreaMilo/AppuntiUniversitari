@@ -29,7 +29,8 @@ Quelli personallizzati gli abbiamo già affrontanti nelle lezione 7 (link al PDF
 Un recommander ha sia requisiti funzionali che non funzionali, essendo un prodtto software.
 I requisiti funzionali di un racommender sono gli obietivi e le motiviazioni che deve ragiungere. Non funzionale invece è la perfromacne e la sicurezza.
 Adaptability: ability to timely react to changes in – user preferences – item availability – contextual parameters • Measured in term of recommendation quality for new users, items, signals, and contexts • Depends on the performance of both – training phase – on-line recommendation phase.
-Il sistema deve conoscere e deve saper adattarsi all'utente, per questo la **qualità** è importante
+Il sistema deve conoscere e deve saper adattarsi all'utente, per questo la **qualità** è importante.
+Il **tempo di risposta** anche è fodnamentale per non perdere i clienti, poiché al momento della ricerca la risposta deve essere entro i 3 secondi, perché dopo quella soglia si è studiato che l'utente perde interesse trasformando un potenziale cliente in un utente che darà feedback negativo.
 
 #### Dominio
 Il recommender varia a seconda del dominio applicativo, infatti un recommender
