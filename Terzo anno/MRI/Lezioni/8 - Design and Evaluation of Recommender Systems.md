@@ -1,0 +1,28 @@
+Gli obiettivi dei service provider per implementare un recomender system sono:
+- persuazione
+- predizione
+La persuazione è per far vendere più prodotti, specialmente quelli dove c'è un pagamento legato a quel servizio, o incrementare la customer retention, ovvero inserire un abbonamento ad un servizio che fornisce migliore ad un servizio già funzionate di base.
+Questi obiettivi si raggiungono se raccomandiamo oggetti che sono signficiativi al profilo utente.
+
+La predizione invece è studiare le caratteristiche dell'utente per predirre il suo comportamento al fine di consigliare prodotti senza raccomandazione, ciò serve per aumentare lo share di alcuni oggetti (come la spedizione veloce di prime per i prodotti che già prevede) così da far aumentare l'interesse e l'amore verso il servizio dell'app così l'utente rinnoverà l'abbonamento.
+La predizione quindi si divide in:
+- Sizing -> How many items should I have in stock in order to satisfy the expected demand?
+- Pricing -> durante un programma visto da tante persone inserire una pubblicità che sicuramente avrà molto share
+- Marketing -> better understand what the user wants
+## Come misurare un recommender
+Il successo a livello aziendale di un recommender è:
+- Diretto: tramite il **conversion rate**, ovvero quanto ho venduto grazie ad un recommender (the ratio between number of sales made thanks to recommendations and number of recommendations)
+- Indiretto con il **lift factor**, se prima vendevo $x$ e ora vendo $x+k$ allora il recommender ha funzionato
+
+Dal lato utente un recommender fornisce:
+- trovare alcuni item buoni
+- trovare tutti gli oggetti consigliati
+- trovare un bundle o sequenza di prodotti
+- comprendere se un oggetto soddisfi il mio interessante
+- ...
+## Come funziona il recommender
+![[Pasted image 20261209164634.png|542]]
+![[Pasted image 20261209164744.png]]
+Gli algortimi non personallizati sono basati sulla **popolarità**, ovvero i più famosi vengono fortniti.
+Quelli personallizzati gli abbiamo già affrontanti nelle lezione 7 (link al PDF della lezione 7).
+
