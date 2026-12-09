@@ -105,3 +105,4 @@ Valutando infine la **soddisfazione globale** (*Global satisfaction*) dell'utent
 
 >[!NOTE] Conclusione
 >Massimizzare la sola **accuratezza algoritmica** non equivale a massimizzare la **soddisfazione complessiva dell'utente**: oltre una certa soglia (nell'esempio $10$ valutazioni), il peso imposto all'utente per raccogliere nuovi feedback supera il piccolo guadagno marginale nella qualità delle predizioni.
+
