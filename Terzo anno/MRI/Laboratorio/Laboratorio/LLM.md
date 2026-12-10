@@ -1,5 +1,25 @@
-[Aggiungere la parte precedente alla lezione del 25/11]
-[Da qui]
+>[!NOTE] Definizione di Language Model
+>Un Language Model prevede le parole in arrivo. Dato l'inizio di una frase, assegna una **probabilità** a ogni possibile parole successiva.
+
+Un Language Model ha quindi il compito di prevedere una **parola successiva**.
+I primi language model contavano quante volte una parola segue un'altra nei testi. Gli LLM fanno la stessa stima con una rete neurale.
+La probabilità viene data ad ogni parola del vocabolario.
+
+Banalmente come si può intuire un LLM è quindi un Lenguage Model ma più grande:
+- **Language**: lavora sul testo, dividendolo in **token**
+- **Large**: è addestrato su migliaia di miliardi di token
+- **Model**: è una rete neurale di tipo **Trasformer** che calcola le probabilità
+## Machine Learing e reti neurali
+Chi scrive queste regole che i token devono seguire sono fatte da una mano umana
+![[Pasted image 20261210171001.png]]
+
+Dopo aver fornito vari esempi alla macchina, l'addestramento ne ricava un **modello** che deciderà sulle future mail basandosi sugli addestramenti effettuati
+![[Pasted image 20261210171049.png]]
+### Limiti delle regole scritte a mano
+Lo spammer scrive «V!agra» al posto di «Viagra». Che cosa succede ai due filtri? Risposta ▪ Regole a mano: la regola non scatta più. Qualcuno deve scriverne una nuova, e lo spammer cambierà ancora. ▪ Machine learning: anche questo filtro può sbagliare sulle email nuove. Per aggiornarlo bastano nuovi esempi: si aggiungono le email nuove e si addestra di nuovo. ▪ Le regole di una lingua sono troppe e piene di eccezioni per scriverle a mano. Per questo i language model si apprendono dai testi.
+
+
+
 ## Tre vettori per ogni token
 Da ogni token il modello ricava tre vettori, con trasformazioni apprese dai dati:
 - **Query** (Q): ciò che il token cerca negli altri token

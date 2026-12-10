@@ -22,5 +22,4 @@ Qui raccoglierò tutti i miei appunti, divisi per materie e argomenti. La strutt
 ---
 # TODO LIST DI APPUNTI
 - Aggiustare con il modulo 3 la parte 4 di IUM, aggiungendo anche la spiegazione di Figma che deve ancora caricare le slide su quella parte
-- Vedere gli appunti python di MRI
 - Attendere che il docente carichi le lezioni sull'LLM per fare gli appunti di MRI su quella parte
