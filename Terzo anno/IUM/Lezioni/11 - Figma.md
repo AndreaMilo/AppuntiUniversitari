@@ -32,17 +32,13 @@ L'obiettivo primario degli scenari d'uso è rendere tangibile il modo in cui il 
 >   2. **Valutazione del caso:** distingue tra *prima visita* (raccolta della storia clinica, stesura dell'anamnesi, valutazione di patologie e sintomi) e *visita di controllo*.
 >   3. **Decisione del seguito:** se il quadro è semplice o chiaribile con esami ambulatoriali a riscontro immediato, prescrive subito la terapia; nei casi complessi prescrive accertamenti specialistici (spesso eseguibili presso altre strutture) e fissa un nuovo appuntamento per valutarne gli esiti.
 > - **Indicazione progettuale emergente:** il sistema non può trattare i moduli come compartimenti stagni, ma deve integrare in un **unico flusso di lavoro continuo** archivio clinico, scheda di visita, prescrizione di esami/terapie e calendario degli appuntamenti.
-
 ### I quattro principi per scrivere buoni scenari
-
 Affinché uno scenario d'uso costituisca un valido strumento di analisi, la sua redazione deve rispettare quattro criteri metodologici:
 1. **Situazioni tipiche ma non ovvie**: mettere in scena casi realistici ma capaci di far emergere vincoli operativi, bisogni latenti ed eccezioni.
-2. **Solo dettagli pertinenti**: selezionare esclusivamente gli elementi utili allo scopo dell'analisi, eliminando particolari biografici superflui.
+2. **Solo dettagli pertinenti**: selezionare esclusivamente gli elementi utili allo scopo dell'analisi, eliminando dettagli biografici superflui.
 3. **Storie complete**: esplicitare l'intero arco dell'esperienza, dalle motivazioni che innescano l'azione fino alle conseguenze dell'uso del sistema.
 4. **Più linguaggi espressivi**: combinare, quando opportuno, testo narrativo, fotografie, schizzi, *storyboard* o brevi video.
-
 ## User Stories: i requisiti orientati al valore
-
 Nello sviluppo iterativo e nei contesti **Agile**, i bisogni individuati vengono spesso espressi in forma sintetica e modulare attraverso le **user stories**.
 
 > [!info] Formula canonica di una User Story
@@ -57,9 +53,7 @@ Ogni *user story* orienta l'individuazione delle funzionalità da sviluppare e, 
 - **Esempio 2 (Ricerca e filtri):**
   - *User story:* «Come *utente*, voglio *filtrare i prodotti per fascia di prezzo*, così da *trovare più rapidamente ciò che cerco*».
   - *Criterio di accettazione:* tutti e soli i prodotti visualizzati nell'elenco rispettano rigorosamente l'intervallo di prezzo selezionato.
-
 ### Confronto tra Scenari d'uso e User Stories
-
 Pur ponendo entrambi l'utente al centro, i due strumenti rispondono a esigenze diverse lungo il ciclo progettuale:
 
 | Aspetto | Scenari d'uso | User stories |
@@ -70,9 +64,7 @@ Pur ponendo entrambi l'utente al centro, i due strumenti rispondono a esigenze d
 | **Chi li scrive** | Progettisti e analisti insieme agli utenti | *Product owner* e team di sviluppo |
 | **Quando si usano** | Esplorare, comprendere e comunicare il contesto d'uso | Pianificare, stimare e prioritizzare lo sviluppo iterativo |
 | **Esempio (carrello)** | Marta sceglie due paia di scarpe, le aggiunge al carrello, controlla il totale, rimuove un articolo e procede al pagamento | *«Come cliente, voglio aggiungere prodotti al carrello, così da acquistarli insieme»* |
-
 ## Casi d'uso e distinzione dalle funzionalità
-
 Per passare dall'esplorazione narrativa del contesto alla modellazione strutturata del dialogo uomo-macchina si impiegano i **casi d'uso** (*use cases*).
 
 > [!info] Definizione di Caso d'uso
@@ -88,7 +80,6 @@ Nell'analisi sistematica dei casi d'uso di un sistema occorre rispondere a **tre
 3. *Quali metriche di usabilità* — declinate in **efficacia**, **efficienza** e **soddisfazione** — devono essere associate a ciascun caso d'uso come obiettivo verificabile?
 
 Queste informazioni vengono solitamente riassunte in una **tabella (matrice) dei casi d'uso**, che riporta i casi d'uso sulle righe e incrocia sulle colonne le categorie di utenti e le rispettive metriche di usabilità.
-
 ### Casi d'uso vs Funzionalità ($\text{Caso d'uso} \neq \text{Funzionalità}$)
 
 > [!warning] Errore frequente: confondere Casi d'uso e Funzionalità
@@ -104,7 +95,6 @@ Di norma, un singolo caso d'uso coordina **più funzionalità** tecniche, e una 
 ## Modellazione UML dei casi d'uso
 
 ### Diagramma grafico e descrizione testuale strutturata
-
 Nel linguaggio standard **UML (*Unified Modeling Language*)**, i casi d'uso vengono rappresentati visivamente attraverso i **diagrammi dei casi d'uso**, basati sui seguenti elementi grafici:
 - **Attore** (omino stilizzato): rappresenta un ruolo esterno che interagisce con il sistema — può trattarsi sia di un **utente umano** (es. *Utente*, *Gestore del negozio*) sia di un **sistema esterno** (es. *Sistema bancario*).
 - **Caso d'uso** (ovale con il nome all'interno): rappresenta l'obiettivo d'interazione (es. *Acquista prodotto*).
@@ -131,9 +121,7 @@ Poiché il diagramma grafico fornisce soltanto una mappa sintetica ad alto livel
 >   - **`3a.` Cliente preregistrato:** il sistema propone automaticamente l'indirizzo e la carta di credito già salvati nel profilo; il cliente può confermarli o modificarli, ricongiungendosi poi direttamente al **passo 6**.
 >   - **`5a.` Rifiuto del conto finale:** il cliente non accetta l'importo complessivo e rinuncia all'acquisto (il caso d'uso termina senza addebiti).
 >   - **`6a.` Autorizzazione bancaria negata:** il pagamento non va a buon fine; il sistema segnala il problema consentendo al cliente di reinserire o cambiare i dati della carta per riprovare, oppure di annullare l'acquisto.
-
 ### Relazioni UML tra casi d'uso e tra attori
-
 Per organizzare modelli complessi fattorizzando comportamenti comuni o varianti senza duplicazioni, UML definisce **tre relazioni strutturali**:
 
 1. **Inclusione (`«include»`) — Utilizzo obbligatorio:**
@@ -154,9 +142,7 @@ Per organizzare modelli complessi fattorizzando comportamenti comuni o varianti 
 > [!tip] Come non invertire il verso delle frecce `«include»` ed `«extend»`
 > - Con **`«include»`** la freccia parte dal caso principale e **va verso il sottocompito comune** (*A include B*: $A \dashrightarrow B$).
 > - Con **`«extend»`** la freccia parte dal caso opzionale e **punta verso il caso principale che viene esteso** (*B estende A*: $A \dashleftarrow B$).
-
 ## Integrazione degli strumenti e Documento dei requisiti
-
 Scenari d'uso, *user stories*, casi d'uso e requisiti formali non sono tecniche concorrenti, ma tappe complementari di un **percorso di progressiva formalizzazione dal contesto al sistema**:
 
 ![[Pasted image 20261212120150.png]]
@@ -165,9 +151,7 @@ Scenari d'uso, *user stories*, casi d'uso e requisiti formali non sono tecniche 
 2. **User stories (focus sul *valore*):** isolano singoli bisogni utente orientati al beneficio per pianificare e prioritizzare i rilasci incrementali in ottica Agile.
 3. **Casi d'uso (focus sul *sistema*):** astraggono dai dettagli biografici della *persona* per modellare ruoli (attori) e sequenze dettagliate di input/output del sistema, inclusi i rami di errore (es. i passi di ricerca e prenotazione della camera).
 4. **Requisiti formali (focus sui *vincoli verificabili*):** cristallizzano specifiche atomiche, funzionali e non funzionali, pronte per guidare progettazione e collaudo.
-
 ### Struttura del Documento dei requisiti
-
 Tutto il lavoro di analisi confluisce nel **Documento dei requisiti**, l'artefatto contrattuale e progettuale che stabilisce *che cosa* realizzare e *perché* (lasciando alla progettazione il *come*), articolato tipicamente in **sei sezioni**:
 1. **Sommario**: sintesi esecutiva (*executive summary*) e guida all'organizzazione del documento.
 2. **Generalità**: scopo del prodotto, analisi della situazione attuale, profili degli utenti e contesto d'uso, scenari d'uso e valutazione di fattibilità tecnologica.
@@ -177,7 +161,6 @@ Tutto il lavoro di analisi confluisce nel **Documento dei requisiti**, l'artefat
 6. **Appendici**: glossario dei termini di dominio, materiali di supporto e riferimenti bibliografici o standardistici.
 
 ---
-
 # Parte 2 - Progettazione di interfacce e prototipazione con Figma
 
 ## Il ruolo di Figma nel processo Human-Centered Design e i livelli di fedeltà
@@ -198,8 +181,11 @@ All'interno del ciclo iterativo dello standard **Human-Centered Design (ISO 9241
 
 In questo ciclo il **prototipo** rappresenta il ponte operativo tra requisiti e verifica: Figma supporta direttamente la **fase `3`** (creazione delle soluzioni visive e interattive) e abilita la **fase `4`**, permettendo di eseguire **ispezioni euristiche** e **test di usabilità** con utenti reali prima di investire nella scrittura del codice definitivo.
 
+>[!TIP] Video consigliati per l'apprendimento di Figma
+>Essendo duro di comprensione capire un software solo leggendo le spiegazioni, consiglio di vedere questi video interattivi:
+>1. https://youtu.be/mua28wKOqII?si=kekHPu07b905WzUi
+>2. https://www.youtube.com/watch?v=jQ1sfKIl50E&pp=ygUOZmlnbWEgdHV0b3JpYWw%3D
 ### I tre livelli di fedeltà del prototipo
-
 In funzione della maturità del progetto e delle domande a cui la valutazione deve rispondere, la prototipazione si sviluppa su tre livelli di fedeltà:
 
 | Dimensione | Bassa fedeltà (*Low-Fi*) | Media fedeltà (*Mid-Fi*) | Alta fedeltà (*Hi-Fi*) |
@@ -208,11 +194,9 @@ In funzione della maturità del progetto e delle domande a cui la valutazione de
 | **Contenuti** | Segnaposto (*placeholder*) | Parziali ma strutturati | Realistici e completi |
 | **Interazione** | Assente o simulata a mano (*paper computer*) | Navigazione di base (*point & click*) tra schermate | Stati dei componenti, feedback, errori e logica |
 | **Obiettivo principale** | Esplorare e scartare rapidamente alternative | Validare architettura informativa e flussi | Condurre test di usabilità realistici sui task |
-
 ## Configurazione, organizzazione del progetto e interfaccia dell'editor
 
 ### Piano Education e gerarchia organizzativa
-
 In ambito universitario è possibile registrarsi gratuitamente su Figma con l'email istituzionale (`@studenti.uniba.it`) e attivare il piano **Education** (previa verifica tramite *SheerID*), che sblocca progetti condivisi illimitati, librerie di team, modalità multiple per le variabili, logica condizionale nei prototipi e **Dev Mode**.
 
 Per strutturare in modo pulito il lavoro di gruppo, Figma adotta una **gerarchia a quattro livelli**:
@@ -220,9 +204,9 @@ Per strutturare in modo pulito il lavoro di gruppo, Figma adotta una **gerarchia
 2. **Progetto**: raccoglie tutti gli artefatti relativi allo specifico caso di studio assegnato.
 3. **File**: separa ordinatamente i diversi ambienti di lavoro (es. lavagna *FigJam* per ricerca, *personas* e requisiti; file di *Design* per wireframe, prototipo e componenti).
 4. **Pagine** (all'interno del singolo file): scandiscono le fasi del processo HCD — ad esempio *Cover*, *Requisiti e scenari*, *Wireframe*, *Hi-fi* e *Componenti*.
-
+   
+![[Pasted image 20261212131818.png]]
 ### Le cinque aree dell'interfaccia di Figma
-
 Come illustrato nella schermata dell'editor (sul caso di studio *AulaLibera*), l'area di lavoro si divide in **cinque zone funzionali**:
 1. **Pannello di navigazione** *(a sinistra)*: diviso nei tab **File** (elenco delle *Pages* e albero gerarchico dei *Layers*) e **Assets** (componenti locali e librerie importate).
 2. **Canvas** *(al centro)*: superficie bidimensionale infinita su cui si dispongono i frame delle schermate.
@@ -230,10 +214,8 @@ Come illustrato nella schermata dell'editor (sul caso di studio *AulaLibera*), l
 4. **Pannello delle proprietà** *(a destra)*: contestuale all'elemento selezionato, articolato nei due tab **Design** (aspetto e layout) e **Prototype** (collegamenti e interazioni).
 5. **Presenta e condividi** *(in alto a destra)*: pulsante *Play* per avviare la simulazione interattiva del prototipo e pulsante *Share* per gestire permessi e link di condivisione.
 
-![[Pasted image 20261212120340.png]]
-
+![[Pasted image 20261212120340.png|700]]
 ### Scorciatoie da tastiera essenziali (macOS e Windows)
-
 Padroneggiare le scorciatoie accelera drasticamente il flusso di progettazione (su Windows `⌘` corrisponde a `Ctrl`, `⌥` ad `Alt` e `⇧` a `Maiusc`/`Shift`):
 
 | Categoria | Operazione | macOS | Windows |
@@ -252,7 +234,6 @@ Padroneggiare le scorciatoie accelera drasticamente il flusso di progettazione (
 ## Contenitori, geometria, tipografia, accessibilità e stili
 
 ### I tre contenitori: Frame, Gruppo e Sezione
-
 In Figma non tutti i raggruppamenti sono equivalenti; occorre distinguere con rigore tre costrutti:
 - **Frame** (`F` o `Ctrl+Alt+G` / `⌥⌘G`): è l'**unità strutturale fondamentale** dell'interfaccia. Possiede dimensioni e sfondo propri indipendenti dai figli, può ritagliare i contenuti eccedenti (*Clip content*) e supporta **Auto Layout**, **vincoli** e **griglie di layout**. Si usa per intere schermate, componenti, card e barre di navigazione.
   - *Regola aurea:* **ogni schermata del prototipo deve essere un Frame di primo livello sul canvas**.
@@ -264,9 +245,7 @@ Quando si attiva lo strumento *Frame*, il pannello destro offre preset espressi 
 - **Tablet**: es. *iPad mini*, *iPad Pro*;
 - **Desktop**: es. *Desktop* ($1440 \times 1024$), *MacBook Air* ($1280 \times 832$);
 - **Presentazione**: formato $16:9$ ($1920 \times 1080$).
-
 ### Forme vettoriali e pannello Design
-
 Per costruire sfondi, divisori e controlli si utilizzano le primitive geometriche (*Rettangolo*, *Ellisse*, *Poligono*, *Stella*, *Linea*), combinabili tramite le **quattro operazioni booleane** (*Union*, *Subtract*, *Intersect*, *Exclude*). Lo strumento **Penna** (`P`) traccia curve di Bézier arbitrarie, ma nella progettazione di interfacce **è sconsigliato disegnare le icone a mano**: conviene sempre attingere a set di icone open-source coerenti per spessore e stile con la piattaforma target (es. *Material Symbols*, *SF Symbols*, *Lucide*).
 
 Nel tab **Design** a destra si controllano tutte le proprietà dell'elemento selezionato:
@@ -281,7 +260,6 @@ Nel tab **Design** a destra si controllano tutte le proprietà dell'elemento sel
 > Tutti i campi numerici di Figma accettano direttamente **espressioni aritmetiche** (come `393/2` o `320-32`), calcolando in automatico il valore risultante.
 
 ### Tipografia e gerarchia visiva
-
 Lo strumento **Testo** (`T`) genera una casella a larghezza adattiva con un **clic singolo** oppure una colonna a larghezza fissa tramite **trascinamento**, offrendo tre comportamenti di ridimensionamento: *Auto width* (cresce in orizzontale su una riga, ideale per bottoni ed etichette brevi), *Auto height* (larghezza fissa, cresce in verticale andando a capo, ideale per paragrafi e card) e *Fixed size*.
 
 Una gerarchia tipografica ordinata impiega di norma **una sola famiglia di font** declinata su **$5$–$6$ livelli** ben riconoscibili (dimensione / interlinea in px e peso):
@@ -293,9 +271,7 @@ Una gerarchia tipografica ordinata impiega di norma **una sola famiglia di font*
 - **Didascalia (*Caption*)**: `12 / 16` *Regular*
 
 Per assicurare una lettura confortevole su smartphone è buona norma mantenere il testo corrente intorno ai **$16\text{ px}$** con un'interlinea pari a **$1{,}4\times$–$1{,}5\times$** la dimensione del carattere.
-
 ### Colore, contrasto e accessibilità WCAG
-
 In stretta continuità con i requisiti di accessibilità delle **WCAG 2.1 / 2.2 — Livello AA** (vedi [[10 - Accessibilità]]), ogni scelta cromatica nell'interfaccia deve rispettare soglie quantitative precise:
 - **Testo normale** *(Criterio 1.4.3)*: rapporto di contrasto **$\ge 4{,}5:1$** rispetto allo sfondo.
 - **Testo grande** — almeno $24\text{ px}$ ($18\text{ pt}$) regolari oppure almeno $18{,}7\text{ px}$ ($14\text{ pt}$) in grassetto *(Criterio 1.4.3)*: rapporto di contrasto **$\ge 3:1$**.
@@ -313,25 +289,20 @@ Valutando cinque tinte d'esempio su sfondo bianco (`#FFFFFF`) tramite strumenti 
 ![[Pasted image 20261212120408.png]]
 
 ### Contenuti realistici e Stili riutilizzabili
-
 Per rendere il prototipo realmente valutabile durante i test con gli utenti occorre bandire testi fittizi come *Lorem ipsum* fin dalle fasi intermedie, adottando **contenuti realistici** coerenti col dominio e con le *personae*: stringhe di lunghezza verosimile (anche lunghe, per testare se le card vanno a capo correttamente) ed **etichette d'azione esplicite basate su verbi precisi** (*«Prenota»* o *«Conferma prenotazione»* anziché vaghi *«Invia»* o *«OK»*, come visto anche in [[8 - Gestione degli errori]]).
 
 Per garantire uniformità visiva e manutenibilità su tutto il file, le scelte ricorrenti vanno registrate come **Stili** nelle quattro categorie **Colore**, **Testo**, **Effetti** e **Griglie**, organizzandole gerarchicamente tramite lo slash `/` (es. `Testo/Titolo`, `Testo/Corpo`, `Colore/Primario`): aggiornando la definizione di uno stile, ogni elemento ad esso associato si aggiorna istantaneamente in tutte le schermate.
-
 ## Griglie di layout, vincoli e Auto Layout
 
 ### Griglie e vincoli (*Constraints*)
-
 L'allineamento coerente tra schermate diverse (in accordo con le leggi percettive della Gestalt viste in [[7 - Interaction Design]]) si ottiene impostando **griglie di layout** (*Layout grids*, indicate anche come *Layout guides* nell'interfaccia recente di Figma), salvate come stile e configurate secondo le convenzioni responsive standard:
 - **Smartphone**: **$4$ colonne**;
 - **Tablet**: **$8$ colonne**;
 - **Desktop**: **$12$ colonne**;
 - **Margini laterali e spaziature (*gutter*)**: tipicamente compresi tra **$16\text{ px}$ e $24\text{ px}$**.
 
-Per i frame privi di *Auto Layout*, i **vincoli** (*Constraints*: *Left*, *Right*, *Left and right*, *Center*, *Scale*) stabiliscono come ciascun elemento figlio si ancora o si ridimensiona quando cambia la dimensione del frame contenitore.
-
+Per i frame privi di *Auto Layout*, i **vincoli** (*Constraints*: *Left*, *Right*, *Left and right*, *Center*, *Scale*) stabiliscono come ciascun elemento figlio e si ancora o si ridimensiona quando cambia la dimensione del frame contenitore.
 ### Auto Layout e le tre modalità di Resizing
-
 Il cuore della progettazione moderna e responsiva in Figma è l'**Auto Layout** (`Shift+A` / `⇧A`), che converte un frame in un contenitore flessibile i cui figli si dispongono e si adattano automaticamente quando i testi cambiano o si aggiungono nuovi elementi. L'Auto Layout è regolato da quattro proprietà:
 1. **Direzione** del flusso: *Verticale*, *Orizzontale* o *Wrap* (a capo automatico);
 2. **Allineamento** dei figli nel contenitore;
@@ -344,7 +315,6 @@ Il cuore della progettazione moderna e responsiva in Figma è l'**Auto Layout** 
 ![[Pasted image 20261212120429.png]]
 
 ### Auto Layout annidato: costruire dal piccolo al grande
-
 Interfacce complete e robuste si ottengono **annidando più frame con Auto Layout dal piccolo al grande**, come mostrato nello schema dell'app *AulaLibera*:
 1. **Blocco testi** (`Testi`: verticale, `gap 4`): impila titolo (*Aula 3*) e sottotitolo.
 2. **Card** (`Card aula`: orizzontale, `gap Auto`): affianca il blocco testi e il bottone *Prenota*; impostando il gap su **`Auto`** (*space-between*, con la card in larghezza `Fill` o `Fixed`), i testi e il bottone vengono spinti automaticamente ai due estremi opposti.
@@ -360,11 +330,9 @@ Per esigenze particolari dentro un contenitore Auto Layout sono inoltre disponib
 ## Gestione dei livelli, componenti, varianti, UI kit e variabili
 
 ### Nomi semantici dei livelli
-
 Mantenere ordinato l'albero dei livelli assegnando **nomi semantici espliciti** (es. `Card aula / Aula 3`, `Campo ricerca`, `Tab bar` anziché lasciare `Rectangle 4` o `Group 7`, usando `Ctrl+R` / `⌘R` anche per rinominare blocchi di livelli in serie) fa sì che la gerarchia del file rispecchi fedelmente la struttura logica dell'interfaccia (*Schermata $\to$ Sezioni $\to$ Elementi*). Oltre a facilitare la collaborazione nel team, questa pratica è un **requisito tecnico indispensabile per le animazioni *Smart animate***, che riconoscono e interpolano gli oggetti tra due frame proprio confrontandone il nome e la posizione gerarchica.
-
+![[Pasted image 20261212134023.png|509]]
 ### Componenti, istanze e override
-
 Ogni elemento dell'interfaccia che compare più di una volta (bottoni, card, barre di navigazione, campi input) deve essere trasformato in **Componente** (`Ctrl+Alt+K` / `⌥⌘K`):
 - **Componente principale (*Main component*, icona a quattro rombi `❖`)**: conservato preferibilmente nella pagina dedicata *Componenti*, funge da sorgente unica di verità.
 - **Istanze (*Instances*, icona a rombo singolo `◇`)**: copie collegate distribuite nelle schermate; qualsiasi modifica strutturale o grafica al componente principale si propaga all'istante a tutte le istanze.
@@ -374,7 +342,6 @@ Ogni elemento dell'interfaccia che compare più di una volta (bottoni, card, bar
 > Non bisogna **mai eseguire il *Detach instance*** per modificare un singolo elemento: scollegare l'istanza spezza definitivamente l'ereditarietà dal componente principale, rendendo il prototipo incoerente e faticosissimo da aggiornare nelle iterazioni successive.
 
 ### Varianti e le quattro proprietà dei componenti
-
 Quando un componente può presentarsi in stati o formati diversi, lo si organizza in un **set di varianti** adottando la convenzione di nomenclatura **`Proprietà=Valore`** (es. `Stato=Default`, `Stato=Hover`, `Stato=Pressed`, `Stato=Disabled`; `Dimensione=Large`), selezionabili tramite comodi menu a tendina e interruttori nel pannello destro dell'istanza.
 
 Per evitare un'esplosione combinatoria del numero di varianti, Figma mette a disposizione **quattro tipi di proprietà del componente**:
@@ -386,7 +353,6 @@ Per evitare un'esplosione combinatoria del numero di varianti, Figma mette a dis
 ![[Pasted image 20261212120458.png]]
 
 ### Linee guida di piattaforma e UI Kit ufficiali
-
 Coerentemente con il principio di *consistenza e standard* (Nielsen / ISO 9241-110), nella progettazione reale non si reinventano da zero i controlli standard, ma ci si allinea ai **Design System ufficiali** della piattaforma di destinazione:
 - **Material Design 3**: ecosistema Google Android e applicazioni web;
 - **Human Interface Guidelines (HIG)**: ecosistema Apple (iOS, iPadOS, macOS, watchOS);
@@ -394,9 +360,7 @@ Coerentemente con il principio di *consistenza e standard* (Nielsen / ISO 9241-1
 - **Designers Italia**: sistema di design ufficiale per i siti e i servizi digitali della Pubblica Amministrazione italiana.
 
 Dalla *Figma Community* (e poi dal tab *Assets*) è possibile importare i rispettivi **UI kit ufficiali** (es. *Material 3 Design Kit*, *Apple Design Resources – iOS and iPadOS*), adattandoli al proprio progetto previa **verifica della licenza d'uso e del copyright** delle risorse esterne adottate.
-
 ### Variabili, collezioni e modalità (*Modes*)
-
 Accanto agli *Stili* (ideali per proprietà grafiche composite come scale tipografiche complete, gradienti o ombre), Figma offre le **Variabili** (*Local variables*), che memorizzano **singoli valori atomici tipizzati** (*design token*) in quattro formati: **`Color`**, **`Number`**, **`String`** e **`Boolean`**.
 
 Come mostrato nello schema, le variabili sono organizzate in **Collezioni** (es. *Tema*, *Spaziature*, *Prototipo*) e abilitano due capacità avanzate (disponibili nel piano *Education*):
@@ -408,12 +372,12 @@ Come mostrato nello schema, le variabili sono organizzate in **Collezioni** (es.
 ## Prototipazione interattiva, animazioni, logica e stati d'errore
 
 ### Anatomia di un'interazione e flussi per task
-
 Aprendo il tab **Prototype**, i frame statici vengono collegati in un prototipo navigabile. Ogni connessione interattiva è definita da **cinque elementi** che compongono una regola leggibile:
 
 $$\underbrace{\text{Hotspot}}_{\text{es. Bottone «Prenota»}} + \underbrace{\text{Trigger}}_{\text{es. On tap}} \longrightarrow \underbrace{\text{Azione}}_{\text{es. Navigate to}} + \underbrace{\text{Destinazione}}_{\text{es. Dettaglio aula}} + \underbrace{\text{Animazione}}_{\text{es. Smart animate, } 300\text{ ms}}$$
 
 Nel tab *Prototype* si configurano anche i **Flow starting point** (creando e nominando un **punto di partenza distinto per ciascun task** previsto nel protocollo del test di usabilità), il comportamento di scorrimento (*Scroll behavior*: elementi fissi come header/tab bar e aree scorrevoli) e la cornice del dispositivo simulato.
+![[Pasted image 20261212134446.png]]
 
 | Principali Trigger (Eventi) | Principali Azioni (Risposte) |
 | :--- | :--- |
@@ -425,9 +389,7 @@ Nel tab *Prototype* si configurano anche i **Flow starting point** (creando e no
 | **`After delay`**: scatta in automatico dopo un tempo prefissato | **`Conditional`**: esegue azioni diverse in base a un test `if / else` |
 
 *(Nella pratica progettuale, la quasi totalità dei task di valutazione si realizza efficacemente combinando appena cinque mattoni: `On tap`, `Navigate to`, `Back`, `Open overlay` e `Change to`).*
-
 ### Transizioni e Smart Animate
-
 Le transizioni visive tra due stati o schermate comprendono:
 - **`Instant`**: passaggio immediato senza animazione;
 - **`Dissolve`**: dissolvenza incrociata;
@@ -437,36 +399,33 @@ Le transizioni visive tra due stati o schermate comprendono:
 ![[Pasted image 20261212120542.png]]
 
 ### Componenti interattivi
-
 Con i **componenti interattivi**, i passaggi di stato interni (tramite l'azione **`Change to`**, ad esempio `Stato=Default` $\xrightarrow{\text{While hovering}}$ `Stato=Hover` $\xrightarrow{\text{While pressing}}$ `Stato=Pressed`) vengono cablati **una sola volta nel set di varianti del componente principale**: ogni singola istanza inserita nel prototipo eredita automaticamente quel micro-comportamento. Questa tecnica è fondamentale per bottoni, *checkbox*, *toggle*, tab e campi di testo con stato *focus*, eliminando la cattiva pratica di duplicare intere schermate solo per accendere una spunta o cambiare colore a un pulsante.
 
 ![[Pasted image 20261212120553.png]]
 
 ### Logica dinamica con Variabili e Condizioni (`if / else`)
-
 Quando uno scenario di valutazione richiede memoria di stato — come verificare che un modulo sia compilato, incrementare un contatore di posti o distinguere un utente ospite da uno autenticato — si combinano **`Set variable`** e **`Conditional`** (`if / else`) con operatori aritmetici, relazionali e booleani.
 
 Nell'esempio sul bottone *«Accedi»* (`Trigger: On tap`):
 - **`if`** `emailInserita == ""` $\to$ il campo email passa allo stato di errore (`Campo email / Errore`);
 - **`else`** $\to$ si aggiorna lo stato con `Set variable utenteAutenticato = true` e si esegue `Navigate to -> Home` (`Dissolve · 200 ms`).
 
-*(Nota pratica su Figma: poiché l'azione diretta `Change to` agisce sulle varianti dello stesso componente su cui è definita, quando un bottone esterno deve cambiare lo stato di un altro componente nella schermata — come `Campo email` — in Figma si collega la proprietà di variante `Stato` del campo email a una variabile di prototipo aggiornata dal bottone con `Set variable`, oppure si racchiude l'intero form in un componente).*
+>[!ALLERT] Attenzione
+>Nota pratica su Figma: poiché l'azione diretta `Change to` agisce sulle varianti dello stesso componente su cui è definita, quando un bottone esterno deve cambiare lo stato di un altro componente nella schermata — come `Campo email` — in Figma si collega la proprietà di variante `Stato` del campo email a una variabile di prototipo aggiornata dal bottone con `Set variable`, oppure si racchiude l'intero form in un componente
 
 Vale sempre un principio di **sobrietà progettuale**: la logica condizionale va introdotta **solo dove serve davvero ai task del test di usabilità**, senza trasformare un prototipo Figma in un software completo.
 
 ![[Pasted image 20261212120606.png]]
 
 ### Progettare gli stati d'errore
-
 In linea con i principi di *tolleranza e robustezza rispetto agli errori* (**ISO 9241-110**, approfonditi in [[8 - Gestione degli errori]]), un prototipo ad alta fedeltà non può limitarsi al solo "percorso felice" (*happy path*), ma deve progettare con cura gli **stati d'errore** lungo tre direttrici:
 1. **Prevenzione**: usare input vincolati, valori predefiniti sicuri e azioni/bottoni disabilitati finché i dati obbligatori non sono validi.
 2. **Diagnosi chiara**: mostrare messaggi comprensibili collocati **in immediata prossimità del campo errato**, accompagnati da icona e testo esplicito (senza mai affidarsi al solo bordo rosso).
 3. **Correzione agevole (*Recovery*)**: **preservare sempre i dati già digitati** dall'utente e indicare concretamente come rimediare (es. *"Inserisci un indirizzo istituzionale `@studenti.uniba.it`"*).
-
+![[Pasted image 20261212134743.png]]
 ## Valutazione, iterazione, Dev Mode ed errori da evitare
 
 ### Conduzione dei test di usabilità e ispezioni euristiche
-
 Avviando la modalità **Presentazione**, il prototipo può essere navigato scegliendo nella barra laterale il flusso corrispondente a ciascun task, riportato allo stato iniziale con **Restart** (`R`) e condiviso tramite link per essere provato direttamente anche sullo smartphone reale dei partecipanti.
 
 > [!warning] Regola metodologica cruciale prima dei test con gli utenti
@@ -476,21 +435,9 @@ Figma integra inoltre strumenti nativi ideali per le **ispezioni euristiche** (v
 - **Commenti ancorati (`C`)**: ogni valutatore può fissare una nota sul punto esatto della schermata in cui rileva un problema, riportando codice dell'euristica violata, descrizione e **grado di severità** (es. *«H4 Coerenza: "Prenota" usa uno stile diverso in Dettaglio — Gravità 2»* o *«H3 Controllo: manca conferma prima di annullare — Gravità 3»*).
 - **Cronologia delle versioni (`Ctrl+Alt+S` / `⌥⌘S`)**: permette di salvare *snapshot* nominati in momenti chiave (es. *«v1 prima del test»*, *«v2 post-ispezione euristica»*) per confrontare e documentare nella relazione di progetto i miglioramenti introdotti tra un'iterazione e la successiva.
 
-![[Pasted image 20261212120620.png]]
+![[Pasted image 20261212120620.png|700]]
 
 ### Passaggio allo sviluppo (*Dev Mode*) ed esportazione
-
 Per supportare il passaggio all'implementazione (*handoff*) e la redazione della documentazione tecnica:
 - **Dev Mode** (inclusa nel piano *Education*): consente di ispezionare distanze, margini, token/variabili colore, proprietà tipografiche e snippet di codice (`CSS`, `iOS`, `Android`) generati per ogni livello;
 - **Export**: consente di esportare frame, componenti e schemi dei flussi a diverse risoluzioni ($1\times, 2\times$, vettoriale) in `PNG`, `JPG`, `SVG` o `PDF`.
-
-### Riepilogo: i sei errori più frequenti in Figma e le buone pratiche
-
-| Errore frequente da evitare | Buona pratica corretta |
-| :--- | :--- |
-| Usare **Gruppi** (`Ctrl+G`) per schermate o blocchi UI | Usare sempre **Frame** (`F`) e **Auto Layout** (`Shift+A`) |
-| Lasciare nomi generici automatici (`Rectangle 4`, `Frame 12`) | Assegnare **nomi semantici** ordinati (`Ctrl+R` / `⌘R`, indispensabili anche per *Smart animate*) |
-| Scollegare le istanze (**Detach instance**) per ritoccarle | Sfruttare gli **override locali** o aggiungere nuove **varianti / proprietà** al componente principale |
-| Riempire il layout con *Lorem ipsum* o etichette vaghe (*«OK»*, *«Invia»*) | Inserire **contenuti realistici** tratti da dominio e *personae*, con verbi d'azione espliciti |
-| Lasciare schermate "vicolo cieco" senza via di ritorno | Prevedere ovunque azioni **`Back`** / chiusura e collaudare ogni flusso con una checklist dei task |
-| Duplicare intere schermate per ogni minimo cambio di stato | Usare **varianti**, **componenti interattivi** (`Change to`) e **variabili di prototipo** |
