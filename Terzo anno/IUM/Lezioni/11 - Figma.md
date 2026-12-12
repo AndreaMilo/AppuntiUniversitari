@@ -1,5 +1,5 @@
 Nel processo di progettazione centrato sull'utente (**Human-Centered Design**, definito dallo standard **ISO 9241-210**), il passaggio dalla comprensione iniziale degli utenti fino alla realizzazione e valutazione di un sistema interattivo richiede strumenti metodologici precisi e complementari:
-- nella **Parte 1** si analizzano gli artefatti impiegati per trasformare i dati raccolti sul campo (vedi [[4 - Requisiti e tecniche per Raccolta dati]]) in specifiche chiare e condivise — **scenari d'uso**, **personae**, **user stories** e **casi d'uso** — fino alla stesura del **Documento dei requisiti**;
+- nella **Parte 1** si analizzano gli artefatti impiegati per trasformare i dati raccolti sul campo (vedi [[4 - Requisiti e tecniche per Raccolta dati.pdf|4 - Requisiti e tecniche per Raccolta dati]]) in specifiche chiare e condivise — **scenari d'uso**, **personae**, **user stories** e **casi d'uso** — fino alla stesura del **Documento dei requisiti**;
 - nella **Parte 2** si affronta la traduzione operativa di tali requisiti in soluzioni progettuali concrete e valutabili mediante la prototipazione interattiva di interfacce utente con **Figma**.
 
 ---
@@ -168,7 +168,7 @@ Tutto il lavoro di analisi confluisce nel **Documento dei requisiti**, l'artefat
 > [!info] Cos'è Figma
 > **Figma** è un editor di grafica vettoriale *cloud-native* e una piattaforma collaborativa in tempo reale per la prototipazione interattiva, impiegata come standard industriale per la progettazione di interfacce utente (**UI Design**) e sistemi di design (**Design Systems**).
 
-All'interno del ciclo iterativo dello standard **Human-Centered Design (ISO 9241-210)** (approfondito in [[3 - Ingegneria dell'usabilità]] e [[5 - Prototipi]]):
+All'interno del ciclo iterativo dello standard **Human-Centered Design (ISO 9241-210)** (approfondito in [[3 - Ingegneria dell'usabilità.pdf|3 - Ingegneria dell'usabilità]] e [[5 - Prototipi.pdf|5 - Prototipi]]):
 - si parte dalla **pianificazione del processo (`P`)**;
 - si attraversano ciclicamente le quattro attività operative:
   1. **Comprendere e specificare il contesto d'uso (`1`)**;
@@ -183,8 +183,8 @@ In questo ciclo il **prototipo** rappresenta il ponte operativo tra requisiti e 
 
 >[!TIP] Video consigliati per l'apprendimento di Figma
 >Essendo duro di comprensione capire un software solo leggendo le spiegazioni, consiglio di vedere questi video interattivi:
->1. https://youtu.be/mua28wKOqII?si=kekHPu07b905WzUi
->2. https://www.youtube.com/watch?v=jQ1sfKIl50E&pp=ygUOZmlnbWEgdHV0b3JpYWw%3D
+>1. [Versione app short](https://youtu.be/mua28wKOqII?si=kekHPu07b905WzUi)
+>2. [Versione estesa](https://www.youtube.com/watch?v=jQ1sfKIl50E&pp=ygUOZmlnbWEgdHV0b3JpYWw%3D)
 ### I tre livelli di fedeltà del prototipo
 In funzione della maturità del progetto e delle domande a cui la valutazione deve rispondere, la prototipazione si sviluppa su tre livelli di fedeltà:
 
@@ -272,7 +272,7 @@ Una gerarchia tipografica ordinata impiega di norma **una sola famiglia di font*
 
 Per assicurare una lettura confortevole su smartphone è buona norma mantenere il testo corrente intorno ai **$16\text{ px}$** con un'interlinea pari a **$1{,}4\times$–$1{,}5\times$** la dimensione del carattere.
 ### Colore, contrasto e accessibilità WCAG
-In stretta continuità con i requisiti di accessibilità delle **WCAG 2.1 / 2.2 — Livello AA** (vedi [[10 - Accessibilità]]), ogni scelta cromatica nell'interfaccia deve rispettare soglie quantitative precise:
+In stretta continuità con i requisiti di accessibilità delle **WCAG 2.1 / 2.2 — Livello AA** (vedi [[10 - Accessibilità.pdf|10 - Accessibilità]]), ogni scelta cromatica nell'interfaccia deve rispettare soglie quantitative precise:
 - **Testo normale** *(Criterio 1.4.3)*: rapporto di contrasto **$\ge 4{,}5:1$** rispetto allo sfondo.
 - **Testo grande** — almeno $24\text{ px}$ ($18\text{ pt}$) regolari oppure almeno $18{,}7\text{ px}$ ($14\text{ pt}$) in grassetto *(Criterio 1.4.3)*: rapporto di contrasto **$\ge 3:1$**.
 - **Componenti UI ed elementi grafici significativi** — bordi di campi di input, icone, indicatori di stato *(Criterio 1.4.11)*: rapporto di contrasto **$\ge 3:1$**.
@@ -289,13 +289,13 @@ Valutando cinque tinte d'esempio su sfondo bianco (`#FFFFFF`) tramite strumenti 
 ![[Pasted image 20261212120408.png]]
 
 ### Contenuti realistici e Stili riutilizzabili
-Per rendere il prototipo realmente valutabile durante i test con gli utenti occorre bandire testi fittizi come *Lorem ipsum* fin dalle fasi intermedie, adottando **contenuti realistici** coerenti col dominio e con le *personae*: stringhe di lunghezza verosimile (anche lunghe, per testare se le card vanno a capo correttamente) ed **etichette d'azione esplicite basate su verbi precisi** (*«Prenota»* o *«Conferma prenotazione»* anziché vaghi *«Invia»* o *«OK»*, come visto anche in [[8 - Gestione degli errori]]).
+Per rendere il prototipo realmente valutabile durante i test con gli utenti occorre bandire testi fittizi come *Lorem ipsum* fin dalle fasi intermedie, adottando **contenuti realistici** coerenti col dominio e con le *personae*: stringhe di lunghezza verosimile (anche lunghe, per testare se le card vanno a capo correttamente) ed **etichette d'azione esplicite basate su verbi precisi** (*«Prenota»* o *«Conferma prenotazione»* anziché vaghi *«Invia»* o *«OK»*, come visto anche in [[8 - Gestione degli errori.pdf|8 - Gestione degli errori]]).
 
 Per garantire uniformità visiva e manutenibilità su tutto il file, le scelte ricorrenti vanno registrate come **Stili** nelle quattro categorie **Colore**, **Testo**, **Effetti** e **Griglie**, organizzandole gerarchicamente tramite lo slash `/` (es. `Testo/Titolo`, `Testo/Corpo`, `Colore/Primario`): aggiornando la definizione di uno stile, ogni elemento ad esso associato si aggiorna istantaneamente in tutte le schermate.
 ## Griglie di layout, vincoli e Auto Layout
 
 ### Griglie e vincoli (*Constraints*)
-L'allineamento coerente tra schermate diverse (in accordo con le leggi percettive della Gestalt viste in [[7 - Interaction Design]]) si ottiene impostando **griglie di layout** (*Layout grids*, indicate anche come *Layout guides* nell'interfaccia recente di Figma), salvate come stile e configurate secondo le convenzioni responsive standard:
+L'allineamento coerente tra schermate diverse (in accordo con le leggi percettive della Gestalt viste in [[7 - Interaction Design.pdf|7 - Interaction Design]]) si ottiene impostando **griglie di layout** (*Layout grids*, indicate anche come *Layout guides* nell'interfaccia recente di Figma), salvate come stile e configurate secondo le convenzioni responsive standard:
 - **Smartphone**: **$4$ colonne**;
 - **Tablet**: **$8$ colonne**;
 - **Desktop**: **$12$ colonne**;
@@ -418,7 +418,7 @@ Vale sempre un principio di **sobrietà progettuale**: la logica condizionale va
 ![[Pasted image 20261212120606.png]]
 
 ### Progettare gli stati d'errore
-In linea con i principi di *tolleranza e robustezza rispetto agli errori* (**ISO 9241-110**, approfonditi in [[8 - Gestione degli errori]]), un prototipo ad alta fedeltà non può limitarsi al solo "percorso felice" (*happy path*), ma deve progettare con cura gli **stati d'errore** lungo tre direttrici:
+In linea con i principi di *tolleranza e robustezza rispetto agli errori* (**ISO 9241-110**, approfonditi in [[8 - Gestione degli errori.pdf|8 - Gestione degli errori]]), un prototipo ad alta fedeltà non può limitarsi al solo "percorso felice" (*happy path*), ma deve progettare con cura gli **stati d'errore** lungo tre direttrici:
 1. **Prevenzione**: usare input vincolati, valori predefiniti sicuri e azioni/bottoni disabilitati finché i dati obbligatori non sono validi.
 2. **Diagnosi chiara**: mostrare messaggi comprensibili collocati **in immediata prossimità del campo errato**, accompagnati da icona e testo esplicito (senza mai affidarsi al solo bordo rosso).
 3. **Correzione agevole (*Recovery*)**: **preservare sempre i dati già digitati** dall'utente e indicare concretamente come rimediare (es. *"Inserisci un indirizzo istituzionale `@studenti.uniba.it`"*).
@@ -431,7 +431,7 @@ Avviando la modalità **Presentazione**, il prototipo può essere navigato scegl
 > [!warning] Regola metodologica cruciale prima dei test con gli utenti
 > Prima di iniziare qualsiasi sessione di test di usabilità è obbligatorio **disattivare l'evidenziazione delle aree cliccabili (*Show hotspot hints on click*)** nelle opzioni della vista di presentazione: lasciarla attiva farebbe lampeggiare in blu i bottoni funzionanti a ogni tocco a vuoto, **suggerendo la soluzione al partecipante e invalidando la prova**.
 
-Figma integra inoltre strumenti nativi ideali per le **ispezioni euristiche** (vedi [[9 - Metodi di valutazione dell'usabilità]]) e per tracciare le iterazioni del gruppo:
+Figma integra inoltre strumenti nativi ideali per le **ispezioni euristiche** (vedi [[9 - Metodi di valutazione dell'usabilità.pdf|9 - Metodi di valutazione dell'usabilità]]) e per tracciare le iterazioni del gruppo:
 - **Commenti ancorati (`C`)**: ogni valutatore può fissare una nota sul punto esatto della schermata in cui rileva un problema, riportando codice dell'euristica violata, descrizione e **grado di severità** (es. *«H4 Coerenza: "Prenota" usa uno stile diverso in Dettaglio — Gravità 2»* o *«H3 Controllo: manca conferma prima di annullare — Gravità 3»*).
 - **Cronologia delle versioni (`Ctrl+Alt+S` / `⌥⌘S`)**: permette di salvare *snapshot* nominati in momenti chiave (es. *«v1 prima del test»*, *«v2 post-ispezione euristica»*) per confrontare e documentare nella relazione di progetto i miglioramenti introdotti tra un'iterazione e la successiva.
 

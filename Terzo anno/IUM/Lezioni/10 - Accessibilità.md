@@ -64,7 +64,7 @@ Le WCAG sono organizzate in modo gerarchico su tre livelli: **Principi** (i 4 vi
 - **Livello AA**: conformità intermedia (è in genere il riferimento richiesto dalle normative).
 - **Livello AAA**: conformità massima.
 
-Dalle prime **WCAG 1.0** (1999) si è passati alle **2.0** (2008), poi alle **WCAG 2.1** (2018) — nate per migliorare il supporto a persone con **disabilità cognitive**, difficoltà visive e utenti su **dispositivi mobili** (chi è conforme alle 2.1 lo è automaticamente anche alle 2.0) — fino alle **WCAG 2.2** (2023), diventate standard ISO nel 2025. Sono inoltre in lavorazione le **WCAG 3**.
+Dalle prime **WCAG 1.0** (1999) si è passati alle **2.0** (2008), poi alle **WCAG 2.1** (2018), nate per migliorare il supporto a persone con **disabilità cognitive**, difficoltà visive e utenti su **dispositivi mobili** (chi è conforme alle 2.1 lo è automaticamente anche alle 2.0), fino alle **WCAG 2.2** (2023), diventate standard ISO nel 2025. Sono inoltre in lavorazione le **WCAG 3**.
 
 Le **WCAG 2.2** hanno rimosso il vecchio criterio *4.1.1 Parsing* e aggiunto **9 nuovi criteri**; tra i principali:
 - **Focus non nascosto**: l'elemento selezionato non deve finire coperto da banner o barre fisse.
