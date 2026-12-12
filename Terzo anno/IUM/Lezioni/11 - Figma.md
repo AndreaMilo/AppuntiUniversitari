@@ -3,7 +3,6 @@ Nel processo di progettazione centrato sull'utente (**Human-Centered Design**, d
 - nella **Parte 2** si affronta la traduzione operativa di tali requisiti in soluzioni progettuali concrete e valutabili mediante la prototipazione interattiva di interfacce utente con **Figma**.
 
 ---
-
 # Parte 1 - Dalla raccolta dei dati alla specifica dei requisiti
 
 ## Scenari d'uso e Personae: rendere concreto il contesto d'uso
@@ -13,7 +12,6 @@ Nel processo di progettazione centrato sull'utente (**Human-Centered Design**, d
 > - Una **persona** è un profilo archetipico che traduce un generico ruolo utente in un individuo verosimile, dotato di obiettivi, competenze, abitudini e vincoli specifici.
 
 L'obiettivo primario degli scenari d'uso è rendere tangibile il modo in cui il prodotto verrà adoperato nella realtà, facendo affiorare **requisiti impliciti** che difficilmente emergerebbero da elenchi astratti di funzioni. Affinché la definizione di una *persona* risulti efficace, essa deve essere sempre funzionale al ragionamento progettuale sul prodotto: non deve mai ridursi a una biografia decorativa piena di dettagli irrilevanti, né tantomeno scadere nello stereotipo.
-
 ### Esempi applicativi di scenari d'uso
 
 > [!example] Caso 1: Prenotazione alberghiera a Catania (Persona: Luigi)
