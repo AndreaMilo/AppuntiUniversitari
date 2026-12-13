@@ -235,6 +235,8 @@ print("Stems:", stems)
 > - le forme irregolari `'mice'` (plurale di *mouse*) e `'were'` (passato di *be*) vengono ricondotte correttamente ai lemmi `'mouse'` e `'be'` da spaCy, mentre rimangono invariate (`'mice'`, `'were'`) con il `PorterStemmer`, che opera solo per taglio di suffissi regolari.
 ## Part-Of-Speech (POS) Tagging
 Il **POS tagging** è il processo di analisi grammaticale automatica che assegna a ciascun token la propria categoria morfosintattica (sostantivo, verbo, aggettivo, articolo, preposizione, ecc.), fornendo informazioni essenziali sulle relazioni tra le parole e sul loro significato nel contesto.
+>[!TIP] POS
+>Nel modo più generico possibile, indica semplicemente la **categoria grammaticale** di una parola: è l'equivalente informatico della classica **analisi grammaticale** che si fa a scuola (sostantivo, verbo, aggettivo, articolo, avverbio, preposizione, ecc.).
 
 Come anticipato, spaCy mette a disposizione due livelli di granularità tramite gli attributi `.pos_` (Universal POS tag, più generico) e `.tag_` (Penn Treebank POS tag, più dettagliato):
 
@@ -252,7 +254,7 @@ print([(token.text, token.tag_) for token in doc])
 [('The', 'DT'), ('quick', 'JJ'), ('brown', 'JJ'), ('fox', 'NNP'), ('jumps', 'VBZ'), ('over', 'IN'), ('the', 'DT'), ('lazy', 'JJ'), ('dog', 'NN'), ('.', '.')]
 ```
 
-*(Si noti fin da ora un'imprecisione statistica del modello su `'fox'`, etichettato come nome proprio `PROPN`/`NNP` anziché comune `NOUN`/`NN`: vedremo nella sezione sul Dependency Parsing come correggerla tramite `attribute_ruler`).*
+*(Si noti fin da ora un'imprecisione statistica del modello su `'fox'`, etichettato come nome proprio `PROPN`/`NNP` anziché comune `NOUN`/`NN`: vedremo nella sezione sul **Dependency Parsing** come correggerla tramite `attribute_ruler`).*
 ## Named Entity Recognition (NER)
 La **Named Entity Recognition (NER)** è il processo di estrazione di informazioni strutturate da testi non strutturati che consiste nell'individuare e classificare le **entità nominate** (nomi propri di persone, aziende, luoghi, date, importi monetari, percentuali, ecc.), fondamentale in applicazioni come il monitoraggio delle notizie o l'analisi di recensioni.
 
@@ -294,13 +296,11 @@ for ent in doc.ents:
 Entity text: January 12th 	 Label: DATE 	 Start index: 3  	 End index: 15
 Entity text: Rome 	 Label: GPE 	 Start index: 30  	 End index: 34
 ```
-
 ### Notazione IOB (Inside, Outside, Beginning)
 Mentre `doc.ents` raggruppa già le entità multi-parola in oggetti `Span`, a livello di singolo `Token` si usa lo standard **IOB** per indicare se un token appartiene a un'entità e in quale posizione si trova:
-
-- **B** (*Beginning*) → indica il **primo** token di un'entità nominata (anche quando l'entità è formata da una sola parola, es. `Madrid` → `B-GPE`);
 - **I** (*Inside*) → indica un token **successivo al primo** all'interno di un'entità composta da più parole (es. `week` in `Next week` → `I-DATE`);
 - **O** (*Outside*) → indica che il token **non appartiene** ad alcuna entità.
+- **B** (*Beginning*) → indica il **primo** token di un'entità nominata (anche quando l'entità è formata da una sola parola, es. `Madrid` → `B-GPE`);
 
 In spaCy si accede al tag IOB tramite `token.ent_iob_` e al tipo di entità tramite `token.ent_type_`:
 
@@ -359,7 +359,6 @@ for chunk in doc.noun_chunks:
 
 ![[Python_11.png]]
 ## Dependency Parsing
-
 Il **dependency parsing** è l'analisi sintattica a dipendenze (analoga all'analisi logica) che individua le relazioni grammaticali tra le parole di una frase (es. soggetto, verbo principale, complemento). Ogni frase viene strutturata come un **albero orientato** in cui ogni token dipende da un singolo token reggente detto **head**, ad eccezione del verbo/elemento principale della frase (`ROOT`), che ha come `head` se stesso.
 
 Gli attributi principali di `Token` per ispezionare l'albero delle dipendenze sono:
@@ -428,7 +427,6 @@ ruler.add(patterns=patterns, attrs=attrs)
 doc = nlp(text)
 ```
 ## Sentiment Analysis con VADER
-
 La **sentiment analysis** è una tecnica di NLP volta a identificare e quantificare l'orientamento emotivo (positivo, negativo o neutro) e l'intensità delle opinioni espresse in un testo.
 
 Poiché spaCy non include nativamente un analizzatore di sentiment predefinito, si affianca spesso la libreria **VADER** (*Valence Aware Dictionary and sEntiment Reasoner*), uno strumento basato su lessico e regole euristiche particolarmente efficace su recensioni e testi brevi in lingua inglese:
@@ -458,7 +456,7 @@ Il dizionario restituito da `polarity_scores()` contiene quattro metriche:
 
 > [!NOTE] Perché combinare spaCy e VADER a livello di singola frase?
 > Analizzando l'intera recensione in blocco (`Python_14`), il giudizio entusiasta sul prodotto e quello negativo sulla spedizione si compensano, producendo un `compound` complessivo debolmente positivo (`0.2799`) che nasconde il problema della consegna.
-> Sfruttando la *sentence segmentation* di spaCy (`doc.sents`) e calcolando il sentiment frase per frase, riusciamo invece a isolare con precisione i due aspetti!
+> Sfruttando la *sentence segmentation* di spaCy (`doc.sents`) e calcolando il sentimento frase per frase, riusciamo invece a isolare con precisione i due aspetti!
 
 ```python
 doc = nlp(text)
@@ -472,11 +470,8 @@ for sent in doc.sents:
 
 *(Ora la prima frase sul prodotto risulta nettamente positiva con `compound: 0.7841`, mentre la seconda sulla consegna risulta nettamente negativa con `compound: -0.6705`).*
 ## Estensioni e Componenti Custom in spaCy
-
 spaCy permette di integrare logiche esterne (*custom behaviour*) direttamente nei propri oggetti (`Doc`, `Span`, `Token`) secondo due modalità principali: tramite **attributi di estensione con *getter*** oppure tramite **componenti aggiuntive della pipeline**.
-
 ### 1. Attributi di estensione su `Span` (esempio con Sentiment Analysis)
-
 Vogliamo fare in modo che ogni frase (`Span`) restituita da `doc.sents` possieda direttamente un attributo personalizzato per calcolare la propria polarità.
 
 Verifichiamo anzitutto con `next(doc.sents)` che ogni frase è un oggetto `Span`, definiamo la funzione *getter* `compute_sentiment_scores` e registriamo l'estensione `'sentiment_score'` sulla classe `Span` tramite `Span.set_extension()`:
@@ -496,7 +491,7 @@ for sent in doc.sents:
     print(f"Sentiment for '{sent.text}': {sent._.sentiment_score}")
 ```
 
-![[Python_16.png]]
+![[Python_16.png|700]]
 
 - Tutti gli attributi custom registrati dall'utente vengono letti tramite il namespace speciale **`._.`** (es. `sent._.sentiment_score`), così da evitare conflitti di nome con gli attributi nativi di spaCy.
 - Il parametro `force=True` consente di sovrascrivere la definizione dell'estensione qualora il codice venga rieseguito più volte (ad esempio nella stessa sessione di un notebook).
