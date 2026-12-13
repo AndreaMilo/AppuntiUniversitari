@@ -592,7 +592,9 @@ def create_wordnet_definition_component(nlp, name):
     return WordnetDefinition(nlp)
 ```
 
-Aggiungiamo ora il componente **in coda** alla pipeline (`last=True` è fondamentale perché `WordnetDefinition` dipende da `token.tag_` e `token.lemma_`, che devono essere già stati calcolati dai moduli `tagger` e `lemmatizer` precedenti!):
+Quando lanci `doc = nlp(text)`, il testo attraversa una catena di montaggio formata da vari moduli in sequenza (prima il _tagger_ per l'analisi grammaticale, poi il _lemmatizer_ per la forma base, ecc.). Qui stai costruendo un **nuovo modulo** da agganciare in fondo a questa catena.
+
+Aggiungiamo ora il componente **in coda** alla pipeline (`last=True` è fondamentale perché `WordnetDefinition` dipende da `token.tag_` e `token.lemma_`, che devono essere già stati calcolati dai moduli `tagger` e `lemmatizer` precedenti):
 
 ```python
 print("Prima di aggiungere componente custom:")
@@ -621,12 +623,11 @@ for token in doc:
 > Osservando `Python_19` si notano due aspetti importanti:
 > 1. I token funzionali `the` (`DT`), `of` (`IN`) e `.` (`.`) non appartengono alle 4 categorie di WordNet e conservano quindi il valore di default `Definition: None`.
 > 2. Per la parola **`capital`**, viene restituita la definizione *"assets available for use in the production of further assets"* (**capitale finanziario**) anziché *"capitale di uno Stato"*! Questo accade perché il POS tag restringe la ricerca ai soli sostantivi (`'n'`), ma una stessa parola con lo stesso POS può avere più significati (**polisemia**): prendendo ingenuamente `synsets[0]` selezioniamo sempre il senso più frequente in WordNet senza tenere conto del contesto semantico della frase (problema noto come **Word Sense Disambiguation - WSD**).
-
 ### Confronto architetturale: Estensione con *Getter* (Lazy) vs Componente di Pipeline (Eager)
-
 Qual è il vantaggio di creare un componente di pipeline rispetto a un semplice attributo con *getter* come fatto per la sentiment analysis?
 
 - **Estensione con *getter* (`Span.set_extension(..., getter=...)`) → Computazione *Lazy* (su richiesta)**:
   il valore **non viene salvato** in memoria e la funzione viene **ricalcolata da zero ogni volta** che si accede all'attributo (`sent._.sentiment_score`). È la scelta ideale quando l'attributo serve solo occasionalmente su pochi token o frasi selezionate, evitando calcoli inutili sul resto del documento.
 - **Componente della pipeline (`nlp.add_pipe(...)`) → Computazione *Eager* (anticipata)**:
   il calcolo viene eseguito **automaticamente una sola volta** su tutto il documento nel momento in cui si invoca `nlp(text)` e il risultato resta **memorizzato** nell'attributo (`token._.definition`). È la scelta migliore quando il valore va letto ripetutamente per molti o tutti i token/frasi del testo; inoltre, essendo integrato nella pipeline, può sfruttare l'elaborazione batch e la parallelizzazione su grandi collezioni di documenti (`nlp.pipe(texts, n_process=...)`).
+![[Pasted image 20261213190951.png]]
