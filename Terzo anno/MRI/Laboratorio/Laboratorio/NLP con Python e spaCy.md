@@ -470,9 +470,10 @@ for sent in doc.sents:
 
 *(Ora la prima frase sul prodotto risulta nettamente positiva con `compound: 0.7841`, mentre la seconda sulla consegna risulta nettamente negativa con `compound: -0.6705`).*
 ## Estensioni e Componenti Custom in spaCy
-spaCy permette di integrare logiche esterne (*custom behaviour*) direttamente nei propri oggetti (`Doc`, `Span`, `Token`) secondo due modalità principali: tramite **attributi di estensione con *getter*** oppure tramite **componenti aggiuntive della pipeline**.
+spaCy permette di integrare logiche esterne, oltre alle logiche standard di `.pos_`, `.lemma_`, ecc..., (*custom behaviour*) direttamente nei propri oggetti (`Doc`, `Span`, `Token`) secondo due modalità principali: tramite **attributi di estensione con *getter*** oppure tramite **componenti aggiuntive della pipeline**.
 ### 1. Attributi di estensione su `Span` (esempio con Sentiment Analysis)
 Vogliamo fare in modo che ogni frase (`Span`) restituita da `doc.sents` possieda direttamente un attributo personalizzato per calcolare la propria polarità.
+Immagina di attaccare un pulsante a ogni frase (`Span`): finché non lo premi, non succede nulla. Quando lo premi, calcola il risultato al momento.
 
 Verifichiamo anzitutto con `next(doc.sents)` che ogni frase è un oggetto `Span`, definiamo la funzione *getter* `compute_sentiment_scores` e registriamo l'estensione `'sentiment_score'` sulla classe `Span` tramite `Span.set_extension()`:
 
@@ -495,9 +496,7 @@ for sent in doc.sents:
 
 - Tutti gli attributi custom registrati dall'utente vengono letti tramite il namespace speciale **`._.`** (es. `sent._.sentiment_score`), così da evitare conflitti di nome con gli attributi nativi di spaCy.
 - Il parametro `force=True` consente di sovrascrivere la definizione dell'estensione qualora il codice venga rieseguito più volte (ad esempio nella stessa sessione di un notebook).
-
 ### 2. Componenti Custom della Pipeline (esempio con WordNet)
-
 Possiamo anche incapsulare una funzionalità esterna in un vero e proprio **componente aggiuntivo** della pipeline `nlp` di spaCy. Realizziamo ad esempio una componente che arricchisca ogni token con la propria definizione da dizionario tramite **WordNet**.
 
 **WordNet** è un grande database lessicale per la lingua inglese che raggruppa le parole in insiemi di sinonimi detti **synset** (*synonym set*), ciascuno dei quali esprime uno specifico concetto ed è corredato da una definizione e da relazioni semantiche con altri synset.
