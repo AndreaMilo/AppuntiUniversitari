@@ -47,7 +47,6 @@ Il metodo restituisce una **pipeline** (catena sequenziale di elaborazione) le c
 5. `lemmatizer`: assegna a ogni token il suo `lemma_` (forma base o canonica del dizionario);
 6. `ner`: riconosce le entità nominate (*Named Entity Recognition*: persone, organizzazioni, luoghi, date, ecc.) e le salva in `doc.ents`.
 ## Tokenizzazione
-
 La **tokenizzazione** (suddivisione del testo grezzo in unità elementari dette *token*, come parole e segni di punteggiatura) è un componente speciale che viene **eseguito sempre per primo**, ancora prima dei moduli elencati in `nlp.pipe_names`. Proprio perché è un passaggio preliminare obbligatorio per costruire l'oggetto `Doc`, non compare in `nlp.pipe_names`: lo si dà per **scontato**.
 
 Un primo esempio di tokenizzazione è il seguente:
@@ -84,7 +83,6 @@ che stamperà:
 *(Nella seconda riga dell'output si nota `'Hello '` con lo spazio finale preservato, mentre `doc[1].text_with_ws` vale `'World'` senza spazio perché nel testo originale è seguito direttamente da `'!'`).*
 
 ### Principali attributi di un `Token`
-
 Ogni oggetto `Token` espone diversi attributi utili per l'analisi linguistica:
 
 - `.text`: la stringa del token così come compare nel testo originale;
