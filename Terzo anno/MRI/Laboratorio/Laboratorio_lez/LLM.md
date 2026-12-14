@@ -624,7 +624,6 @@ Dal punto di vista dell'architettura RAG non importa quale modalità di ricerca 
 - **Quando conviene lo sparse retrieval**: se bisogna cercare **codici prodotto, sigle, numeri di articolo o nomi specifici**, il confronto esatto sulle parole dello *sparse retrieval* è molto più preciso.
 
 Non esiste quindi un metodo superiore in assoluto, motivo per cui nei sistemi moderni è spesso vantaggioso **combinarli entrambi** (*hybrid retrieval*), affiancando un indice delle parole e un indice dei vettori.
-
 ## Il reranker e l'ordine dei passaggi nel prompt
 La prima fase di *retrieval* deve scorrere rapidamente l'intero indice (che può contenere milioni di *chunk*) e restituisce quindi un insieme ampio di candidati, non tutti davvero utili per rispondere alla domanda. Nei sistemi RAG moderni, subito dopo la ricerca si inserisce una fase di **reranking**:
 1. La ricerca iniziale estrae un primo gruppo largo di candidati (ad esempio $150$ *chunk*).
@@ -634,7 +633,6 @@ La prima fase di *retrieval* deve scorrere rapidamente l'intero indice (che può
 Anche la posizione dei passaggi nel prompt conta molto: un esperimento del 2023 ha mostrato che, fornendo a un LLM $20$ passaggi di cui uno solo contiene la risposta corretta, il modello risponde bene se quel passaggio è messo **nelle prime posizioni** (o proprio in fondo), mentre se finisce **nel mezzo** della lista l'efficacia cala drasticamente, arrivando in certi casi a risultati quasi equivalenti al non inserire affatto i passaggi.
 
 Per valutare questa prima parte del sistema (la sola qualità del recupero, prima della generazione) si usano le metriche classiche viste nelle lezioni di MRI, in particolare **Recall@$k$** e **Precision@$k$**.
-
 # Parte 10 - Valutazione di un sistema RAG
 
 ## Fedeltà e pertinenza
@@ -654,7 +652,6 @@ Quando un sistema RAG fornisce una risposta sbagliata, guardare solo l'output fi
 2. **Ha sbagliato l'LLM in generazione**: i passaggi corretti erano presenti nel prompt, ma il modello li ha ignorati, li ha confusi o ha aggiunto dettagli non presenti nelle fonti (*allucinazione*). Ce ne accorgiamo quando il recupero è buono ma calano la *fedeltà* o la *pertinenza della risposta*.
 
 Per capire dove intervenire si combinano quindi tre livelli di controllo: le **metriche sul retrieval** (quando abbiamo un set di test annotato), la **valutazione automatica tramite LLM giudice** (utile per analizzare rapidamente centinaia di risposte) e l'**ispezione manuale a campione** dei passaggi inseriti nel prompt, indispensabile perché anche l'LLM usato come giudice può a sua volta sbagliare valutazione.
-
 # Parte 11 - Limiti del RAG classico, Tool Calling e Agentic RAG
 
 ## Domande multi-hop e limiti del RAG classico
@@ -673,7 +670,6 @@ Più in generale, il **RAG classico** presenta tre limiti pratici:
 - **Cerca sempre, anche quando non serve**: esegue automaticamente il *retrieval* a ogni messaggio (anche se l'utente scrive *"Ciao"* o chiede di riformulare una frase già presente in chat).
 - **Fa una sola ricerca usando la domanda così com'è**: non scompone domande complesse né riformula query scritte male dall'utente, portando spesso a recuperare passaggi poco centrati e a generare risposte lunghe e inconcludenti.
 - **Sensibilità al rumore**: se l'unica ricerca recupera passaggi fuori tema o mal ordinati, la qualità della risposta finale peggiora sensibilmente (e il modello non ha modo di fare un secondo tentativo).
-
 ## Tool calling e passaggio all'Agentic RAG
 Di per sé un LLM sa solo **scrivere token**. Un **tool** (strumento) è una funzione esterna che il modello può chiedere di usare per interagire col mondo esterno, come interrogare un motore di ricerca, eseguire operazioni sul PC tramite terminale o leggere file locali; anche la compattazione automatica della conversazione in Claude quando il contesto si riempie è gestita tramite un tool invocato in background.
 
@@ -683,24 +679,52 @@ L'uso di un tool avviene attraverso un ciclo in quattro passaggi:
 3. **Esecuzione**: il software esterno esegue concretamente la funzione richiesta (ad esempio lancia la ricerca) e raccoglie l'output.
 4. **Restituzione del risultato**: il risultato ottenuto dal tool viene inserito nel contesto del modello, che lo legge e decide se invocare un altro tool o rispondere all'utente.
 
-Se si dispone già di un motore di ricerca o di un servizio pronto, esporlo all'LLM come *tool* è molto immediato e dà vita al cosiddetto **Agentic RAG**: invece di subire una ricerca fissa a monte, **è il modello stesso a decidere quando cercare, come riscrivere la query e se effettuare più ricerche in sequenza** (risolvendo così le domande *multi-hop* e scartando eventuali risultati inutili per riprovare con termini migliori).
-
+Se si dispone già di un motore di ricerca o di un servizio pronto, esporlo all'LLM come *tool* è molto immediato e dà vita al cosiddetto **Agentic RAG**, invece di subire una ricerca fissa a monte, **è il modello stesso a decidere quando cercare, come riscrivere la query e se effettuare più ricerche in sequenza** (risolvendo così le domande *multi-hop* e scartando eventuali risultati inutili per riprovare con termini migliori).
 ### Costi: RAG classico vs Agentic RAG
-Usare un approccio basato su *tool* e agenti non è però sempre la scelta migliore rispetto al RAG classico: poiché il modello ragiona in più turni, riscrive le query, fa più tentativi e rilegge a ogni passo il contesto accumulato, **consuma molti più token ed è più lento**.
+Usare un approccio basato su *tool* e agenti non è però sempre la scelta migliore rispetto al RAG classico; poiché il modello ragiona in più turni, riscrive le query, fa più tentativi e rilegge a ogni passo il contesto accumulato, **consuma molti più token ed è più lento**.
 In termini pratici, rispetto a una pipeline RAG classica, un sistema *agentic* arriva a richiedere mediamente circa:
 - **$3{,}3\times$ token in ingresso**;
 - **$1{,}9\times$ token in uscita**;
 - **$1{,}5\times$ tempo di risposta**.
 
 Nella progettazione reale, quindi, la soluzione migliore consiste nel **dosare in modo consapevole entrambi gli approcci**, usando il RAG classico per ricerche dirette e veloci e riservando il ciclo *agentic* ai casi più complessi.
-
 ## Se i documenti entrano tutti nel contesto, serve ancora la ricerca?
 Viste le finestre di contesto attuali da centinaia di migliaia o milioni di token (Parte 7), viene naturale chiedersi se serva ancora la ricerca quando un intero documento può entrare nel prompt. Dipende dal caso d'uso e dalla quantità di dati:
 - **Se il documento è contenuto e tutte le pagine servono per rispondere** (ad esempio per riassumere o analizzare per intero un singolo testo): **no**, la ricerca non serve; metterlo direttamente nel contesto è più pratico ed evita la perdita di contesto dovuta al *chunking*.
-- **Se la collezione è ampia o servono solo informazioni puntuali**: **sì**, la ricerca resta necessaria. Inserire tutto nel contesto a ogni domanda **costa molto di più** in token e tempi di calcolo (per via del costo quadratico $\mathcal{O}(n^2)$ dell'*attention*) e riempie il prompt di pagine inutili che peggiorano la risposta.
+- **Se la collezione è ampia o servono solo informazioni puntuali**: **sì**, la ricerca resta necessaria. 
 
-## Riepilogo: il RAG in una slide
+Inserire tutto nel contesto a ogni domanda **costa molto di più** in token e tempi di calcolo e riempie il prompt di pagine inutili che peggiorano la risposta.
 
 ![[Pasted image 20261214161418.png]]
 
-Lo schema finale riassume l'intero flusso visto finora: l'**indicizzazione** offline (*documenti $\to$ chunking $\to$ indice delle parole e dei vettori*), l'**interrogazione** online (*domanda $\to$ ricerca $\to$ reranker $\to$ prompt coi passaggi migliori in cima $\to$ LLM che cita le fonti*) e la doppia **valutazione** su *retrieval* e *risposta*. Il punto chiave che chiude la lezione è che **il modello resta sempre lo stesso: nel RAG classico il sistema esterno decide cosa far entrare nel contesto, mentre nell'Agentic RAG è il modello stesso a deciderlo**.
+1. Quando la ricerca NON serve (meglio mettere tutto nel contesto)  
+    
+ Immagina di avere un singolo contratto di 20 pagine (∼ 12.000 token) e di chiedere: "Riassumilo e trovami tutte le clausole svantaggiose per il cliente".  
+    
+ • Qui tutte le pagine servono per costruire la risposta.  
+ • Se usassi il RAG (che pesca solo i primi k = 5 o 10 chunk), il modello leggerebbe sì e no 2 pagine su 20 e si perderebbe metà delle clausole.  
+ • In questo caso fare ricerca è addirittura controproducente: conviene passare direttamente tutto il testo nel prompt, evitando anche di spezzare i concetti a metà col chunking.  
+                                                                                                                                                                                                   
+ 2. Quando la ricerca SERVE ANCORA (anche se il testo entrerebbe nel prompt)  
+    
+ Immagina ora un manuale aziendale da 400 pagine (∼ 250.000 token: entra comunque in una finestra da 1 milione di token!), su cui i dipendenti fanno centinaia di domande puntuali al giorno,  
+ tipo: "Qual è la procedura per resettare il sensore X?" — la cui risposta sta in mezza pagina (300 token).                                                                                        
+    
+ Se invece di usare il RAG incollassi tutte le 400 pagine nel prompt a ogni domanda, avresti tre grossi problemi:  
+    
+ 1. Costo spropositato: a ogni domanda il modello deve rileggere 250.000 token invece dei ∼ 1.500 token che gli passeresti col RAG (i soli 5–10 chunk utili). Finiresti per spendere 100+ volte  
+ tanto in token (e memoria GPU) per una risposta che stava in dieci righe.                                                                                                                         
+ 2. Lentezza: per via della self-attention (che cresce quadraticamente, 𝒪(n²)), far digerire 400 pagine al modello prima che inizi a rispondere richiede molti secondi; cercare in un indice e  
+ passargli 5 passaggi richiede invece pochi decimi di secondo.                                                                                                                                     
+ 3. Peggioramento della risposta (troppa "spazzatura" nel contesto): se la risposta giusta è di 10 righe ma tu la anneghi in mezzo a 399 pagine che parlano magari di altri sensori simili  
+ (sensore Y, sensore Z...), l'attenzione del modello si disperde (è lo stesso effetto dell'esperimento del 2023 sui passaggi finiti "nel mezzo"): aumenta il rischio che confonda due procedure  
+ o si perda il dettaglio giusto. Il RAG invece gli toglie dagli occhi tutto il rumore e gli lascia solo i paragrafi pertinenti.  
+                                                                                                                                   
+ (A maggior ragione, non appena passi da un singolo manuale a un intero archivio aziendale con decine di migliaia di documenti, non entrerebbe comunque in nessuna finestra di contesto  
+ esistente).                                                                                                                                                                                       
+ ──────        
+ In sintesi (regola pratica da esame):  
+                                            
+ • Testo contenuto che va considerato tutto insieme (riassunto, revisione completa) → diretto nel contesto, niente ricerca.  
+ • Collezione grande oppure domande specifiche/ripetute su una piccola parte dei dati → serve il RAG, perché risparmia token, risponde molto più in fretta ed evita di distrarre il modello con    
+ pagine inutili.
