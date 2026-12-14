@@ -697,6 +697,7 @@ Inserire tutto nel contesto a ogni domanda **costa molto di più** in token e te
 
 ![[Pasted image 20261214161418.png]]
 
+[Spiegare meglio sto concetto]
 1. Quando la ricerca NON serve (meglio mettere tutto nel contesto)  
     
  Immagina di avere un singolo contratto di 20 pagine (∼ 12.000 token) e di chiedere: "Riassumilo e trovami tutte le clausole svantaggiose per il cliente".  
