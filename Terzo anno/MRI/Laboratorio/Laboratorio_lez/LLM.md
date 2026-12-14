@@ -589,8 +589,9 @@ Questi casi mettono in luce i **tre limiti fondamentali di un LLM isolato**:
 Dall'analisi congiunta dell'architettura e dei limiti degli LLM discende una conclusione operativa fondamentale che collega direttamente questi modelli ai sistemi di **Information Retrieval** (alla base di paradigmi moderni come il *Retrieval-Augmented Generation*, **RAG**): poiché i pesi della rete sono statici e la sua memoria parametrica è limitata, non verificabile e ferma nel tempo, **qualsiasi informazione aggiornata, privata o da citare con precisione di cui l'LLM ha bisogno per rispondere in modo affidabile deve essere prima recuperata da una sorgente esterna e inserita esplicitamente nella sua finestra di contesto**.
 
 [DA QUI]
+## Parte 8
 ## RAG
-Il rag si basa su questo concetto: 
+Il rag si basa su questo concetto: [Da ineserire]
 i limiti di un LLM sono i fatti recenti, i documenti privati e le allucinazioni. La domanda che resta aperta è come si scelgono i documenti giusti da mettere nel contesto?
 Di questo se ne occupa il RAG, ovvero il retrival and generation, l'idea di base è che il modello non risponderà utilizzando la conoscenza incamerata nella fase di Traning e tunning, ma si cercando i documenti più rilevanti alla richiesta, e dopo il promtp avviene la generazione (potenziata dal retrival), generarà si testo ma con i passaggi precedenti avrà più conoscenza per la risposta alla domanda.
 
@@ -601,3 +602,26 @@ La seconda fase è quella di **interrogazione**, ovvero nell'indice (pieno di pe
 Nella risposta è ottimo anche fornite le fonti così che si possano andare a recuperare il pezzo di informazione in cui si è detta quella informazione.
 
 In un sistema RAG se il presidente cambia, dobbiamo aggiornare i documenti nell'indice, il passaggio poi entrarà nel prompt e si aggiornerà. Peso e modello restano gli stessi 
+
+# Parte 9
+## Chunking
+Prima dell'indicizzazione i documenti si dividono in pezzi brevi, i **passaggi**. I modelli peggiorano inserendo nel contesto informazioni irrilevanti. La ricerca restituisce passaggi e nei prompt entrano solo quelli.
+Da un manuale si dividono vari pezzi brevi che si chiamano **chunk** e ci fissa un pezzo di token fisso per ogni passaggio, dandogli 100 token ad ognuno, prendendo il testo fino a quel punto lì. Ovviamente si può migliorare questo sistema, per esempio identificando i paragrafi e fare chunking su quelli, ma essendo ancora in sviluppo attualmente si usano chunk di grandezza di qualche centinao di token.
+
+Ogni passaggio quindi viene indicizzato e cercato da solo, staccato dal resto del documento.
+Nel momento di questo stacco dal documento possono avvenire perdite di informazioni, perdondone il contesto. 
+### Sparse retrival e dense retrival
+I retrival possono essere fatti facendo focus sulle parole, detto sparse retrival, ed è conveniente quindi tenere le parole comuni, oppure facendo un encoder per codificare il testo in un formato numerico che LLM leggerà, facendo retrival su quei valori, detto dense retrival.
+Per il RAG l'importante è avere retrival, non importa dalla modalità, basta che lui abbia i chunk da poter inserire nel contesto.
+
+Per esempio usiamo il dense retrival nel caso in cui abbiamo la domanda: "quanto costa mandare un pacco all'estero?" Non essendoci parole comune nella risposta: "Le tariffe partono internazionalemnente da 12 euro", quindi si usa quello denso, se dobbiamo invece cercare nei codici quello sparso va bene.
+Non esiste uno migliore dell'altro ma dipende dal caso d'uso, per questo usarli entrambi avvolte può risultare vantaggioso.
+
+Le parole usano lo sparse, mentre il dense usa i vettori.
+### Il reranker
+Una volta che recuperiamo dei documenti nel retrival, vogliamo poter scegliere quelli rilevanti per la domanda (non tutti i chunk quindi sono effettivamente rilevanti o meno).
+In un sistema RAG moderno quindi dopo la fase di ricerca (spiegata in precedenza), avviene il **reranking**.
+Per esempio i 150 chunk trovati vengono riordinati in base alla loro rilevanza rispetto alla domanda e vengono posti i migliori nel prompt.
+Oltre alle risposte il reranking prende anche la prima domanda posta, assieme ai passaggi poi si chiede se il passaggio attualmente in analisi risponde in qualche modo alla domanda, e lo passa poi al prompt con uno score.
+
+Il reranker è un modello neurale, che non è legato ad essere perforza al modello del LLM.
