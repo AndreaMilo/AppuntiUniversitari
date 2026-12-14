@@ -625,3 +625,46 @@ Per esempio i 150 chunk trovati vengono riordinati in base alla loro rilevanza r
 Oltre alle risposte il reranking prende anche la prima domanda posta, assieme ai passaggi poi si chiede se il passaggio attualmente in analisi risponde in qualche modo alla domanda, e lo passa poi al prompt con uno score.
 
 Il reranker è un modello neurale, che non è legato ad essere perforza al modello del LLM.
+
+Si è notato con un esperimento del 2023 che se la risposta corretta, presente una sola volta in 20 passaggi, risulta quasi inefficace quanto non inserire i passaggi se questa non viene posta nelle prime posizioni ma viene postato nel mezzo.
+Per valutare il retrival possiamo usare il recall@k e la precision@k (come spiegato nelle lezioni).
+## Parte 10
+### Fedeltà e pertinenza
+Come valutare una risposta in un sistema RAG?
+Se la rispsto ad una domanda esiste si controlla quella risposta presente nei documenti di informazione presenti, altrimenti quando non essite spesso il giudicatore è un altro LLM.
+Per esempio se la risposta contiene 3 affermaizoni e 2 sono sostenite senza i passaggi allora la fedeltà è di 2/3.
+Ci si divide in 3 passi:
+- La fedeltà è: un LLM divide la risposta in affermazioni e controlla se ciascuna affermazione è sostenuta dai passaggi. Il calcolo è punteggio affemrazioni sostenute diviso le affermazioni totali
+- La pertinenza di una risposta è: Un LLM genera risposte ad alcune domande, più somgila all'orignale e più la risposta è pertinente.
+- Pertinenza di contesto: un LLM determina quali fasi dei passaggi servono per rispondere, puteggio frasi utili diviso frasi totali.
+
+Per comprendere se un LLM sbaglia bisogna rivedere i passaggi a mano o tramite LLM oppure valutando tramite metriche [spiegare meglio questa parte].
+## Parte 11
+Qui si pone il dubbio, nel RAG si esegue solo una ricerca, basta solo una ricerca?
+Nel 2026 il rag per rispondere ad una domanda del genere:
+"quanti abitanti ha la città in cui è nato l'autore de *il nome della rosa?*"
+Non basta una ricerca, bisogna prima capire chi è l'auotre (Umberto eco) e poi cercare la città, ovvero Alessandria e poi trovare gli abitanti.
+
+Ma nel RAG classico questi passaggi incatenati non avvengono, si avrà solo un giro di ranking, uno di retrival e uno di prompt che restituisce il risultato, questo tipo di domande sono chiamate **multi-hop** ovvero collegare più punti per arrivare alla risposta certa e attesa.
+### Limiti del rag classico
+La ricerca viene sempre effettuata, anche quando non serve ed è una sola, con la domanda così com'è stata posta. Per questo molto spesso la risposta ad una domanda classica è kilometrica e insulsa.
+Passaggi sbagliati o in disordine peggiorano la risposta.
+### Tool calling
+Un LLM sa solo scrivere token. Un tool è una funzione che il modello può chiedere di usare, per esempio un motore di ricerca.
+In background sono modelli che interagiscono col mondo tramite tool, il tool è una funzione che esegue determinate operazioni e che il modello può chiamare quando vuole, per esempio mettere le mani sul terminale e quindi sul pc tramite questi tool.
+Anche la compattazione di claude quando il contesto è pieno è un tool.
+
+Il tool è diviso in:
+- Descrizione, ovvero capire che tool richiamare in base alla richiesta
+- Chiamata al tool, nascosta a noi utenti
+- Esecuzione della ricerca tramite tool
+- Riportare il risultato
+
+Questo è più facile di fare retrival, chunking, ecc..., userà un tool già bello e pronto. Sta a noi o al LLM capire quando invocarlo.
+
+Ovviamente non sempre è meglio usare un tool (agenti) rispetto al classico RAG, perché consuma molti più token, riscrive la query e fa molte prove per scegliere la migliore.
+A livello di dati il RAG consuma 3,3 per token in ingresso e 1,9 per token in uscita, dando un 1,5 di tempo. Molto spesso la soluzione migliore è dosare entrambe in modo conscio e corretto.
+
+Se il documento entra tutto in un contesto, serve ancora la ricerca?
+No, perché se tutte queste pagine servono non ci interesserà mai di eseguire delle ricerche, perché memorizzare tutto nel contesto costa molto di più.
+![[Pasted image 20261214161418.png]]
