@@ -588,83 +588,120 @@ Questi casi mettono in luce i **tre limiti fondamentali di un LLM isolato**:
 ### Conclusione: il collegamento con l'Information Retrieval
 Dall'analisi congiunta dell'architettura e dei limiti degli LLM discende una conclusione operativa fondamentale che collega direttamente questi modelli ai sistemi di **Information Retrieval** (alla base di paradigmi moderni come il *Retrieval-Augmented Generation*, **RAG**): poiché i pesi della rete sono statici e la sua memoria parametrica è limitata, non verificabile e ferma nel tempo, **qualsiasi informazione aggiornata, privata o da citare con precisione di cui l'LLM ha bisogno per rispondere in modo affidabile deve essere prima recuperata da una sorgente esterna e inserita esplicitamente nella sua finestra di contesto**.
 
-[DA QUI]
-## Parte 8
-## RAG
-Il rag si basa su questo concetto: [Da ineserire]
-i limiti di un LLM sono i fatti recenti, i documenti privati e le allucinazioni. La domanda che resta aperta è come si scelgono i documenti giusti da mettere nel contesto?
-Di questo se ne occupa il RAG, ovvero il retrival and generation, l'idea di base è che il modello non risponderà utilizzando la conoscenza incamerata nella fase di Traning e tunning, ma si cercando i documenti più rilevanti alla richiesta, e dopo il promtp avviene la generazione (potenziata dal retrival), generarà si testo ma con i passaggi precedenti avrà più conoscenza per la risposta alla domanda.
+# Parte 8 - Retrieval-Augmented Generation (RAG)
 
-Il problema del corso è come trovare questi documenti (tutta la base delle lezioni di MRI).
-### Fasi del RAG
-Abbiamo la fase di **indicizzazione** che avviene una volta sola alla prima domanda, quindi si raccolgono i documenti, avvengono i vari passaggi e si mette l'indice.
-La seconda fase è quella di **interrogazione**, ovvero nell'indice (pieno di pezzi di documento, detto chunk) trova i primi $k$ passaggi e saranno inseriti nel prompt rispondendoci poi alla domanda.
-Nella risposta è ottimo anche fornite le fonti così che si possano andare a recuperare il pezzo di informazione in cui si è detta quella informazione.
+## Idea di base del RAG
+Abbiamo visto che un LLM usato da solo ha tre limiti strutturali: non conosce i **fatti recenti** successivi all'addestramento, non ha accesso ai **documenti privati** e tende a generare **allucinazioni**. Se l'unica via per fornirgli informazioni aggiornate o specifiche è inserirle nella finestra di contesto, la domanda che resta aperta è: **come si scelgono, tra migliaia di documenti disponibili, quelli giusti da inserire nel prompt?**
 
-In un sistema RAG se il presidente cambia, dobbiamo aggiornare i documenti nell'indice, il passaggio poi entrarà nel prompt e si aggiornerà. Peso e modello restano gli stessi 
+Di questo si occupa il **RAG** (*Retrieval-Augmented Generation*, generazione potenziata dal recupero), che si basa su un concetto molto diretto:
 
-# Parte 9
-## Chunking
-Prima dell'indicizzazione i documenti si dividono in pezzi brevi, i **passaggi**. I modelli peggiorano inserendo nel contesto informazioni irrilevanti. La ricerca restituisce passaggi e nei prompt entrano solo quelli.
-Da un manuale si dividono vari pezzi brevi che si chiamano **chunk** e ci fissa un pezzo di token fisso per ogni passaggio, dandogli 100 token ad ognuno, prendendo il testo fino a quel punto lì. Ovviamente si può migliorare questo sistema, per esempio identificando i paragrafi e fare chunking su quelli, ma essendo ancora in sviluppo attualmente si usano chunk di grandezza di qualche centinao di token.
+>[!NOTE] Principio alla base del RAG
+>**Il modello resta lo stesso** (i suoi pesi non vengono modificati né riaddestrati): prima di generare la risposta, un sistema di ricerca recupera da una collezione esterna i passaggi di testo più rilevanti per la domanda dell'utente e li inserisce direttamente nel contesto del prompt, così che l'LLM risponda basandosi sulle fonti fornite anziché soltanto sulla memoria incamerata durante il *training*.
 
-Ogni passaggio quindi viene indicizzato e cercato da solo, staccato dal resto del documento.
-Nel momento di questo stacco dal documento possono avvenire perdite di informazioni, perdondone il contesto. 
-### Sparse retrival e dense retrival
-I retrival possono essere fatti facendo focus sulle parole, detto sparse retrival, ed è conveniente quindi tenere le parole comuni, oppure facendo un encoder per codificare il testo in un formato numerico che LLM leggerà, facendo retrival su quei valori, detto dense retrival.
-Per il RAG l'importante è avere retrival, non importa dalla modalità, basta che lui abbia i chunk da poter inserire nel contesto.
+Trovare in modo rapido e accurato i documenti rilevanti da passare al modello non è altro che il problema centrale dell'**Information Retrieval**, ovvero esattamente ciò su cui si basano le lezioni del corso di MRI.
 
-Per esempio usiamo il dense retrival nel caso in cui abbiamo la domanda: "quanto costa mandare un pacco all'estero?" Non essendoci parole comune nella risposta: "Le tariffe partono internazionalemnente da 12 euro", quindi si usa quello denso, se dobbiamo invece cercare nei codici quello sparso va bene.
-Non esiste uno migliore dell'altro ma dipende dal caso d'uso, per questo usarli entrambi avvolte può risultare vantaggioso.
+## Le due fasi di un sistema RAG
+Il funzionamento di un sistema RAG si divide in due momenti distinti:
+1. **Indicizzazione** (eseguita offline, **una sola volta** prima dell'uso): si raccolgono i documenti della collezione, li si suddivide in porzioni più piccole (*passaggi* o *chunk*) e si costruisce l'**indice** su cui verranno effettuate le ricerche.
+2. **Interrogazione** (eseguita a ogni domanda dell'utente): ricevuta la richiesta, il sistema cerca nell'indice i primi $k$ passaggi più pertinenti e li inserisce nel prompt assieme alla domanda originale; a quel punto l'LLM genera la risposta appoggiandosi ai passaggi ricevuti. Nella generazione è molto utile istruire il modello a **citare le fonti**, così che l'utente possa risalire al documento esatto da cui proviene ciascuna informazione e verificarne l'attendibilità.
 
-Le parole usano lo sparse, mentre il dense usa i vettori.
-### Il reranker
-Una volta che recuperiamo dei documenti nel retrival, vogliamo poter scegliere quelli rilevanti per la domanda (non tutti i chunk quindi sono effettivamente rilevanti o meno).
-In un sistema RAG moderno quindi dopo la fase di ricerca (spiegata in precedenza), avviene il **reranking**.
-Per esempio i 150 chunk trovati vengono riordinati in base alla loro rilevanza rispetto alla domanda e vengono posti i migliori nel prompt.
-Oltre alle risposte il reranking prende anche la prima domanda posta, assieme ai passaggi poi si chiede se il passaggio attualmente in analisi risponde in qualche modo alla domanda, e lo passa poi al prompt con uno score.
+Questo approccio risolve anche il problema dell'aggiornamento delle conoscenze: se ad esempio cambia un presidente o viene aggiornato un regolamento aziendale, in un sistema RAG **pesi e modello restano invariati**; basta aggiornare i documenti nell'indice e, dalla domanda successiva, il nuovo passaggio verrà recuperato ed entrerà automaticamente nel prompt portando alla risposta aggiornata.
 
-Il reranker è un modello neurale, che non è legato ad essere perforza al modello del LLM.
+# Parte 9 - Chunking, Retrieval e Reranking
 
-Si è notato con un esperimento del 2023 che se la risposta corretta, presente una sola volta in 20 passaggi, risulta quasi inefficace quanto non inserire i passaggi se questa non viene posta nelle prime posizioni ma viene postato nel mezzo.
-Per valutare il retrival possiamo usare il recall@k e la precision@k (come spiegato nelle lezioni).
-## Parte 10
-### Fedeltà e pertinenza
-Come valutare una risposta in un sistema RAG?
-Se la rispsto ad una domanda esiste si controlla quella risposta presente nei documenti di informazione presenti, altrimenti quando non essite spesso il giudicatore è un altro LLM.
-Per esempio se la risposta contiene 3 affermaizoni e 2 sono sostenite senza i passaggi allora la fedeltà è di 2/3.
-Ci si divide in 3 passi:
-- La fedeltà è: un LLM divide la risposta in affermazioni e controlla se ciascuna affermazione è sostenuta dai passaggi. Il calcolo è punteggio affemrazioni sostenute diviso le affermazioni totali
-- La pertinenza di una risposta è: Un LLM genera risposte ad alcune domande, più somgila all'orignale e più la risposta è pertinente.
-- Pertinenza di contesto: un LLM determina quali fasi dei passaggi servono per rispondere, puteggio frasi utili diviso frasi totali.
+## Il chunking (suddivisione in passaggi)
+Prima dell'indicizzazione, i documenti lunghi (come un manuale o un regolamento) non vengono indicizzati per intero, ma vengono divisi in pezzi brevi chiamati **passaggi** o **chunk**. Questo è necessario perché la qualità delle risposte di un LLM peggiora se si riempie il contesto con lunghe porzioni di testo irrilevanti (oltre a consumare inutilmente spazio nella *context window*): la ricerca restituisce quindi singoli passaggi e nel prompt entrano solo quelli selezionati.
 
-Per comprendere se un LLM sbaglia bisogna rivedere i passaggi a mano o tramite LLM oppure valutando tramite metriche [spiegare meglio questa parte].
-## Parte 11
-Qui si pone il dubbio, nel RAG si esegue solo una ricerca, basta solo una ricerca?
-Nel 2026 il rag per rispondere ad una domanda del genere:
-"quanti abitanti ha la città in cui è nato l'autore de *il nome della rosa?*"
-Non basta una ricerca, bisogna prima capire chi è l'auotre (Umberto eco) e poi cercare la città, ovvero Alessandria e poi trovare gli abitanti.
+Il metodo più semplice consiste nel tagliare il documento fissando una **dimensione massima in token** per ogni *chunk* — ad esempio blocchi da $100$ token o, in generale, di **qualche centinaio di token** (spesso mantenendo una piccola sovrapposizione tra un blocco e il successivo per non troncare i concetti a metà). Si possono adottare anche criteri più curati, come dividere il testo seguendo la struttura naturale dei **paragrafi** e delle sezioni, ma nella pratica standard i *chunk* di qualche centinaio di token rimangono la scelta più diffusa.
 
-Ma nel RAG classico questi passaggi incatenati non avvengono, si avrà solo un giro di ranking, uno di retrival e uno di prompt che restituisce il risultato, questo tipo di domande sono chiamate **multi-hop** ovvero collegare più punti per arrivare alla risposta certa e attesa.
-### Limiti del rag classico
-La ricerca viene sempre effettuata, anche quando non serve ed è una sola, con la domanda così com'è stata posta. Per questo molto spesso la risposta ad una domanda classica è kilometrica e insulsa.
-Passaggi sbagliati o in disordine peggiorano la risposta.
-### Tool calling
-Un LLM sa solo scrivere token. Un tool è una funzione che il modello può chiedere di usare, per esempio un motore di ricerca.
-In background sono modelli che interagiscono col mondo tramite tool, il tool è una funzione che esegue determinate operazioni e che il modello può chiamare quando vuole, per esempio mettere le mani sul terminale e quindi sul pc tramite questi tool.
-Anche la compattazione di claude quando il contesto è pieno è un tool.
+Ogni passaggio viene però indicizzato e cercato **singolarmente**, staccato dal resto del documento di partenza. Questo distacco può causare una **perdita di contesto**: se un *chunk* contiene riferimenti impliciti o pronomi che dipendono da ciò che era scritto nelle pagine precedenti (ad esempio *"Questa tariffa si applica solo nei giorni feriali"*, senza ripetere di quale servizio si parli), rischia di non essere recuperato o di risultare ambiguo.
 
-Il tool è diviso in:
-- Descrizione, ovvero capire che tool richiamare in base alla richiesta
-- Chiamata al tool, nascosta a noi utenti
-- Esecuzione della ricerca tramite tool
-- Riportare il risultato
+## Sparse retrieval e Dense retrieval
+La ricerca dei passaggi nell'indice può avvenire secondo due approcci principali:
+- **Sparse retrieval (ricerca sulle parole)**: si basa sulla corrispondenza lessicale dei termini presenti nel testo (tramite indice invertito e modelli come TF-IDF o BM25, dove i vettori nello spazio del vocabolario sono *sparsi*, cioè composti quasi tutti da zeri). Funziona molto bene quando domanda e passaggio hanno **parole esatte in comune**.
+- **Dense retrieval (ricerca sui vettori)**: utilizza una rete neurale di tipo *encoder* per codificare sia la domanda sia ciascun passaggio in un vettore numerico denso (*embedding*), recuperando i passaggi più vicini per significato nello spazio vettoriale anche quando usano parole diverse.
 
-Questo è più facile di fare retrival, chunking, ecc..., userà un tool già bello e pronto. Sta a noi o al LLM capire quando invocarlo.
+Dal punto di vista dell'architettura RAG non importa quale modalità di ricerca venga usata a monte, purché restituisca buoni *chunk* da inserire nel prompt; la scelta dipende però fortemente dal caso d'uso:
+- **Quando conviene il dense retrieval**: di fronte alla domanda *"Quanto costa mandare un pacco all'estero?"*, il passaggio corretto nel documento potrebbe essere *"Le tariffe per le spedizioni internazionali partono da 12 euro"*. Tra domanda e risposta non ci sono quasi parole significative in comune (*mandare / pacco / estero* contro *tariffe / spedizioni / internazionali*): una ricerca puramente lessicale rischia di mancarlo, mentre il *dense retrieval* cattura la vicinanza semantica.
+- **Quando conviene lo sparse retrieval**: se bisogna cercare **codici prodotto, sigle, numeri di articolo o nomi specifici**, il confronto esatto sulle parole dello *sparse retrieval* è molto più preciso.
 
-Ovviamente non sempre è meglio usare un tool (agenti) rispetto al classico RAG, perché consuma molti più token, riscrive la query e fa molte prove per scegliere la migliore.
-A livello di dati il RAG consuma 3,3 per token in ingresso e 1,9 per token in uscita, dando un 1,5 di tempo. Molto spesso la soluzione migliore è dosare entrambe in modo conscio e corretto.
+Non esiste quindi un metodo superiore in assoluto, motivo per cui nei sistemi moderni è spesso vantaggioso **combinarli entrambi** (*hybrid retrieval*), affiancando un indice delle parole e un indice dei vettori.
 
-Se il documento entra tutto in un contesto, serve ancora la ricerca?
-No, perché se tutte queste pagine servono non ci interesserà mai di eseguire delle ricerche, perché memorizzare tutto nel contesto costa molto di più.
+## Il reranker e l'ordine dei passaggi nel prompt
+La prima fase di *retrieval* deve scorrere rapidamente l'intero indice (che può contenere milioni di *chunk*) e restituisce quindi un insieme ampio di candidati, non tutti davvero utili per rispondere alla domanda. Nei sistemi RAG moderni, subito dopo la ricerca si inserisce una fase di **reranking**:
+1. La ricerca iniziale estrae un primo gruppo largo di candidati (ad esempio $150$ *chunk*).
+2. Il **reranker** — che è un modello neurale dedicato, distinto e molto più leggero rispetto all'LLM che genererà la risposta — prende in ingresso **la domanda originale assieme a ciascun passaggio candidato** e assegna un punteggio (*score*) che stima quanto quel passaggio risponda effettivamente alla domanda.
+3. I passaggi vengono **riordinati** in base allo *score* e soltanto i migliori (ad esempio i primi $5$–$20$) vengono inseriti nel prompt, avendo cura di posizionare **i più rilevanti in cima**.
+
+Anche l'ordine con cui i passaggi compaiono nel prompt ha infatti un impatto concreto: uno studio del 2023 (*Lost in the Middle*, Liu et al.) ha mostrato che, passando a un LLM $20$ passaggi di cui uno solo contiene la risposta corretta, il modello risponde bene se quel passaggio si trova **nelle prime posizioni** (o proprio in fondo), mentre se viene collocato **nel mezzo** della lista le prestazioni crollano sensibilmente — in certi casi quasi quanto non fornire affatto i passaggi.
+
+Per valutare questa prima parte del sistema (la sola qualità del recupero, prima della generazione) si usano le metriche classiche viste nelle lezioni di MRI, in particolare **Recall@$k$** e **Precision@$k$**.
+
+# Parte 10 - Valutazione di un sistema RAG
+
+## Fedeltà e pertinenza
+Come si valuta invece la qualità della **risposta finale** generata da un sistema RAG?
+Se per le domande di test disponiamo già di una risposta corretta di riferimento (*ground truth*), possiamo confrontare l'output del sistema con quella risposta attesa. Quando invece una risposta di riferimento non esiste (caso tipico su grandi moli di domande reali), si usa spesso come valutatore **un altro LLM** (*LLM-as-a-Judge*), scomponendo la valutazione in tre metriche complementari (rese popolari da framework come *RAGAS*):
+
+- **Fedeltà ai passaggi (*Faithfulness*)**: misura se il modello si è attenuto alle fonti recuperate senza inventare informazioni. L'LLM giudice divide la risposta generata in singole affermazioni elementari e controlla, per ciascuna, se è effettivamente supportata dai passaggi presenti nel contesto:
+  $$\text{Fedeltà} = \frac{\#\,\text{affermazioni supportate dai passaggi}}{\#\,\text{affermazioni totali nella risposta}}$$
+  Ad esempio, se una risposta contiene $3$ affermazioni e solo $2$ trovano riscontro nei passaggi forniti (mentre una è aggiunta o inventata dal modello), la fedeltà è pari a $2/3 \approx 0{,}67$.
+- **Pertinenza della risposta (*Answer Relevance*)**: verifica che la risposta centri davvero la domanda posta dall'utente (una risposta potrebbe infatti essere fedele ai passaggi ma fuori tema o parziale). A partire dalla sola risposta generata, un LLM giudice formula a ritroso alcune possibili domande a cui quel testo potrebbe rispondere: più queste domande ricostruite assomigliano alla **domanda originale** dell'utente, più la risposta è pertinente.
+- **Pertinenza del contesto (*Context Relevance*)**: misura quanto i passaggi recuperati siano puliti e focalizzati rispetto alla richiesta. L'LLM giudice individua quali frasi all'interno dei passaggi servono davvero per rispondere alla domanda:
+  $$\text{Pertinenza del contesto} = \frac{\#\,\text{frasi utili nei passaggi}}{\#\,\text{frasi totali nei passaggi recuperati}}$$
+
+### Diagnosticare gli errori di un sistema RAG
+Quando un sistema RAG fornisce una risposta sbagliata, guardare solo l'output finale non basta perché l'errore può essere nato in due punti diversi della catena:
+1. **Ha sbagliato il retrieval**: la ricerca non ha recuperato i *chunk* giusti (oppure ha portato nel prompt troppo rumore), quindi l'LLM non aveva nel contesto i dati necessari per rispondere. Ce ne accorgiamo da valori bassi di *Recall@$k$* o di *pertinenza del contesto*.
+2. **Ha sbagliato l'LLM in generazione**: i passaggi corretti erano presenti nel prompt, ma il modello li ha ignorati, li ha confusi o ha aggiunto dettagli non presenti nelle fonti (*allucinazione*). Ce ne accorgiamo quando il recupero è buono ma calano la *fedeltà* o la *pertinenza della risposta*.
+
+Per capire dove intervenire si combinano quindi tre livelli di controllo: le **metriche sul retrieval** (quando abbiamo un set di test annotato), la **valutazione automatica tramite LLM giudice** (utile per analizzare rapidamente centinaia di risposte) e l'**ispezione manuale a campione** dei passaggi inseriti nel prompt, indispensabile perché anche l'LLM usato come giudice può a sua volta sbagliare valutazione.
+
+# Parte 11 - Limiti del RAG classico, Tool Calling e Agentic RAG
+
+## Domande multi-hop e limiti del RAG classico
+Nel RAG classico visto finora viene eseguita **una sola ricerca** prima di generare la risposta. Ma una singola ricerca è sempre sufficiente?
+Consideriamo una domanda come:
+> *"Quanti abitanti ha la città in cui è nato l'autore de «Il nome della rosa»?"*
+
+Una ricerca unica con questa frase difficilmente troverà un singolo passaggio che contenga già la risposta pronta. Per rispondere occorre concatenare più passaggi logici:
+1. cercare chi è l'autore de *Il nome della rosa* $\to$ **Umberto Eco**;
+2. cercare in quale città è nato Umberto Eco $\to$ **Alessandria**;
+3. cercare quanti abitanti ha Alessandria.
+
+Le richieste di questo tipo, in cui bisogna collegare più informazioni intermedie dove il risultato di una ricerca serve a formulare la successiva, si chiamano domande **multi-hop**. Nel RAG classico a singolo passaggio (*ricerca $\to$ reranking $\to$ prompt $\to$ risposta*) questa catena non può avvenire.
+
+Più in generale, il **RAG classico** presenta tre limiti pratici:
+- **Cerca sempre, anche quando non serve**: esegue automaticamente il *retrieval* a ogni messaggio (anche se l'utente scrive *"Ciao"* o chiede di riformulare una frase già presente in chat).
+- **Fa una sola ricerca usando la domanda così com'è**: non scompone domande complesse né riformula query scritte male dall'utente, portando spesso a recuperare passaggi poco centrati e a generare risposte lunghe e inconcludenti.
+- **Sensibilità al rumore**: se l'unica ricerca recupera passaggi fuori tema o mal ordinati, la qualità della risposta finale peggiora sensibilmente (e il modello non ha modo di fare un secondo tentativo).
+
+## Tool calling e passaggio all'Agentic RAG
+Di per sé un LLM sa fare una sola cosa: **scrivere token**. Un **tool** (strumento) è una funzione esterna che il modello può chiedere di utilizzare per interagire con l'ambiente — ad esempio interrogare un motore di ricerca, leggere un file, eseguire calcoli o lanciare comandi su un terminale del PC (persino funzioni interne degli assistenti moderni, come la compattazione automatica della conversazione in Claude quando la finestra di contesto si riempie, possono essere gestite tramite meccanismi di questo tipo).
+
+L'uso di un tool avviene attraverso un ciclo in quattro passaggi:
+1. **Descrizione**: nel contesto iniziale vengono descritti al modello gli strumenti disponibili (nome, cosa fanno e quali parametri accettano), così che l'LLM possa capire quale tool richiamare in base alla richiesta.
+2. **Chiamata al tool**: quando decide che gli serve un'informazione o un'azione esterna, il modello genera una richiesta strutturata di invocazione (normalmente nascosta all'utente finale).
+3. **Esecuzione**: il software esterno esegue concretamente la funzione richiesta (ad esempio lancia la ricerca) e raccoglie l'output.
+4. **Restituzione del risultato**: il risultato ottenuto dal tool viene inserito nel contesto del modello, che lo legge e decide se invocare un altro tool o rispondere all'utente.
+
+Se si dispone già di un motore di ricerca o di un servizio pronto, esporlo all'LLM come *tool* è molto immediato e dà vita al cosiddetto **Agentic RAG**: invece di subire una ricerca fissa a monte, **è il modello stesso a decidere quando cercare, come riscrivere la query e se effettuare più ricerche in sequenza** (risolvendo così le domande *multi-hop* e scartando eventuali risultati inutili per riprovare con termini migliori).
+
+### Costi: RAG classico vs Agentic RAG
+Usare un approccio basato su *tool* e agenti non è però sempre la scelta migliore rispetto al RAG classico: poiché il modello ragiona in più turni, riscrive le query, fa più tentativi e rilegge a ogni passo il contesto accumulato, **consuma molti più token ed è più lento**.
+In termini pratici, rispetto a una pipeline RAG classica, un sistema *agentic* arriva a richiedere mediamente circa:
+- **$3{,}3\times$ token in ingresso**;
+- **$1{,}9\times$ token in uscita**;
+- **$1{,}5\times$ tempo di risposta**.
+
+Nella progettazione reale, quindi, la soluzione migliore consiste nel **dosare in modo consapevole entrambi gli approcci**, usando il RAG classico per ricerche dirette e veloci e riservando il ciclo *agentic* ai casi più complessi.
+
+## Se i documenti entrano tutti nel contesto, serve ancora la ricerca?
+Con le attuali finestre di contesto da centinaia di migliaia o milioni di token sorge spontanea un'ultima domanda: **se i documenti entrano per intero nel contesto, ha ancora senso fare ricerca e RAG?**
+Dipende da cosa dobbiamo fare e dalla mole dei dati:
+- **Se il documento è contenuto e serve tutto** (ad esempio dobbiamo riassumere o analizzare per intero un singolo documento di poche decine di pagine): **no**, la ricerca non serve; passarlo direttamente nel contesto è più semplice ed evita le perdite di informazione dovute al *chunking*.
+- **Se la collezione è grande o vengono fatte molte domande specifiche**: **sì**, la ricerca resta indispensabile. Caricare centinaia o migliaia di pagine nel prompt a ogni singola domanda ha infatti un **costo molto più elevato** (tutti quei token vengono rielaborati e pagati a ogni richiesta, con tempi che crescono per il costo quadratico dell'*attention*) e riempie il contesto di pagine irrilevanti che distraggono il modello peggiorando la qualità della risposta.
+
+## Riepilogo: il RAG in una slide
 ![[Pasted image 20261214161418.png]]
+Lo schema conclusivo riassume l'intera architettura vista in queste ultime parti — dalla pipeline offline di **indicizzazione** (*documenti $\to$ chunking $\to$ indice delle parole e dei vettori*), a quella online di **interrogazione** (*domanda $\to$ ricerca $\to$ reranker $\to$ prompt coi migliori in cima $\to$ LLM che cita le fonti*), fino alle metriche di **valutazione** su *retrieval* e *risposta* — racchiudendo il messaggio chiave della lezione: **il modello resta lo stesso; il RAG decide che cosa entra nel contesto, e con l'agentic RAG lo decide il modello stesso**.
