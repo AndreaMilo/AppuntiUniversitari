@@ -106,3 +106,140 @@ Valutando infine la **soddisfazione globale** (*Global satisfaction*) dell'utent
 >[!NOTE] Conclusione
 >Massimizzare la sola **accuratezza algoritmica** non equivale a massimizzare la **soddisfazione complessiva dell'utente**: oltre una certa soglia (nell'esempio $10$ valutazioni), il peso imposto all'utente per raccogliere nuovi feedback supera il piccolo guadagno marginale nella qualità delle predizioni.
 
+## Valutazione di un Recommender System
+Dal punto di vista della valutazione, è possibile testare un **Recommender System** secondo due approcci principali:
+- **Offline:** valutazione basata sul sistema tramite un dataset storico (senza il coinvolgimento attivo degli utenti in tempo reale), facendo uso di dati raccolti in precedenza da utenti reali, seppur resi anonimi.
+- **Online:** valutazione effettuata tramite l'utilizzo diretto da parte degli utenti mentre il servizio è attivo e funzionante (un esempio sono le playlist personalizzate di Spotify che, a seconda che vengano ascoltate o meno dall'utente per cui sono state generate, permettono di raccogliere dati sull'efficacia dei suggerimenti). Questo tipo di valutazione è ovviamente più complesso, poiché richiede un sistema già operativo e un numero elevato di utenti attivi.
+### Valutazione online
+Interagendo con un sistema funzionante — che fornisce raccomandazioni sulla base di algoritmi precedentemente testati — l'utente produce informazioni utili alla valutazione in modo:
+- **Esplicito:** tramite sondaggi e interviste.
+- **Implicito:** tramite l'analisi dei log di interazione.
+
+Un'altra metodologia di sperimentazione online è rappresentata dalle **comparazioni A/B** (*A/B testing*), in cui — tramite sondaggi, interviste o misure oggettive — si confronta un sistema con un altro sottoponendo agli utenti le raccomandazioni generate dai due diversi modelli.
+### Valutazione offline
+La valutazione offline è detta *system-centric* poiché il sistema viene valutato a partire da un dataset statico di informazioni che rappresentano le preferenze raccolte dagli utenti, confrontando le stime prodotte dall'algoritmo con le opinioni espresse dagli utenti reali.
+
+>[!NOTE] Assenza di interazione diretta
+>Nella valutazione offline **l'utente non interagisce direttamente con il sistema** durante il test. Nel seguito ci concentreremo principalmente su questa tipologia di valutazione.
+
+Il processo parte da una **ground truth**, ovvero un insieme di preferenze reali raccolte dagli utenti, che viene utilizzato in parte per addestrare il sistema e per la parte restante come riferimento per il confronto durante i test.
+
+![[lez8_image 3.png]]
+
+Esattamente come nei sistemi di *Information Retrieval* (IR), il dataset a disposizione viene partizionato in modo da ottenere un *Training set* ($Tr$) e un *Test set* ($Te$) — ovviamente i dati non esprimono più la semplice rilevanza rispetto a una query, bensì gli utenti con le rispettive preferenze. Il dataset viene quindi suddiviso in:
+- **Training set:** utilizzato per l'addestramento del modello.
+- **Test set:** utilizzato per la verifica delle predizioni e delle raccomandazioni.
+- **Tuning set (o *Validation set*):** nel caso di algoritmi dotati di iperparametri, è possibile impiegare una partizione distinta sia dal *Training set* sia dal *Test set* per individuare la configurazione ottimale dei parametri. Si pensi ad esempio all'algoritmo di *Collaborative Filtering*: considerare un certo numero di vicini (*neighbors*) rispetto a un altro modifica notevolmente sia la complessità computazionale sia la qualità del risultato; analogamente, anche la funzione di similarità è un parametro variabile, ed è compito dei dati di *tuning* stabilire quale misura di similarità sia la migliore.
+
+>[!WARNING] Disgiunzione dei dati
+>**Training set** e **Test set** devono essere rigorosamente **disgiunti**.
+
+Per partizionare il dataset iniziale è possibile adottare diverse tecniche:
+- **Hold-out**
+- **K-Fold**
+- **Leave-one-out**
+#### Hold-out
+![[lez8_image 4.png]]
+
+Si sceglie arbitrariamente una percentuale di valutazioni da destinare al *training* ($x\%$), riservando la parte restante ($100-x\%$) al *test*.
+Applicata in modo uniforme sull'intera matrice, questa strategia può però risultare poco equa (*unfair*), poiché per alcuni utenti potrebbero finire nel *training set* meno informazioni rispetto ad altri, portando a prestazioni inferiori durante il test.
+#### K-Fold
+![[lez8_image 5.png]]
+
+Riferendosi alla matrice utenti-oggetti (*URM*, *User-Rating Matrix*), si potrebbe pensare di effettuare il partizionamento suddividendo la matrice in $K$ blocchi lungo le righe orizzontali: $K-1$ partizioni vengono usate per il *training* e la partizione rimanente per il *test*. Questa suddivisione comporta però che, per alcuni utenti, non siano presenti informazioni nel *training set* (o comunque ce ne siano troppo poche).
+#### Leave-one-out
+Durante la fase di testing, per ciascun utente si testa un singolo *item* alla volta (di cui si conosce la valutazione reale), estraendolo dal *test set* mentre le restanti valutazioni formano il *training set*.
+
+>[!NOTE] Riproducibilità dei risultati e uso delle librerie
+>Quando si implementano queste operazioni di partizionamento e valutazione, l'uso di librerie consolidate che le abbiano già implementate è molto importante, soprattutto ai fini della **riproducibilità** dei risultati. Lo stesso prof. Cremonesi ha condotto test di riproducibilità su articoli pubblicati in riviste prestigiose, riscontrando diversi errori e incongruenze nei risultati pubblicati.
+### Indicatori di valutazione offline
+Gli indicatori misurabili di bontà utilizzabili in un'analisi offline sono:
+- **Accuracy (Accuratezza):** indica quanto un sistema commette errori (o meno), confrontando i risultati forniti dall'algoritmo con le informazioni reali note ma tenute nascoste al sistema nel *test set*. In base allo specifico *task* del *Recommender System* (si veda la nota seguente), è possibile misurarla in termini di:
+  - **errore:** differenza tra la valutazione espressa dall'utente e quella restituita dal sistema;
+  - **classificazione:** capacità di stabilire se un *item* è di interesse o meno per l'utente;
+  - **ordinamento (*ranking*):** capacità di ordinare correttamente gli elementi proposti.
+- **Confidence**
+- **Coverage**
+- **Diversity**
+- **Novelty**
+- **Serendipity**
+- **Stability e Consistency**
+
+>[!NOTE] Task principali della raccomandazione
+>Nei sistemi di raccomandazione esistono due scopi (*task*) principali:
+>- **Rating prediction:** predire un valore numerico puntuale che corrisponde al gradimento dell'utente.
+>- **Top-$k$ recommendation:** suggerire una lista ordinata dei $k$ oggetti più rilevanti per l'utente.
+#### Metriche di errore, classificazione e ordinamento (*Accuracy*)
+Per misurare l'**errore** nella predizione dei voti vengono utilizzati:
+
+![[lez8_image 6.png]]
+
+- **MAE (*Mean Absolute Error*):** scostamento medio assoluto tra i valori predetti dal sistema ($\hat{r}_{ui}$) e quelli espressi dall'utente ($r_{ui}$).
+- **RMSE (*Root Mean Square Error*):** radice dell'errore quadratico medio, che penalizza ed evidenzia maggiormente gli errori più grossolani.
+
+In genere queste metriche non sono le più utilizzate, poiché nella maggior parte delle applicazioni l'obiettivo è fornire un buon insieme di raccomandazioni e non stimarne l'esatto valore numerico ipotetico.
+
+Per quanto riguarda la **classificazione**, vengono calcolate invece:
+
+![[lez8_image 7.png]]
+
+Oltre a **Precision** e **Recall** (già viste nell'*Information Retrieval*), il **Fallout** è una metrica che indica la proporzione di *item* irrilevanti raccomandati rispetto al totale degli *item* irrilevanti presenti nel test (è poco usata).
+
+Considerando la *precision* e prendendo come esempio Netflix, è possibile che un utente abbia espresso una preferenza su tutto il dataset (ovvero sull'intero catalogo di Netflix)? Ovviamente no, e questo vale in tutti i casi in cui il catalogo è molto grande. Gestire i **dati mancanti** (non osservati) è quindi fondamentale, così come garantire la massima trasparenza sul modo in cui vengono trattati, poiché tale scelta modifica radicalmente le prestazioni misurate del sistema (lo stesso vale per la soglia con cui un *item* è ritenuto rilevante o meno, per le metriche adottate, ecc.).
+
+Un'ipotesi comune per la gestione dei dati non osservati è l'approccio **AMAN (*All-Missing-As-Negative*)**, che considera tutti i dati mancanti come irrilevanti: si tratta di una **stima pessimistica** della precisione.
+
+Combinando *precision* e *recall*, sempre in analogia con l'IR, una metrica sintetica per valutare i *Recommender System* è la misura **$F_1$** (*F-measure*, media armonica tra precisione e richiamo):
+
+![[lez8_image 8.png]]
+
+L'**ordinamento** (*ranking*), infine, consiste nel presentare all'utente nelle prime posizioni gli *item* stimati come più rilevanti rispetto agli altri. Per valutarne la qualità si utilizzano metriche basate sul confronto con ordinamenti di riferimento, come **NDCG** (*Normalized Discounted Cumulative Gain*), il coefficiente **$\rho$ di Spearman** (*Spearman's Rho*) e il **$\tau$ di Kendall** (*Kendall's Tau*):
+
+![[lez8_image 9.png]]
+
+![[lez8_image 10.png]]
+
+![[lez8_image 11.png]]
+#### Coverage (*Copertura*)
+La **coverage** (nota in letteratura anche come *aggregate diversity*), o copertura, indica la quantità di *item* per i quali il *Recommender System* è in grado di fornire predizioni o raccomandazioni. L'obiettivo di un sistema è riuscire a coprire e proporre quanti più *item* possibili agli utenti. Si distinguono due forme di copertura:
+- **Prediction coverage:** percentuale di contenuti che possono essere potenzialmente raccomandati dal sistema. Dipende dall'algoritmo adottato: ad esempio, il *Collaborative Filtering* non permette di raccomandare *item* privi di valutazioni, così come un approccio *Content-Based* non può raccomandare *item* privi di metadati.
+- **Catalogue coverage:** percentuale di *item* del catalogo che sono stati effettivamente raccomandati almeno una volta agli utenti; si ottiene considerando l'insieme complessivo delle raccomandazioni generate per tutti gli utenti testati.
+
+Naturalmente, puntare a una *coverage* molto alta porta tendenzialmente a una diminuzione dell'accuratezza.
+#### Diversity (*Diversità*)
+Un altro indicatore importante è la **diversity**, ovvero quanto gli *item* consigliati siano diversi tra loro (ad esempio proporre saghe differenti come *Harry Potter* e *Il Signore degli Anelli* anziché contenuti tutti uguali). L'obiettivo è ottenere liste di suggerimenti sufficientemente diversificate.
+
+Una prima formulazione calcola la distanza media **a coppie** tra gli elementi raccomandati:
+
+![[lez8_image 12.png]]
+
+Anche in questo caso, aumentare la diversità può mettere a repentaglio l'accuratezza.
+
+Un'altra misura di diversità, valutata **tra liste** (diversità temporale), confronta la nuova lista di raccomandazioni ($L_{\text{NOW}}$) con una fornita in precedenza ($L_{\text{PREVIOUS}}$):
+
+![[lez8_image 13.png]]
+
+Si pensi ad esempio alle liste di film proposte da Netflix, che da una visita all'altra non risultano mai del tutto diverse.
+#### Novelty, Serendipity e Popularity Bias
+La **novelty** (*novità*) misura il grado in cui un sistema riesce a far percepire all'utente i contenuti consigliati come nuovi: gli *item* raccomandati devono cioè essere **rilevanti ma precedentemente sconosciuti**. Pur essendo difficile da misurare direttamente, viene tipicamente stimata come l'**inverso della popolarità**:
+
+![[lez8_image 14.png]]
+
+Questa formula logaritmica tiene conto anche della quantità di informazione associata all'*item*, ma, come indicato a lezione dal prof. Lops, concettualmente è sufficiente considerare $\text{novelty} = \frac{1}{\text{Popularity}}$.
+
+Concetto simile è la **serendipity**, che identifica raccomandazioni **inaspettate e sorprendenti**, ovvero oggetti pertinenti che difficilmente l'utente avrebbe scoperto o considerato da solo:
+
+![[lez8_image 15.png]]
+
+>[!NOTE] Misurazione della serendipity
+>- Nel 2004 il prof. Lops ha realizzato uno studio sul calcolo della *serendipity* basato sull'analisi delle microespressioni del volto rilevata tramite un apposito sensore.
+>- Sebbene a lezione non sia stata indicata una formula standard per misurarla offline, una possibile idea geometrica consiste nel calcolare il **centroide** delle abitudini dell'utente (i contenuti valutati positivamente) e confrontarlo con le singole raccomandazioni o con il centroide dell'intera lista raccomandata.
+
+A influire negativamente su *novelty* e *serendipity* è il **Popularity Bias**. Oggigiorno, anche gli algoritmi più sofisticati apprendono principalmente a partire dagli *item* più votati, il che li porta a raccomandarli ulteriormente. Si tratta ovviamente di un effetto negativo poiché, oltre ad abbassare *novelty* e *serendipity*, risulta inutile sia per gli **utenti** (che si vedono consigliare contenuti che già conoscono) sia per i **provider** (che non riescono a espandere il catalogo di prodotti effettivamente fruiti dagli utenti).
+#### Stabilità e consistenza
+Le ultime due metriche sono **stabilità** e **consistenza**:
+- **Stabilità (*Stability*):** grado di variazione delle valutazioni predette dal sistema quando l'utente estende il proprio profilo aggiungendo nuove valutazioni (come illustrato nel passaggio tra *Phase 1* e *Phase 2*).
+- **Consistenza (*Consistency*):** grado di variazione (o coerenza) delle raccomandazioni quando vengono proposti o introdotti nuovi contenuti all'utente.
+
+![[lez8_image 16.png]]
+
