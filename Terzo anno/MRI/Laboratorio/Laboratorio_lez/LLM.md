@@ -587,3 +587,17 @@ Questi casi mettono in luce i **tre limiti fondamentali di un LLM isolato**:
 
 ### Conclusione: il collegamento con l'Information Retrieval
 Dall'analisi congiunta dell'architettura e dei limiti degli LLM discende una conclusione operativa fondamentale che collega direttamente questi modelli ai sistemi di **Information Retrieval** (alla base di paradigmi moderni come il *Retrieval-Augmented Generation*, **RAG**): poiché i pesi della rete sono statici e la sua memoria parametrica è limitata, non verificabile e ferma nel tempo, **qualsiasi informazione aggiornata, privata o da citare con precisione di cui l'LLM ha bisogno per rispondere in modo affidabile deve essere prima recuperata da una sorgente esterna e inserita esplicitamente nella sua finestra di contesto**.
+
+[DA QUI]
+## RAG
+Il rag si basa su questo concetto: 
+i limiti di un LLM sono i fatti recenti, i documenti privati e le allucinazioni. La domanda che resta aperta è come si scelgono i documenti giusti da mettere nel contesto?
+Di questo se ne occupa il RAG, ovvero il retrival and generation, l'idea di base è che il modello non risponderà utilizzando la conoscenza incamerata nella fase di Traning e tunning, ma si cercando i documenti più rilevanti alla richiesta, e dopo il promtp avviene la generazione (potenziata dal retrival), generarà si testo ma con i passaggi precedenti avrà più conoscenza per la risposta alla domanda.
+
+Il problema del corso è come trovare questi documenti (tutta la base delle lezioni di MRI).
+### Fasi del RAG
+Abbiamo la fase di **indicizzazione** che avviene una volta sola alla prima domanda, quindi si raccolgono i documenti, avvengono i vari passaggi e si mette l'indice.
+La seconda fase è quella di **interrogazione**, ovvero nell'indice (pieno di pezzi di documento, detto chunk) trova i primi $k$ passaggi e saranno inseriti nel prompt rispondendoci poi alla domanda.
+Nella risposta è ottimo anche fornite le fonti così che si possano andare a recuperare il pezzo di informazione in cui si è detta quella informazione.
+
+In un sistema RAG se il presidente cambia, dobbiamo aggiornare i documenti nell'indice, il passaggio poi entrarà nel prompt e si aggiornerà. Peso e modello restano gli stessi 
