@@ -21,4 +21,3 @@ Qui raccoglierò tutti i miei appunti, divisi per materie e argomenti. La strutt
 
 ---
 # TODO LIST DI APPUNTI
-- MRI completare con l'altra metà di lezione della n.8
