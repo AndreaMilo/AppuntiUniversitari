@@ -125,7 +125,7 @@ Il processo parte da una **ground truth**, ovvero un insieme di preferenze reali
 ![[lez8_image 3.png]]
 Come evidenziato nello schema, all'interno del dataset complessivo sono noti solo un sottoinsieme di oggetti **rilevanti** (*Relevant*) e uno di oggetti **irrilevanti** (*Irrelevant*), mentre per una vasta porzione del catalogo (indicata con `?`) la preferenza dell'utente non è nota; l'insieme degli oggetti **raccomandati** dal sistema (*Recommended*, riquadro giallo) può quindi intersecare tutte e tre queste regioni.
 
-Esattamente come visto nei sistemi di *Information Retrieval* (vedi la lezione 3 su [[3 - System oriented evaluation|System-oriented evaluation]]) e di *Text Categorization*, il dataset viene partizionato in un **Training set** ($Tr$) e in un **Test set** ($Te$) — con la differenza che i dati non esprimono più la rilevanza rispetto a una *query*, bensì le preferenze degli utenti sugli oggetti (*item*). In generale il dataset viene suddiviso in tre sottoinsiemi:
+Esattamente come visto nei sistemi di *Information Retrieval* (vedi la lezione 3 su [[3 - System oriented evaluation|System-oriented evaluation]]) e di *Text Categorization*, il dataset viene partizionato in un **Training set** ($Tr$) e in un **Test set** ($Te$), con la differenza che i dati non esprimono più la rilevanza rispetto a una *query*, bensì le preferenze degli utenti sugli oggetti (*item*). In generale il dataset viene suddiviso in tre sottoinsiemi:
 - **Training set ($Tr$):** utilizzato per addestrare il modello di raccomandazione.
 - **Test set ($Te$):** utilizzato per valutare la bontà delle predizioni e delle raccomandazioni confrontandole con la *ground truth*.
 - **Tuning set (o *Validation set*):** nel caso di algoritmi dotati di **iperparametri**, si utilizza una partizione distinta sia da $Tr$ sia da $Te$ per individuare la configurazione ottimale dei parametri. Si pensi ad esempio al *Collaborative Filtering*: variare il numero $k$ di vicini (*neighbors*) modifica sensibilmente sia la complessità computazionale sia la qualità dei risultati; analogamente, anche la scelta della **funzione di similarità** (es. Pearson o coseno) rappresenta un parametro variabile da calibrare sui dati di *tuning*.
@@ -140,15 +140,15 @@ Per partizionare la matrice utenti-oggetti (*URM*, *User-Rating Matrix*) è poss
 #### Hold-out
 ![[lez8_image 4.png]]
 Si sceglie arbitrariamente una percentuale $x\%$ delle valutazioni disponibili da destinare al *Training set*, riservando il restante $(100 - x)\%$ al *Test set*.
-Se applicata campionando casualmente sull'intera matrice *URM*, questa strategia risulta però poco equa (*unfair*): per alcuni utenti potrebbero infatti finire nel *Training set* molte meno valutazioni rispetto ad altri, causando prestazioni peggiori per tali profili in fase di test.
+Se applicata campionando casualmente sull'intera matrice *URM*, questa strategia risulta però poco equa: per alcuni utenti potrebbero infatti finire nel *Training set* molte meno valutazioni rispetto ad altri, causando prestazioni peggiori per tali profili in fase di test.
 #### K-Fold
 ![[lez8_image 5.png]]
 Riferendosi alla matrice *URM*, si potrebbe pensare di suddividere il dataset in $K$ partizioni tagliando lungo le righe orizzontali: $K - 1$ partizioni vengono impiegate per il *training* e la partizione rimanente ($1$ parte) per il *test*, ripetendo l'esperimento a rotazione. Poiché però nella *URM* le righe corrispondono agli utenti, questa suddivisione comporta che per gli utenti inclusi nella partizione di test non siano affatto presenti informazioni nel *Training set* (o comunque ce ne siano troppo poche per profilarli).
 #### Leave-one-out
-Durante la fase di test, per ciascun utente si estrae e si testa **un singolo oggetto (*item*) alla volta** — di cui è nota la valutazione reale — inserendolo nel *Test set* e mantenendo tutte le restanti valutazioni dell'utente nel *Training set*.
+Durante la fase di test, per ciascun utente si estrae e si testa **un singolo oggetto (*item*) alla volta**, di cui è nota la valutazione reale, inserendolo nel *Test set* e mantenendo tutte le restanti valutazioni dell'utente nel *Training set*.
 
 >[!NOTE] Riproducibilità dei risultati e uso delle librerie
->Quando si implementano operazioni di partizionamento e valutazione offline, è fondamentale affidarsi a **librerie consolidate** che le abbiano già implementate correttamente, così da garantire la **riproducibilità** sperimentale. Lo stesso prof. Cremonesi ha condotto studi di riproducibilità su articoli pubblicati in riviste scientifiche di prestigio, riscontrando diversi errori metodologici e incongruenze nei risultati dichiarati.
+>Quando si implementano operazioni di partizionamento e valutazione offline, è fondamentale affidarsi a **librerie consolidate** che le abbiano già implementate correttamente, così da garantire la **riproducibilità** sperimentale.
 ### Metriche di valutazione offline
 Riprendendo gli indicatori concettuali di qualità introdotti nella prima parte della lezione, in un'analisi offline è possibile tradurli nei seguenti **indicatori quantitativi misurabili**:
 - **Accuratezza (*Accuracy*):** quantifica quanto le stime del sistema si avvicinino alle preferenze reali (ovvero quanto poco il sistema sbagli), confrontando l'output dell'algoritmo con le valutazioni note ma nascoste nel *Test set*. A seconda dello specifico *task* del *Recommender System*, viene declinata in metriche di:
@@ -181,10 +181,10 @@ Per valutare la raccomandazione come problema di **classificazione** (rilevante 
 $$\text{Precision} = \frac{\#\,\text{item rilevanti raccomandati}}{\#\,\text{item raccomandati}}$$
 $$\text{Recall} = \frac{\#\,\text{item rilevanti raccomandati}}{\#\,\text{item rilevanti nel test}}$$
 $$\text{Fallout} = \frac{\#\,\text{item irrilevanti raccomandati}}{\#\,\text{item irrilevanti nel test}}$$
-![[lez8_image 7.png]]
+![[lez8_image 7.png|596]]
 Oltre a *Precision* e *Recall* (già studiate nell'*Information Retrieval*), il **Fallout** misura la frazione di oggetti irrilevanti che vengono erroneamente raccomandati rispetto al totale degli oggetti irrilevanti presenti nel test (è una metrica poco usata).
 
-Considerando la *Precision* e prendendo come riferimento un servizio come Netflix, sorge però un problema pratico cruciale: è possibile che un utente abbia valutato l'intero catalogo? Ovviamente no, e ciò vale per qualunque piattaforma reale con un catalogo ampio (la regione `?` vista nello schema del dataset). La gestione dei **dati mancanti** (valutazioni non osservate) e la **trasparenza** sulle scelte sperimentali adottate — come la strategia per i voti mancanti, la soglia per definire un *item* rilevante e le metriche scelte — sono quindi determinanti, poiché cambiano radicalmente le prestazioni misurate.
+Considerando la *Precision* e prendendo come riferimento un servizio come Netflix, sorge però un problema pratico cruciale: è possibile che un utente abbia valutato l'intero catalogo? Ovviamente no, e ciò vale per qualunque piattaforma reale con un catalogo ampio (la regione `?` vista nello schema del dataset della foto precedente). La gestione dei **dati mancanti** (valutazioni non osservate) e la **trasparenza** sulle scelte sperimentali adottate (come la strategia per i voti mancanti, la soglia per definire un *item* rilevante e le metriche scelte) sono quindi determinanti, poiché cambiano radicalmente le prestazioni misurate.
 
 Una strategia diffusa per trattare le valutazioni mancanti è l'ipotesi **AMAN (*All-Missing-As-Negative*)**, che considera tutti gli oggetti privi di valutazione nota come **irrilevanti** per l'utente: si tratta evidentemente di una **stima pessimistica** della precisione (poiché tra gli oggetti non ancora visti potrebbero essercene molti graditi all'utente).
 
@@ -198,7 +198,7 @@ La valutazione dell'**ordinamento (*ranking*)**, infine, verifica che il sistema
 - **Coefficiente $\rho$ di Spearman (*Spearman's Rho*):** misura la correlazione lineare tra i ranghi reali e quelli stimati mediando sugli utenti:
   $$\rho = \frac{1}{\#\,\text{users}} \frac{\sum_{i} (r_{ui} - \bar{r})(r'_{ui} - \bar{r}')}{\text{std}(r_{ui})\,\text{std}(r'_{ui})}$$
   ![[lez8_image 10.png]]
-  dove $r_{ui}$ è la posizione (*rank*) reale dell'oggetto $i$ per l'utente $u$, $r'_{ui}$ è la posizione stimata dal sistema, mentre $\bar{r}, \bar{r}'$ e $\text{std}(\cdot)$ indicano rispettivamente medie e deviazioni standard dei ranghi. Il suo limite principale è che **non gestisce bene gli ordinamenti parziali o deboli** (*weak orderings*, presenza di pari merito).
+  dove $r_{ui}$ è la posizione (*rank*) reale dell'oggetto $i$ per l'utente $u$; $r'_{ui}$ è la posizione stimata dal sistema, mentre $\bar{r}, \bar{r}'$ e $\text{std}(\cdot)$ indicano rispettivamente medie e deviazioni standard dei ranghi. Il suo limite principale è che **non gestisce bene gli ordinamenti parziali o deboli** (*weak orderings*, presenza di pari merito).
 - **Coefficiente $\tau$ di Kendall (*Kendall's Tau*):** valuta la concordanza relativa tra tutte le coppie di oggetti nell'ordinamento:
   $$\tau = \frac{C - D}{\sqrt{(C + D + I)(C + D + I')}}$$
   ![[lez8_image 11.png]]
@@ -208,22 +208,22 @@ Come anticipato tra gli indicatori di qualità, la **copertura** (*coverage*, de
 - **Copertura di predizione (*Prediction coverage*):** percentuale di contenuti per i quali il sistema è potenzialmente in grado di generare una predizione o raccomandazione. Dipende direttamente dal modello adottato: ad esempio, il *Collaborative Filtering* puro non può raccomandare oggetti privi di valutazioni (*item cold start*), così come un algoritmo *Content-Based* non può raccomandare oggetti privi di metadati descrittivi.
 - **Copertura del catalogo (*Catalogue coverage*):** percentuale di *item* del catalogo che vengono **effettivamente raccomandati** almeno una volta; si calcola considerando l'unione delle liste di raccomandazione generate per tutti gli utenti del test.
 
-Esiste un chiaro *trade-off* con l'accuratezza: forzare il sistema ad avere una *coverage* molto elevata tende inevitabilmente a ridurne l'accuratezza media.
+Forzare il sistema ad avere una *coverage* molto elevata tende inevitabilmente a ridurne l'accuratezza media.
 #### Diversità (*Diversity*)
 Per quantificare la **diversità** dei suggerimenti (evitando liste composte da oggetti quasi identici e proponendo invece alternative variegate, come affiancare *Harry Potter* e *Il Signore degli Anelli*), una prima metrica calcola la **distanza media a coppie** (*intra-list diversity*) tra gli $N$ oggetti della lista raccomandata:
 $$\text{diversity} = \frac{\sum_{i, j} \text{distance}(i, j)}{N(N - 1)}$$
 ![[lez8_image 12.png]]
-La funzione $\text{distance}(i, j)$ misura la dissimilarità tra gli oggetti $i$ e $j$ (e non coincide necessariamente con la misura di similarità interna usata dall'algoritmo di raccomandazione). Anche per questo indicatore vale un compromesso progettuale: spingere troppo sulla diversità può penalizzare l'accuratezza.
+La funzione $\text{distance}(i, j)$ misura la dissimilarità tra gli oggetti $i$ e $j$ (e non coincide necessariamente con la misura di similarità interna usata dall'algoritmo di raccomandazione). Anche per questo indicatore vale un compromesso progettuale: spingere troppo sulla diversità può **penalizzare l'accuratezza**.
 
 Una seconda formulazione valuta invece la **diversità temporale tra liste**, confrontando la nuova lista di $N$ raccomandazioni ($L_{\text{NOW}}$) con quella mostrata in precedenza all'utente ($L_{\text{PREVIOUS}}$):
 $$\text{diversity} = \frac{\vert{}L_{\text{NOW}} \setminus L_{\text{PREVIOUS}}\vert{}}{N}$$
 ![[lez8_image 13.png]]
-*(nella slide la differenza tra i due insiemi è indicata con la notazione $L_{\text{NOW}} / L_{\text{PREVIOUS}}$)*. Questa metrica permette di verificare quanto i suggerimenti si rinnovino da una sessione all'altra (si pensi alle schermate di Netflix, le cui liste proposte non cambiano mai del tutto a ogni accesso).
+Questa metrica permette di verificare quanto i suggerimenti si rinnovino da una sessione all'altra (si pensi alle schermate di Netflix, le cui liste proposte non cambiano mai del tutto a ogni accesso).
 #### Novità (*Novelty*), Serendipità (*Serendipity*) e *Popularity Bias*
 La **novità (*novelty*)** misura la capacità del sistema di proporre contenuti che l'utente percepisce come nuovi, ossia oggetti **rilevanti ma precedentemente sconosciuti**. Essendo difficile verificare offline cosa l'utente conosca già al di fuori della piattaforma, viene tipicamente stimata a partire dall'**inverso della popolarità** degli oggetti raccomandati con successo (*hits*):
 $$\text{novelty} = \frac{\sum_{i \in \text{hits}} \log_2\left(\frac{1}{\text{popularity}(i)}\right)}{\#\,\text{hits}}$$
 ![[lez8_image 14.png]]
-La formulazione logaritmica pesa la novità tramite la quantità di informazione associata alla rarità dell'oggetto, ma — come sottolineato a lezione dal prof. Lops — a livello concettuale è sufficiente ricordare la relazione inversamente proporzionale:
+La formulazione logaritmica pesa la novità tramite la quantità di informazione associata alla rarità dell'oggetto, ma a livello concettuale è sufficiente ricordare la **relazione inversamente proporzionale**:
 $$\text{novelty} = \frac{1}{\text{Popularity}}$$
 Strettamente collegata alla novità è la **serendipità (*serendipity*)**, ovvero la capacità di proporre raccomandazioni **inaspettate e sorprendenti** che siano al tempo stesso pertinenti, ma che difficilmente l'utente avrebbe scoperto autonomamente.
 ![[lez8_image 15.png]]
@@ -243,3 +243,4 @@ Lo schema illustra il meccanismo di valutazione della **stabilità** in due fasi
 - **Phase 1:** a partire dall'insieme iniziale dei voti noti $D$ (*Known Ratings*), il sistema calcola le predizioni sull'insieme degli oggetti non valutati $P_1$ (*Predicted Ratings*).
 - **Phase 2:** l'utente esprime nuove valutazioni su un sottoinsieme di oggetti $P \subset P_1$ (*New Ratings*), ampliando il profilo noto a $D' = D \cup P$, e il sistema ricalcola le predizioni sui restanti oggetti $P_2 = P_1 \setminus P$, permettendo così di misurare quanto le stime su $P_2$ siano rimaste stabili rispetto alla prima fase.
 
+Alla fine di tutto, tutte queste informazioni sono in fase di ricerca poiché molto nuove, quindi nessun metodo sarà migliore dell'altro
