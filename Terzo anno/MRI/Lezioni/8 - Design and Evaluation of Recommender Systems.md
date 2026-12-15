@@ -105,22 +105,21 @@ Valutando infine la **soddisfazione globale** (*Global satisfaction*) dell'utent
 
 >[!NOTE] Conclusione
 >Massimizzare la sola **accuratezza algoritmica** non equivale a massimizzare la **soddisfazione complessiva dell'utente**: oltre una certa soglia (nell'esempio $10$ valutazioni), il peso imposto all'utente per raccogliere nuovi feedback supera il piccolo guadagno marginale nella qualità delle predizioni.
-
 ## Valutazione di un Recommender System
 Una volta definiti lo spazio di progettazione, gli indicatori di qualità e i relativi compromessi (*trade-off*), occorre stabilire come **valutare concretamente** un **Recommender System**. La valutazione può avvenire secondo due approcci principali:
 - **Valutazione offline:** è centrata sul sistema (*system-centric*) e si basa su un dataset storico, senza il coinvolgimento attivo degli utenti in tempo reale, sfruttando preferenze raccolte in precedenza da utenti reali (seppur resi anonimi).
 - **Valutazione online:** viene effettuata tramite l'interazione diretta degli utenti mentre il servizio è attivo e funzionante (un esempio sono le playlist personalizzate di Spotify che, a seconda che vengano ascoltate o meno dall'utente per cui sono state generate, permettono di raccogliere segnali sull'efficacia dei suggerimenti). Questo approccio è ovviamente più complesso e oneroso, poiché richiede un sistema già operativo in produzione e un numero elevato di utenti attivi.
 ### Valutazione online
-Interagendo con un sistema in produzione — il quale fornisce raccomandazioni sulla base di algoritmi precedentemente addestrati e testati — l'utente genera informazioni utili alla valutazione secondo le due modalità già viste per l'*elicitation*:
+Interagendo con un sistema in produzione, l'utente genera informazioni utili alla valutazione secondo le due modalità già viste per l'*elicitation* (il metodo di raccolta dei giudizi di rilevanza):
 - **Feedback espliciti:** raccolti tramite sondaggi e interviste rivolti agli utenti.
 - **Feedback impliciti:** ricavati indirettamente tramite l'analisi dei log di interazione.
 
-Un'altra metodologia fondamentale di sperimentazione online è rappresentata dagli **A/B test** (già citati per la scelta della scala di valutazione), in cui — tramite sondaggi, interviste o metriche oggettive di utilizzo — si confrontano due varianti del sistema sottoponendo a gruppi distinti di utenti le raccomandazioni generate dall'una o dall'altra.
+Un'altra metodologia fondamentale di sperimentazione online è rappresentata dagli **A/B test** (già citati per la scelta della scala di valutazione), in cui tramite sondaggi, interviste o metriche oggettive di utilizzo, si confrontano due varianti del sistema sottoponendo a gruppi distinti di utenti le raccomandazioni generate dall'una o dall'altra.
 ### Valutazione offline
 La valutazione offline è detta *system-centric* poiché il sistema viene testato a partire da un dataset statico di preferenze espresse in passato, confrontando le stime prodotte dall'algoritmo con i giudizi reali presenti nei dati.
 
 >[!NOTE] Assenza di interazione diretta
->Nella valutazione offline **l'utente non interagisce con il sistema** durante la fase di test. Nel seguito della lezione ci concentreremo proprio su questa tipologia di valutazione.
+>Nella valutazione offline **l'utente non interagisce con il sistema** durante la fase di test.
 
 Il processo parte da una **ground truth**, ovvero un insieme di preferenze reali raccolte dagli utenti, che viene impiegato in parte per addestrare il modello e per la parte restante come riferimento durante i test.
 ![[lez8_image 3.png]]
