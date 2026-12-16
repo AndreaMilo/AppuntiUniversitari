@@ -14,4 +14,5 @@ In un e-commerce si devono svolgere i seguenti compiti:
 - Task 7: Verificare se esistono offerte speciali di pasta
 #### Esempio test di scenario
 Nello stesso e-commerce si da il seguente scenario:
-> Domani sera hai due amici a cena, ma non hai tempo di andare a cucinare o al mercato. Decidi di fare la spesa 
+> Domani sera hai due amici a cena, ma non hai tempo di andare a cucinare o al mercato. Decidi di fare la spesa on-line, pagando con la Visa. Collegati al sito e ordina gli ingredienti per una cena veloce e poco costosa ma simpatica.
+
