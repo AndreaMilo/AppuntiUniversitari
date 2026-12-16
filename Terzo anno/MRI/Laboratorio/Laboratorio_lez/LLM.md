@@ -697,35 +697,21 @@ Inserire tutto nel contesto a ogni domanda **costa molto di più** in token e te
 
 ![[Pasted image 20261214161418.png]]
 
-[Spiegare meglio sto concetto]
-1. Quando la ricerca NON serve (meglio mettere tutto nel contesto)  
-    
- Immagina di avere un singolo contratto di 20 pagine (∼ 12.000 token) e di chiedere: "Riassumilo e trovami tutte le clausole svantaggiose per il cliente".  
-    
- • Qui tutte le pagine servono per costruire la risposta.  
- • Se usassi il RAG (che pesca solo i primi k = 5 o 10 chunk), il modello leggerebbe sì e no 2 pagine su 20 e si perderebbe metà delle clausole.  
- • In questo caso fare ricerca è addirittura controproducente: conviene passare direttamente tutto il testo nel prompt, evitando anche di spezzare i concetti a metà col chunking.  
-                                                                                                                                                                                                   
- 2. Quando la ricerca SERVE ANCORA (anche se il testo entrerebbe nel prompt)  
-    
- Immagina ora un manuale aziendale da 400 pagine (∼ 250.000 token: entra comunque in una finestra da 1 milione di token!), su cui i dipendenti fanno centinaia di domande puntuali al giorno,  
- tipo: "Qual è la procedura per resettare il sensore X?" — la cui risposta sta in mezza pagina (300 token).                                                                                        
-    
- Se invece di usare il RAG incollassi tutte le 400 pagine nel prompt a ogni domanda, avresti tre grossi problemi:  
-    
- 1. Costo spropositato: a ogni domanda il modello deve rileggere 250.000 token invece dei ∼ 1.500 token che gli passeresti col RAG (i soli 5–10 chunk utili). Finiresti per spendere 100+ volte  
- tanto in token (e memoria GPU) per una risposta che stava in dieci righe.                                                                                                                         
- 2. Lentezza: per via della self-attention (che cresce quadraticamente, 𝒪(n²)), far digerire 400 pagine al modello prima che inizi a rispondere richiede molti secondi; cercare in un indice e  
- passargli 5 passaggi richiede invece pochi decimi di secondo.                                                                                                                                     
- 3. Peggioramento della risposta (troppa "spazzatura" nel contesto): se la risposta giusta è di 10 righe ma tu la anneghi in mezzo a 399 pagine che parlano magari di altri sensori simili  
- (sensore Y, sensore Z...), l'attenzione del modello si disperde (è lo stesso effetto dell'esperimento del 2023 sui passaggi finiti "nel mezzo"): aumenta il rischio che confonda due procedure  
- o si perda il dettaglio giusto. Il RAG invece gli toglie dagli occhi tutto il rumore e gli lascia solo i paragrafi pertinenti.  
-                                                                                                                                   
- (A maggior ragione, non appena passi da un singolo manuale a un intero archivio aziendale con decine di migliaia di documenti, non entrerebbe comunque in nessuna finestra di contesto  
- esistente).                                                                                                                                                                                       
- ──────        
- In sintesi (regola pratica da esame):  
-                                            
- • Testo contenuto che va considerato tutto insieme (riassunto, revisione completa) → diretto nel contesto, niente ricerca.  
- • Collezione grande oppure domande specifiche/ripetute su una piccola parte dei dati → serve il RAG, perché risparmia token, risponde molto più in fretta ed evita di distrarre il modello con    
- pagine inutili.
+#### Esempio
+Immaginiamo di avere un contratto di 20 pagine da riassumere.
+Qui tutte le pagine servono per costruire la risposta.  
+Se usassi il RAG, il modello leggerebbe sì e no 2 pagine su 20 e si perderebbe metà delle clausole.  In questo caso fare ricerca è addirittura controproducente: conviene passare direttamente tutto il testo nel prompt, evitando anche di spezzare i concetti a metà col chunking.  
+
+Immaginiamo ora un manuale aziendale da 400 pagine (∼ 250.000 token: entra comunque in una finestra da 1 milione di token!), su cui i dipendenti fanno centinaia di domande puntuali al giorno, la cui risposta sta in mezza pagina (300 token). 
+Se invece di usare il RAG si inseriscono tutte le 400 pagine nel prompt a ogni domanda, avremmo tre grossi problemi:
+- **Costo spropositato**: a ogni domanda il modello deve rileggere 250.000 token invece dei ∼ 1.500 token che gli passeresti col RAG. Spenderemmo 100+ volte. Tanto in token (e memoria GPU) per una risposta che stava in dieci righe.                                                                                 
+- **Lentezza**: far digerire 400 pagine al modello prima che inizi a rispondere richiede molti secondi; cercare in un indice e passargli 5 passaggi richiede invece pochi decimi di secondo. 
+- **Peggioramento della risposta** (troppa "spazzatura" nel contesto): se la risposta giusta è di 10 righe ma tu la anneghi in mezzo a 399 pagine che parlano magari di altri sensori simili, l'attenzione del modello si disperde (è lo stesso effetto dell'esperimento del 2023 sui passaggi finiti "nel mezzo"). Il RAG invece gli toglie dagli occhi tutto il rumore e gli lascia solo i paragrafi pertinenti.
+
+>[!WARNING] In sintesi (regola pratica da esame):
+> • Testo contenuto che va considerato tutto insieme (riassunto, revisione completa) → diretto nel contesto, niente ricerca.  
+> 
+ • Collezione grande oppure domande specifiche/ripetute su una piccola parte dei dati →
+ serve il RAG, perché risparmia token, risponde molto più in fretta ed evita di distrarre il modello con pagine inutili.
+
+
