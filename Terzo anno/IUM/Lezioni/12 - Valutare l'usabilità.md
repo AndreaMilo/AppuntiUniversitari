@@ -178,4 +178,7 @@ Non bisogna fare domande che possano mirare direttamente all'interazione col tes
 - "perché hai cliccato lì?"
 Non bisogna fare interferenza cognitiva del think-aloud
 ## Intervista o focus del group finale
-Il gruppo al termine delle intervista deve riunirsi per discutere 
+Il gruppo al termine delle intervista deve riunirsi per discutere dei punti di forza e debolezza dell'applicazione, gli aspetti da migliorare e gli aspetti che gli utenti hanno gradito.
+Per questo è utile predisporre un questionario ad uso dell'intervistatore.
+
+Al termine di questo risultato si analizzano i dettagli dei dati e della registrazione, elencando i singoli problemi, e loro gravità. Si stipula un elenco degli interventi suggeriti e le loro priorità. Tutto questo verrà poi sulla stesura del rapporto di valutazione.
