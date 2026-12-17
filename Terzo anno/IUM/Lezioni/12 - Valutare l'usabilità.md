@@ -173,4 +173,9 @@ Gli sarà successivamente fornito un elenco coi campi scritti degli scenari o de
 Il facilitatore deve usare delle frasi che guidino l'utente durante un test di usabilità di tipo think aloud di questo tipo:
 - "a cosa stai pensando?"
 - "non scorragiarti, tenta ancora"
-Non bisogna fare domande che possano mirare direttamente 
+Non bisogna fare domande che possano mirare direttamente all'interazione col test, come:
+- "a cosa serve quel bottone?"
+- "perché hai cliccato lì?"
+Non bisogna fare interferenza cognitiva del think-aloud
+## Intervista o focus del group finale
+Il gruppo al termine delle intervista 
