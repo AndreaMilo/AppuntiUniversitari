@@ -167,4 +167,4 @@ Esecuzione del test si vide in:
 - conduzione del test
 - intervista indivuduale o focus grup finale
 ### Briefing agli utenti
-Mentre 
+Mettere gli utenti a proprio agio, per ridurre al massimo lo stress da esame
