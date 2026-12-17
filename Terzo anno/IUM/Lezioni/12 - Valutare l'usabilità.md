@@ -146,74 +146,113 @@ $$\text{Tasso di successo} = \frac{\text{successi} + (\text{successi parziali} \
 Oltre a fornire un indice sintetico dell'efficacia complessiva (**46%**, un valore piuttosto basso che indica come il sistema non sia ancora maturo per il rilascio), la tabella permette un'immediata **lettura diagnostica**:
 - **Analisi per colonne (criticità dei compiti)**: il **Compito 2** registra un fallimento totale (`F` per tutti e 4 gli utenti) e segnala un grave difetto progettuale da correggere con priorità assoluta; anche il **Compito 4** ($3$ fallimenti su $4$) e il **Compito 5** (nessun successo pieno, $3$ successi parziali e $1$ fallimento) evidenziano ostacoli rilevanti nel flusso d'uso, mentre i **Compiti 3 e 6** risultano i più intuitivi.
 - **Analisi per righe (differenze tra utenti)**: permette di osservare la variabilità individuale del campione, passando dall'**Utente 2** (che non riesce a completare pienamente nessun compito) all'**Utente 3** (che ottiene $4$ successi pieni, $1$ parziale e un solo fallimento).
-[Da qui]
-### Preparazione materiali e ambiente di prova
-- scheda utente (esperienza ed ecosistema)
-- descrizione scritta dei compiti/scenari, da dare agli utenti
-- Modulo di raccolta e misura osservazioni, per l'ossorvatore, uno per ogni utente e compito
-- Domande per l'intervista finale agli utenti
-#### Scheda utente oggi
-Domande aggiornate:
-- quali dispositivi usi ogni giorno?
-- con quale frequenza usi app simili a quella in esame
-- usi tecnologici assistenti come screen reader ecc..
-- età per fasce
-Mentre nel consenso informato:
-viene registrato lo schermo, voce, volto. Per quale scopo e per quanto tempo si conservano i dati. Chi potrà vedere le registrazioni e ha il diritto di interrompere in qualsiasi momento, senza conseguenze.
-Nessun dato non necessario, per esempio nessun dato sulla salute.
 
-Esecuzione del test si vide in:
-- briefing agli utenti
-- conduzione del test
-- intervista indivuduale o focus grup finale
+## Preparazione dei materiali e dell'ambiente di prova
+Una volta definiti gli obiettivi, il campione di utenti e le metriche da raccogliere, l'ultimo passo prima di avviare le sessioni consiste nell'allestire una postazione priva di disturbi e predisporre i materiali operativi del test, calibrando l'organizzazione in base allo scopo della valutazione.
+
+>[!NOTE] Test formativi e test sommativi
+>In funzione degli obiettivi, i test di usabilità si dividono in due categorie principali:
+>- **Test formativi** (*formative*): svolti durante il ciclo iterativo di sviluppo su bozze o prototipi (spesso con pochi utenti e in modo rapido, secondo la *discount usability*) per "dare forma" al prodotto individuando subito i difetti da correggere.
+>- **Test sommativi** (*summative*): svolti a fine sviluppo o su un sistema già completo (con un'organizzazione più strutturata e 10–15 o più utenti) per valutare nel complesso pregi e difetti del prodotto o confrontarlo con sistemi concorrenti.
+
+Per lo svolgimento ordinato delle prove occorre preparare quattro materiali fondamentali:
+- **Scheda utente**: un modulo per raccogliere il profilo, il livello di esperienza e l'ecosistema tecnologico di ciascun partecipante. Per interpretare bene i risultati conviene inquadrare ogni utente lungo **due dimensioni indipendenti**: la **conoscenza del dominio applicativo** (ad esempio l'abitudine a viaggiare in aereo) e la **familiarità con la tecnologia** (ad esempio l'esperienza con gli acquisti online). Nel reclutamento vanno inoltre evitati due errori tipici: prendere persone a caso solo per "fare numero" (servono potenziali utenti realmente interessati alle funzioni del sistema) e usare membri del team di progetto, che conoscono troppo bene il prodotto per fornire prove attendibili.
+- **Descrizione scritta dei compiti o degli scenari**: il foglio con le consegne da dare ai partecipanti. Le istruzioni vanno **sempre fornite per iscritto** in modo chiaro e conciso, così che tutti gli utenti si trovino nelle medesime condizioni senza essere influenzati da spiegazioni a voce diverse di volta in volta. Nella formulazione dei compiti bisogna inoltre indicare **solo il problema da risolvere**, evitando di suggerire implicitamente i passaggi da compiere (dire *"Registrati con la tua email, entra nella sezione acquisti e apri i prodotti in scatola"* nasconderebbe infatti le reali difficoltà di navigazione).
+- **Modulo di raccolta delle osservazioni e delle misure**: una scheda ad uso dell'osservatore, predisposta per ogni utente e compito (spesso affiancata da stampe delle schermate su cui annotare al volo i problemi). L'osservatore dovrebbe aver già eseguito personalmente i compiti prima del test per conoscere bene il sistema; i suoi appunti in tempo reale restano preziosi **anche quando la prova viene registrata**, perché rivedere un'ora di video richiede diverse ore di analisi e avere già segnato i momenti critici fa risparmiare molto tempo. Se si usano prototipi di carta o la tecnica del Mago di Oz (vedi [[5 - Prototipi]]), serve inoltre una persona dedicata esclusivamente a simulare le risposte del sistema.
+- **Domande per l'intervista finale**: una traccia strutturata o un questionario ad uso dell'intervistatore per il colloquio di fine sessione.
+
+### Scheda utente e consenso informato oggi
+Oggi la **scheda utente** viene aggiornata per riflettere l'ecosistema digitale quotidiano dei partecipanti, limitandosi alle sole informazioni utili allo studio:
+- *Quali dispositivi usi ogni giorno?* (smartphone, computer, tablet, ecc.)
+- *Con quale frequenza usi applicazioni o servizi simili a quello in esame?*
+- *Utilizzi tecnologie assistive* (come *screen reader*, ingranditori di schermo o comandi vocali)?
+- *Fascia d'età* (preferita rispetto alla data di nascita puntuale).
+
+Allo stesso tempo, nel modulo di **consenso informato** — in linea con il GDPR — bisogna specificare con chiarezza:
+- **che cosa viene registrato** durante la prova (schermo, voce e volto);
+- **per quale scopo** vengono raccolti i dati e **per quanto tempo** saranno conservati;
+- **chi potrà visionare le registrazioni** (di norma solo il team di valutazione e di progetto, salvo una liberatoria esplicita per una diffusione più ampia);
+- il **diritto di interrompere la sessione in qualsiasi momento**, senza alcuna conseguenza.
+
+Vale sempre il principio di **minimizzazione dei dati**: non va richiesto alcun dato non necessario alla valutazione (per esempio nessun dato sanitario o sulla salute).
+
+## Esecuzione del test
+La fase di esecuzione vera e propria — condotta **singolarmente, un utente alla volta** — si divide in tre momenti:
+1. **Briefing agli utenti**
+2. **Conduzione del test**
+3. **Intervista individuale (o focus group) finale**
+
 ### Briefing agli utenti
-Mettere gli utenti a proprio agio, per ridurre al massimo lo stress da esame, comporta anche spiegare loro che lo scopo è di provare il sistema, non l'utente in se e che quindi le registrazioni effettuate verranno fatte ai sensi della politica sulla privacy.
-Gli sarà successivamente fornito un elenco coi campi scritti degli scenari o delle task.
-#### Ruolo del facilitatore
-Il facilitatore deve usare delle frasi che guidino l'utente durante un test di usabilità di tipo think aloud di questo tipo:
-- "a cosa stai pensando?"
-- "non scorragiarti, tenta ancora"
-Non bisogna fare domande che possano mirare direttamente all'interazione col test, come:
-- "a cosa serve quel bottone?"
-- "perché hai cliccato lì?"
-Non bisogna fare interferenza cognitiva del think-aloud
-## Intervista o focus del group finale
-Il gruppo al termine delle intervista deve riunirsi per discutere dei punti di forza e debolezza dell'applicazione, gli aspetti da migliorare e gli aspetti che gli utenti hanno gradito.
-Per questo è utile predisporre un questionario ad uso dell'intervistatore.
+Prima di iniziare la prova è indispensabile mettere il partecipante a proprio agio per ridurre al massimo l'inevitabile **"stress da esame"**. Il facilitatore deve spiegare con chiarezza che **lo scopo del test è valutare il sistema, non l'utente in sé**: se si incontrano ostacoli o qualcosa non riesce, non è per incapacità di chi prova ma perché il sistema è progettato male.
 
-Al termine di questo risultato si analizzano i dettagli dei dati e della registrazione, elencando i singoli problemi, e loro gravità. Si stipula un elenco degli interventi suggeriti e le loro priorità. Tutto questo verrà poi sulla stesura del rapporto di valutazione.
-### Altre tecniche basate sul'utente
-Altre tecniche basate sull'utente sono le inchieste, che si dividono in questionari online, focus group, interviste individuali.
-Queste tecniche non possono sostituire i test di usabilità però.
+Dopo aver ricordato che le registrazioni avvengono nel pieno rispetto della normativa sulla privacy e aver concesso, se opportuno, un breve momento iniziale di familiarizzazione col sistema, viene consegnato all'utente il foglio con la descrizione scritta dei compiti o degli scenari.
 
-Un ulteriore tecnica sono gli esperimenti di laboratorio statisicamente signficativi.
-Degli esempi di esperimenti di laboratorio:
-- Leggibilità di testi sul video dimensioni font, tipo di font, colori, ottimali ecc...
-- Efficacia dei banner pubblicitari su pagine web.
+### Conduzione del test e ruolo del facilitatore
+Durante lo svolgimento dei compiti gli osservatori restano in silenzio e **solo il facilitatore è autorizzato a parlare con l'utente**, limitando i propri interventi allo stretto indispensabile per non alterarne il comportamento.
 
-Richiedono una metodoogia rigorosoa che qui non trattiamo, come scelta del camione e definizione delle ipotesi.
-### Leggibilità oggi
-Nel 2025 iOS rilascia Apple 26, con un nuovo linguaggio basato su trapsarenze e sfocature. Gli utenti ed esperti di accessibilità segnalano testi meno leggibili e contrasto insufficente in alcune schermate.
-Apple quindi modifica il design durante la beta e rimanda alle impostazioni di accessiblità.
+Nei test basati sul protocollo *thinking aloud*, il facilitatore deve guidare e rassicurare il partecipante usando solo frasi neutre che lo incoraggino a continuare a pensare ad alta voce, come:
+- *"A cosa stai pensando?"*
+- *"Non scoraggiarti, tenta ancora"*
 
-Questo lo si nota tramite la formulazione di ipotesi, si ipotizza che più trasparenza possa portare a una lettura più lenta. Alla luce dell'ipotesi si prende un campione di persone con e senza difficoltà diverse e le si analizza eseguendo un confronto statico tra le condizioni.
-### Controllo di risposte fisiologiche
-Le risposte fisiologiche sono notabili tramite l'utilizzo di alcune apparecchiature che permettono di condurre test relativi all'interazione dell'utente con il sistema, a livello fisico. In particolare ci si basa sui movimenti oculari e le apparecchiature per il rilevaento di reazioni emotive, come la sudorazione, l'attività cardiaca, il sonno e il tono muscolare.
+Bisogna invece evitare domande dirette sugli elementi dell'interfaccia o sulle azioni appena compiute, come:
+- *"A cosa serve quel bottone?"*
+- *"Perché hai cliccato lì?"*
 
-Oggi le risposte fisilogiche si basano su queste 4:
-- Eye tracking diffuso
-- Sensori indossabili: come gli smartwatch
-- EEG portatili: strumenti di ricerca che stimano il carico cognitivo durante l'interazione.
-- Con cautela: i dati biometrici sono categorie particolari per il GDPR (art.9) consenso esplicito, dati minimi, interpetazione prudente.
+Domande di questo tipo creano infatti un'**interferenza cognitiva** sul *thinking aloud*: interrompono il ragionamento spontaneo dell'utente, lo costringono a giustificarsi o gli suggeriscono involontariamente dove guardare. Il facilitatore non deve mai suggerire la soluzione e interviene per interrompere un singolo compito (passando al successivo) solo quando l'utente si trova davanti a un blocco che non riesce in alcun modo a superare.
+
+### Intervista o focus group finale
+Al termine della prova pratica si svolge una breve **intervista individuale** con ogni partecipante — oppure un **focus group** finale riunendo il gruppo di utenti — per discutere insieme i **punti di forza e di debolezza** dell'applicazione, gli aspetti da migliorare e ciò che è stato maggiormente gradito. Per condurre questa fase in modo ordinato è molto utile appoggiarsi al **questionario ad uso dell'intervistatore** preparato in anticipo.
+
+Queste interviste forniscono indicazioni preziose sulla soddisfazione soggettiva, ma **non devono mai sostituire l'analisi diretta della prova d'uso**: gli utenti tendono infatti a esprimere impressioni generiche (talvolta persino positive dopo aver incontrato evidenti difficoltà) e raramente sono in grado di individuare con precisione la causa progettuale dei problemi vissuti.
+
+## Analisi dei risultati e rapporto di valutazione
+Concluse le sessioni, il team di valutazione esamina a freddo i dati raccolti, gli appunti degli osservatori e le registrazioni audio/video sincronizzate, in cui ogni esitazione, espressione del volto o commento rappresenta un indizio utile per ricostruire l'origine delle difficoltà. In questa fase vanno evitati due errori tipici dei valutatori inesperti: limitarsi a riportare i giudizi espressi dagli utenti nelle interviste finali (trascurando i comportamenti reali osservati durante i compiti) oppure fermarsi a poche criticità macroscopiche senza elencare in modo analitico tutti i problemi emersi, grandi e piccoli.
+
+Per ogni problema individuato si valuta la **gravità** — tenendo conto di quante volte si è presentato, dell'esperienza degli utenti coinvolti e del fatto che abbia impedito del tutto il completamento del compito o sia stato aggirato tramite un percorso alternativo — e si definisce di conseguenza un elenco di **interventi migliorativi** ordinati per priorità:
+- **Priorità 1 (interventi indispensabili e urgenti)**: risolvono problemi bloccanti senza i quali il sistema non può essere usato per gli scopi previsti;
+- **Priorità 2 (interventi necessari)**: risolvono problemi gravi che però non impediscono l'uso del sistema grazie a percorsi alternativi;
+- **Priorità 3 (interventi auspicati)**: risolvono difetti minori o poco frequenti, superabili dall'utente con difficoltà limitate.
+
+Tutto questo lavoro confluisce nella stesura del **Rapporto di valutazione**, in cui i singoli problemi vengono numerati, descritti in modo tracciabile (spesso con l'aiuto di *screenshot*) e affiancati dalle raccomandazioni progettuali. Oltre ai risultati, il documento attesta anche la validità del metodo seguito, riportando obiettivi, profilo e rappresentatività del campione, compiti assegnati, tabella di sintesi delle misure, esiti delle interviste e allegati.
+
+## Altre tecniche basate sull'utente
+Oltre ai test di usabilità esistono altre tecniche *user-based* (vedi [[9 - Metodi di valutazione dell'usabilità]]) utili per raccogliere feedback o studiare aspetti specifici dell'interazione.
+
+### Inchieste (Survey)
+Le inchieste si dividono in **questionari online**, **focus group** e **interviste individuali**. Permettono di raccogliere opinioni, aspettative e giudizi anche su gruppi molto ampi di persone, ma **non possono sostituire i test di usabilità**: rilevano infatti ciò che gli utenti *dicono* o *ricordano* della propria esperienza, non il loro comportamento reale davanti all'interfaccia.
+
+### Esperimenti di laboratorio statisticamente significativi
+A volte i progettisti obiettano che un test di usabilità con pochi partecipanti non abbia validità statistica: in realtà lo scopo di un normale test di usabilità è pratico e progettuale (osservare reazioni oggettive davanti al sistema per scovare difetti e correggerli), non dimostrare una legge generale. Quando invece si vuole verificare formalmente una teoria o confrontare soluzioni isolando singole variabili — espressione dell'anima più strettamente **sperimentale** della Human-Computer Interaction — si ricorre agli **esperimenti di laboratorio statisticamente significativi**.
+
+Alcuni esempi classici sono gli studi su:
+- la **leggibilità dei testi a schermo** (dimensione e tipo di font, combinazioni di colori, contrasto ottimale, ecc.);
+- l'**efficacia dei banner pubblicitari** o di specifici layout sulle pagine web.
+
+A differenza dei normali test di usabilità, questi esperimenti richiedono una **metodologia scientifica rigorosa** (definizione formale delle ipotesi, controllo delle variabili, scelta di un campione ampio e statisticamente rappresentativo e analisi statistica dei dati) che qui non trattiamo nel dettaglio.
+
+#### Leggibilità oggi: il caso iOS 26 (2025)
+Un caso recente legato proprio alla leggibilità si è verificato nel **2025**, quando **Apple ha presentato iOS 26** introducendo un nuovo linguaggio grafico basato su **trasparenze e sfocature** (*Liquid Glass*). Subito dopo le prime versioni di prova, utenti ed esperti di accessibilità hanno segnalato testi meno leggibili e un **contrasto insufficiente** in diverse schermate; Apple è quindi corsa ai ripari attenuando le trasparenze durante la fase beta e rimandando alle impostazioni di accessibilità del sistema.
+
+Con il metodo sperimentale un problema di questo tipo si studia partendo dalla **formulazione di un'ipotesi** precisa (ad esempio ipotizzando che *una maggiore trasparenza dello sfondo porti a una lettura più lenta o a più errori*). Alla luce dell'ipotesi si seleziona un **campione variegato** che includa persone con e senza difficoltà visive e se ne misurano le prestazioni nelle diverse varianti dell'interfaccia, eseguendo infine un **confronto statistico** tra le condizioni per verificare se la differenza sia realmente significativa.
+
+### Controllo delle risposte fisiologiche
+Un'ulteriore tecnica consiste nel rilevare le reazioni fisiche e involontarie dell'utente mentre interagisce con il sistema, utilizzando apparecchiature dedicate. In particolare ci si concentra sul tracciamento dei **movimenti oculari** (vedi [[7 - Interaction Design]]) e sulla misurazione di parametri fisiologici legati allo sforzo mentale e alle **reazioni emotive**, come la **sudorazione** (conduttanza cutanea), l'**attività cardiaca**, l'attività cerebrale (studiata anche nelle ricerche sul **sonno**) e il **tono muscolare**.
+
+Oggi l'analisi delle risposte fisiologiche si basa soprattutto su quattro elementi:
+- **Eye tracking diffuso**: strumenti ormai accessibili per tracciare fissazioni, percorsi dello sguardo e mappe di calore;
+- **Sensori indossabili**: dispositivi di uso comune come gli *smartwatch*, utili per monitorare battito cardiaco e indicatori di stress in modo poco invasivo;
+- **EEG portatili**: dispositivi leggeri usati nella ricerca per stimare il **carico cognitivo** dell'utente durante l'interazione;
+- **Uso con cautela (privacy e GDPR)**: i dati biometrici e fisiologici rientrano nelle **categorie particolari di dati previste dall'art. 9 del GDPR** e richiedono quindi **consenso esplicito**, raccolta dei **dati minimi indispensabili** e un'**interpretazione prudente** dei risultati.
+
 ## Classificazione dei problemi
-A prescindere dalla tecnica di valutazione dei problemi utilizzata, i problemi individuati dovranno essere classificati sulla base della loro importanza:
-- Problema irrilevante
-- Problema secondario
-- Problema rilevante
-- Problema bloccante, deve necessariamente essere risolto prima che il sistema venga rilasciato
-## Gravità e accessibilità
-L'european accessibility act, dal 28 giugno 2025 questa direttiva che riguarda gli e-commerce, servizi bancari, biglietteria e trasprti, ecc...
-I servizi già offerti prima di quella data hanno un periodo di transizione fino al 2030.
+A prescindere dalla tecnica di valutazione adottata, tutti i problemi di usabilità individuati devono essere classificati in base alla loro importanza e gravità:
+- **Problema irrilevante**: imperfezione minima o puramente estetica che non ostacola l'uso del sistema.
+- **Problema secondario**: difficoltà lieve o sporadica, superabile dall'utente con poco sforzo.
+- **Problema rilevante**: ostacolo significativo che rallenta o complica sensibilmente l'interazione, pur senza impedirla del tutto.
+- **Problema bloccante**: difetto critico che impedisce all'utente di portare a termine il compito e che **deve essere necessariamente risolto prima del rilascio del sistema**.
 
-Un problema che impedisce a chi usa uno screen reader di completare un acquisto non è secondario è **bloccante**.
-Per esempio un pulsante paga senza eticheta accessibile o un testo con contrasto insufficente è bloccante per l'utilizzatore.
+### Gravità e accessibilità
+Dal **28 giugno 2025** è entrato in applicazione l'**European Accessibility Act (EAA)** (vedi [[10 - Accessibilità]]), la direttiva europea che estende gli obblighi di accessibilità ai servizi digitali del settore privato come **e-commerce, servizi bancari, biglietteria e trasporti** (prevedendo un periodo di transizione fino al **2030** per i servizi già attivi prima di quella data).
+
+>[!IMPORTANT] Barriere di accessibilità = problemi bloccanti
+>Un problema che impedisce a chi utilizza uno *screen reader* (o altre tecnologie assistive) di completare un acquisto **non è un problema secondario: è un problema bloccante**. Ad esempio, un pulsante *"Paga"* privo di etichetta accessibile oppure un testo essenziale con contrasto insufficiente bloccano del tutto l'utente e devono essere risolti obbligatoriamente prima del rilascio.
