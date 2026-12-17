@@ -162,9 +162,9 @@ Mentre nel consenso informato:
 viene registrato lo schermo, voce, volto. Per quale scopo e per quanto tempo si conservano i dati. Chi potrà vedere le registrazioni e ha il diritto di interrompere in qualsiasi momento, senza conseguenze.
 Nessun dato non necessario, per esempio nessun dato sulla salute.
 
-Esecuzione del test:
+Esecuzione del test si vide in:
 - briefing agli utenti
 - conduzione del test
 - intervista indivuduale o focus grup finale
-
-Slide 29
+### Briefing agli utenti
+Mentre 
