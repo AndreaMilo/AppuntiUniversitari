@@ -183,3 +183,4 @@ Per questo è utile predisporre un questionario ad uso dell'intervistatore.
 
 Al termine di questo risultato si analizzano i dettagli dei dati e della registrazione, elencando i singoli problemi, e loro gravità. Si stipula un elenco degli interventi suggeriti e le loro priorità. Tutto questo verrà poi sulla stesura del rapporto di valutazione.
 ### Altre tecniche basate sul'utente
+Altre tecniche basate sull'utente sono le inchieste, 
