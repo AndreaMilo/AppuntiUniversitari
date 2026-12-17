@@ -21,3 +21,4 @@ Qui raccoglierò tutti i miei appunti, divisi per materie e argomenti. La strutt
 
 ---
 # TODO LIST DI APPUNTI
+12 di IUM
