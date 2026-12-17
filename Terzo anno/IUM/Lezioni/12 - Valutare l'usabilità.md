@@ -1,4 +1,4 @@
-Nei **test di usabilità** (tecnica *user-based* tipica anche della valutazione di progetto, vedi [[9 - Metodi di valutazione dell'usabilità]]), un campione rappresentativo di utenti utilizza il sistema — o un suo prototipo — in un ambiente controllato sotto l'osservazione di valutatori esperti, i quali raccolgono dati oggettivi e soggettivi sull'interazione per individuare le criticità e trarne le conclusioni progettuali.
+  Nei **test di usabilità** (tecnica *user-based* tipica anche della valutazione di progetto, vedi [[9 - Metodi di valutazione dell'usabilità]]), un campione rappresentativo di utenti utilizza il sistema — o un suo prototipo — in un ambiente controllato sotto l'osservazione di valutatori esperti, i quali raccolgono dati oggettivi e soggettivi sull'interazione per individuare le criticità e trarne le conclusioni progettuali.
 
 ## Tipologie di test di usabilità
 A seconda di come vengono formulate le richieste sottoposte ai partecipanti, i test di usabilità si dividono in due tipologie principali:
