@@ -186,4 +186,22 @@ Al termine di questo risultato si analizzano i dettagli dei dati e della registr
 Altre tecniche basate sull'utente sono le inchieste, che si dividono in questionari online, focus group, interviste individuali.
 Queste tecniche non possono sostituire i test di usabilità però.
 
-Un ulteriore tecnica sono gli esperimenti 
+Un ulteriore tecnica sono gli esperimenti di laboratorio statisicamente signficativi.
+Degli esempi di esperimenti di laboratorio:
+- Leggibilità di testi sul video dimensioni font, tipo di font, colori, ottimali ecc...
+- Efficacia dei banner pubblicitari su pagine web.
+
+Richiedono una metodoogia rigorosoa che qui non trattiamo, come scelta del camione e definizione delle ipotesi.
+### Leggibilità oggi
+Nel 2025 iOS rilascia Apple 26, con un nuovo linguaggio basato su trapsarenze e sfocature. Gli utenti ed esperti di accessibilità segnalano testi meno leggibili e contrasto insufficente in alcune schermate.
+Apple quindi modifica il design durante la beta e rimanda alle impostazioni di accessiblità.
+
+Questo lo si nota tramite la formulazione di ipotesi, si ipotizza che più trasparenza possa portare a una lettura più lenta. Alla luce dell'ipotesi si prende un campione di persone con e senza difficoltà diverse e le si analizza eseguendo un confronto statico tra le condizioni.
+### Controllo di risposte fisiologiche
+Le risposte fisiologiche sono notabili tramite l'utilizzo di alcune apparecchiature che permettono di condurre test relativi all'interazione dell'utente con il sistema, a livello fisico. In particolare ci si basa sui movimenti oculari e le apparecchiature per il rilevaento di reazioni emotive, come la sudorazione, l'attività cardiaca, il sonno e il tono muscolare.
+
+Oggi le risposte fisilogiche si basano su queste 4:
+- Eye tracking diffuso
+- Sensori indossabili: come gli smartwatch
+- EEG portatili: strumenti di ricerca che stimano il carico cognitivo durante l'interazione.
+- Con cautela: 
