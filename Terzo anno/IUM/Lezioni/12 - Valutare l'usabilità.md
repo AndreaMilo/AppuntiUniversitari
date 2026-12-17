@@ -170,3 +170,7 @@ Esecuzione del test si vide in:
 Mettere gli utenti a proprio agio, per ridurre al massimo lo stress da esame, comporta anche spiegare loro che lo scopo è di provare il sistema, non l'utente in se e che quindi le registrazioni effettuate verranno fatte ai sensi della politica sulla privacy.
 Gli sarà successivamente fornito un elenco coi campi scritti degli scenari o delle task.
 #### Ruolo del facilitatore
+Il facilitatore deve usare delle frasi che guidino l'utente durante un test di usabilità di tipo think aloud di questo tipo:
+- "a cosa stai pensando?"
+- "non scorragiarti, tenta ancora"
+Non devi fare domande che possano mirare direttamente 
