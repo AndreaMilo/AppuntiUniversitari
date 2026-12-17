@@ -206,4 +206,13 @@ Oggi le risposte fisilogiche si basano su queste 4:
 - EEG portatili: strumenti di ricerca che stimano il carico cognitivo durante l'interazione.
 - Con cautela: i dati biometrici sono categorie particolari per il GDPR (art.9) consenso esplicito, dati minimi, interpetazione prudente.
 ## Classificazione dei problemi
-I problemi 
+A prescindere dalla tecnica di valutazione dei problemi utilizzata, i problemi individuati dovranno essere classificati sulla base della loro importanza:
+- Problema irrilevante
+- Problema secondario
+- Problema rilevante
+- Problema bloccante, deve necessariamente essere risolto prima che il sistema venga rilasciato
+## Gravità e accessibilità
+L'european accessibility act, dal 28 giugno 2025 questa direttiva che riguarda gli e-commerce, servizi bancari, biglietteria e trasprti, ecc...
+I servizi già offerti prima di quella data hanno un periodo di transizione fino al 2030.
+
+Un problema 
