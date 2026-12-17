@@ -205,3 +205,5 @@ Oggi le risposte fisilogiche si basano su queste 4:
 - Sensori indossabili: come gli smartwatch
 - EEG portatili: strumenti di ricerca che stimano il carico cognitivo durante l'interazione.
 - Con cautela: i dati biometrici sono categorie particolari per il GDPR (art.9) consenso esplicito, dati minimi, interpetazione prudente.
+## Classificazione dei problemi
+I problemi 
