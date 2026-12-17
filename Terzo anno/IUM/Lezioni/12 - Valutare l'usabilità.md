@@ -178,4 +178,4 @@ Non bisogna fare domande che possano mirare direttamente all'interazione col tes
 - "perché hai cliccato lì?"
 Non bisogna fare interferenza cognitiva del think-aloud
 ## Intervista o focus del group finale
-Il gruppo al termine delle intervista 
+Il gruppo al termine delle intervista deve riunirsi per discutere 
