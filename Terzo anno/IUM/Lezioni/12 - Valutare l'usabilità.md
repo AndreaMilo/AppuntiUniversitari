@@ -167,4 +167,6 @@ Esecuzione del test si vide in:
 - conduzione del test
 - intervista indivuduale o focus grup finale
 ### Briefing agli utenti
-Mettere gli utenti a proprio agio, per ridurre al massimo lo stress da esame
+Mettere gli utenti a proprio agio, per ridurre al massimo lo stress da esame, comporta anche spiegare loro che lo scopo è di provare il sistema, non l'utente in se e che quindi le registrazioni effettuate verranno fatte ai sensi della politica sulla privacy.
+Gli sarà successivamente fornito un elenco coi campi scritti degli scenari o delle task.
+#### Ruolo del facilitatore
