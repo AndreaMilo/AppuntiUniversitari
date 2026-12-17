@@ -215,4 +215,5 @@ A prescindere dalla tecnica di valutazione dei problemi utilizzata, i problemi i
 L'european accessibility act, dal 28 giugno 2025 questa direttiva che riguarda gli e-commerce, servizi bancari, biglietteria e trasprti, ecc...
 I servizi già offerti prima di quella data hanno un periodo di transizione fino al 2030.
 
-Un problema 
+Un problema che impedisce a chi usa uno screen reader di completare un acquisto non è secondario è **bloccante**.
+Per esempio un pulsante paga senza eticheta accessibile o un testo con contrasto insufficente è bloccante per l'utilizzatore.
