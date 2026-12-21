@@ -87,3 +87,30 @@ Con JavaScript una pagina web non è solo una scheda statica da leggere, ma dive
 ### Struttura semantica della pagina html5
 Con la semantica di html5 si attribuisce una nuova struttura che non si basa più sull'uso dei blocchi di contenitore generici precedenti (ovvero racchiudere le istruzioni di un area tra i `div`).
 
+- **Prima (HTML4/XHTML)**: La pagina veniva suddivisa mediante contenitori generici del tipo `<div id="header">`, `<div id="nav">`, `<div class="post">`, `<div id="footer">`.
+- **Dopo (HTML5)**: Ogni area della pagina ha un tag dedicato con valore semantico proprio.
+#### Intestazione del Documento
+- **Doctype Semplificato**:
+    ```
+    <!DOCTYPE html>
+    ```
+    _(In HTML4 la dichiarazione era verbosa e complessa)_.
+- **Intestazione `<head>` e META Tag**:
+    Contiene le impostazioni che non vengono visualizzate direttamente nella pagina ma servono al browser e ai motori di ricerca:
+    ```
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="Esercizio di IUM">
+        <meta name="keywords" content="HTML5, CSS3, IUM, Universita">
+        <meta name="author" content="Nome Studente">
+        <title>Titolo della Pagina</title>
+    </head>
+    ```
+#### Nuovi tag
+1. `Article`: rappresenta un contenuto autonomo e indipendente dalla pagina, concepito per esser distribuito o riutlizzato
+   ![[Pasted image 20261221151853.png]]
+2. `Header`: rappresenta l'intestazione di una pagina o di una singola sezione. Può essere presente più volte all'interno del medesimo documento
+   ![[Pasted image 20261221152204.png]]
+3. `Section`: 
+4. `Aside`:
+5. `Footer`:
