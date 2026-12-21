@@ -111,6 +111,6 @@ Con la semantica di html5 si attribuisce una nuova struttura che non si basa pi�
    ![[Pasted image 20261221151853.png]]
 2. `Header`: rappresenta l'intestazione di una pagina o di una singola sezione. Può essere presente più volte all'interno del medesimo documento
    ![[Pasted image 20261221152204.png]]
-3. `Section`: 
+3. `Section`: Indica una sezione generica all'interno del documento, 
 4. `Aside`:
 5. `Footer`:
