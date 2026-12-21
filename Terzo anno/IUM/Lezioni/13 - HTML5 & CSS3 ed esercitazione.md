@@ -1,0 +1,180 @@
+## Punti tipici che appaiono all'esame
+Sia nelle domande aperte che in quelle chiuse sono presenti questi punti fondamentali da tenere a mente prima di spiegare cos'è l'HTML:
+- In HTML5 l'attributo `type` dell'elemento `<input>` è stato esteso fino a supportare **23 tipologie di campi di input**, diversamente dall'HTML4 dove erano 10.
+- Il tag `<footer>` contiene tutti i contenuti visualizzati in fondo alla pagina o a una sua sezione.
+- I **microdata** sono metadati non visibili all'utente che servono a enfatizzare la semantica della pagina, migliorando l'indicizzazione nei motori di ricerca (SEO).
+  Per esempio, immaginiamo di avere la seguente pagina web con le informazioni di una persona o di un libro:
+  ```html
+  <div>
+      <h1>Informatica Teorica</h1>
+      <p>Autore: Mario Rossi</p>
+      <p>Prezzo: 25.00€</p>
+  </div>
+  ```
+  Un utente umano capisce subito che *"Informatica Teorica"* è il titolo di un libro, *"Mario Rossi"* è l'autore e *"25.00 €"* è il prezzo.
+  Tuttavia, per un motore di ricerca (come Google) o uno strumento automatico, questo è solo **testo generico** contenuto in tag generici (`<h1>`, `<p>`). Il computer non "sa" con certezza se Mario Rossi sia l'autore, il personaggio principale di una storia o un cliente. Per questo si ricorre ai **microdata**, che aggiungono particolari attributi (`itemscope`, `itemtype`, `itemprop`) ai tag HTML esistenti: **non cambiano l'aspetto visivo** della pagina per l'utente, ma danno al motore di ricerca la **semantica esatta** di ciascun dato.
+  ```html
+  <!-- itemscope indica che questo blocco descrive un elemento specifico -->
+  <!-- itemtype definisce il "tipo" di elemento, in questo caso un Libro (Book) -->
+  <div itemscope itemtype="https://schema.org/Book">
+
+      <!-- itemprop="name" indica che questo è il titolo del libro -->
+      <h1 itemprop="name">Informatica Teorica</h1>
+
+      <!-- itemprop="author" indica che questo è l'autore -->
+      <p>Autore: <span itemprop="author">Mario Rossi</span></p>
+
+      <!-- itemprop="offers" indica l'offerta commerciale / prezzo -->
+      <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+          <p>Prezzo: <span itemprop="price">25.00</span> <meta itemprop="priceCurrency" content="EUR">€</p>
+      </div>
+
+  </div>
+  ```
+  In questo modo il motore di ricerca capisce che il tipo di oggetto è un libro e la pagina può comparire in un **Rich Snippet**, mostrando risultati migliori.
+- Il tag `<audio>` consente di inserire un file audio all'interno della pagina riproducendolo tramite un player integrato; la compatibilità dei formati dipende dal **dispositivo/browser** utilizzato dall'utente.
+- Il tag `<canvas>` crea una tela grafica sulla quale si possono realizzare animazioni di elementi tramite le funzioni di **JavaScript**.
+- **Style CSS3**: un codice di stile definito **inline** (cioè direttamente all'interno di un tag HTML con l'attributo `style`) **sovrascrive** lo stile definito in un foglio esterno o nella sezione `<head>`.
+  In CSS3 abbiamo inoltre i **selettori**, che possono essere:
+  - `.name` (con il punto): seleziona tutti gli elementi HTML appartenenti alla **classe** `name`.
+  - `#name` (con il cancelletto): seleziona l'unico elemento avente l'**ID** `name`.
+  - `tag` (solo nome del tag): seleziona tutti gli elementi di quel determinato **tipo di tag** (es. `p`, `h1`).
+### Cos'è una classe e cos'è un ID
+Per approfondire queste differenze si può fare riferimento a [W3Schools](https://www.w3schools.com/html/), il sito più famoso su cui andare ad apprendere tutta la logica di HTML.
+
+>[!NOTE] ID
+>L'ID è un **identificatore unico**. Funziona esattamente come il codice di una matricola: all'interno di una pagina HTML non possono esistere due elementi con lo stesso ID.
+
+- **Utilizzo tipico**: si usa per identificare elementi unici e strutturali della pagina (es. la barra di navigazione principale, la form di login, il piè di pagina principale).
+- **Sintassi CSS**: nel foglio di stile CSS si seleziona preceduto dal simbolo del **cancelletto (`#`)**.
+
+![[Pasted image 20261221140211.png]]
+
+>[!NOTE] La classe
+>Una classe è un'**etichetta di gruppo**. Funziona come una categoria e può essere usata su più elementi; uno stesso elemento può avere più classi.
+
+Si usa quando più elementi (anche diversi tra loro) devono condividere lo stesso stile visivo o lo stesso comportamento (es. tutti i bottoni del sito, tutti i paragrafi evidenziati, tutte le immagini con bordo). Nel foglio di stile CSS si seleziona preceduta dal **punto (`.`)**.
+
+![[Pasted image 20261221144420.png]]
+
+In termini di **priorità CSS (specificità)**, le regole definite tramite **ID** sono più "forti" di quelle definite tramite **classe**.
+Se lo stesso elemento ha uno stile definito sia tramite ID che tramite classe e le due regole vanno in conflitto (es. `#testo { color: red; }` e `.testo { color: blue; }`), prevarrà lo stile indicato dall'**ID** (diventerà rosso).
+## Evoluzione e vantaggi di HTML5
+Agli esordi del Web, le pagine erano costituite da semplici ipertesti testuali. Con l'aumento delle prestazioni della rete e il cambiamento delle esigenze degli utenti, i contenuti multimediali complessi venivano integrati tramite plugin proprietari (es. **Adobe Flash**). Nel 2014 il W3C ha rilasciato lo standard **HTML5**, abbandonando i plugin esterni a favore di soluzioni native, più leggere ed efficienti.
+
+I vantaggi fondamentali di HTML5 sono:
+- **Interattività nativa**: gestione di animazioni, audio e video senza l'uso di plugin esterni.
+- **Pulizia del codice**: sintassi snella che migliora la velocità di caricamento e la leggibilità da parte dei motori di ricerca.
+- **Semantica intuitiva**: i tag definiscono le porzioni strutturali del documento (`<header>`, `<nav>`, `<article>`, `<section>`, `<footer>`).
+- **Form efficaci**: controlli e validazioni native dei dati nei campi di input senza dover richiamare script JS esterni.
+- **Compatibilità cross-browser**: supporto uniforme garantito dai moderni browser desktop e mobile.
+- **Cache non in linea**: possibilità di visualizzare il sito web (in parte) anche senza connessione a Internet.
+- **Abbandono dei tradizionali cookie**: introduzione di `LocalStorage` e `SessionStorage` per salvare dati in locale con maggiore velocità, capacità e sicurezza.
+- **Geolocalizzazione**: funzionalità nativa utilizzabile in qualsiasi punto della pagina per definire la posizione.
+- **SEO**: informazioni semantiche strutturate nei dati di ricerca che aggiungono dettagli oltre ai classici tag `title` e `description`.
+- **Fogli di stile moderni (CSS3)**: gestione nativa di elementi estetici come bordi arrotondati, sfumature, ombreggiature ed effetti di transizione.
+
+>[!NOTE] Nota di Andrea
+>Alcuni plugin come Bootstrap lo facevano al tempo, ora è integrato.
+
+### JavaScript
+**JavaScript (JS)** è il **linguaggio di programmazione del Web** che rende le pagine HTML **dinamiche e interattive**.
+Per capire la differenza all'interno di un sito web:
+- **HTML** crea la **struttura** (lo "scheletro": testi, titoli, immagini).
+- **CSS** definisce lo **stile** (l'estetica: colori, font, layout).
+- **JavaScript** aggiunge il **comportamento** (la "mente": cosa succede quando l'utente interagisce).
+
+Con JavaScript una pagina web non è solo una scheda statica da leggere, ma diventa un'applicazione attiva in grado di:
+1. **Rendere la pagina reattiva agli eventi**: mostrare menu a comparsa al click, validare i form prima dell'invio, creare animazioni o gallerie di immagini.
+2. **Aggiornare i contenuti in tempo reale**: modificare testi, colori o immagini senza dover ricaricare l'intera pagina (es. la chat che riceve un nuovo messaggio).
+3. **Disegnare sul `<canvas>`**: controllare pixel per pixel la "tela" grafica di HTML5 per creare grafici interattivi, mappe o videogiochi nel browser.
+### Struttura semantica della pagina HTML5
+Con la semantica di HTML5 si attribuisce una nuova struttura che non si basa più sull'uso dei blocchi contenitore generici precedenti (ovvero racchiudere gli elementi di un'area tra i tag `<div>`):
+- **Prima (HTML4/XHTML)**: la pagina veniva suddivisa mediante contenitori generici del tipo `<div id="header">`, `<div id="nav">`, `<div class="post">`, `<div id="footer">`.
+- **Dopo (HTML5)**: ogni area della pagina ha un tag dedicato con valore semantico proprio.
+#### Intestazione del documento
+- **Doctype semplificato**:
+  ```html
+  <!DOCTYPE html>
+  ```
+  *(In HTML4 la dichiarazione era verbosa e complessa).*
+- **Intestazione `<head>` e meta tag**: contiene le impostazioni che non vengono visualizzate direttamente nella pagina, ma servono al browser e ai motori di ricerca:
+  ```html
+  <head>
+      <meta charset="UTF-8">
+      <meta name="description" content="Esercizio di IUM">
+      <meta name="keywords" content="HTML5, CSS3, IUM, Universita">
+      <meta name="author" content="Nome Studente">
+      <title>Titolo della Pagina</title>
+  </head>
+  ```
+#### Nuovi tag
+1. `<article>`: rappresenta un contenuto autonomo e indipendente dalla pagina, concepito per essere distribuito o riutilizzato.
+   ![[Pasted image 20261221151853.png]]
+2. `<header>`: rappresenta l'intestazione di una pagina o di una singola sezione. Può essere presente più volte all'interno del medesimo documento.
+   ![[Pasted image 20261221152204.png]]
+3. `<section>`: indica una sezione generica all'interno del documento, utilizzata per raggruppare argomenti omogenei. Di norma contiene un titolo esplicativo iniziale per identificare la sezione.
+   ![[Pasted image 20261221174936.png]]
+4. `<aside>`: racchiude informazioni secondarie collegate al contenuto principale, come barre laterali, box con note correlate e pubblicità.
+   ![[Pasted image 20261221175052.png]]
+5. `<footer>`: contiene le informazioni di piè di pagina, sia generali (come il copyright del sito) che specifiche della sezione, come le note legali, i contatti, ecc.
+   ![[Pasted image 20261221175136.png]]
+## Gestione dei contenuti e dei Web Form
+L'elemento `<figure>` raggruppa contenuti autonomi come illustrazioni, diagrammi, foto o blocchi di codice. Il tag `<figcaption>` definisce la didascalia esplicativa visibile associata.
+
+```html
+<figure>
+    <img src="sede-dipartimento.jpg" alt="Dipartimento di Informatica" title="Sede del DIB" width="400" height="200" />
+    <figcaption>Vista esterna della sede del Dipartimento.</figcaption>
+</figure>
+```
+### Elementi di input
+HTML5 introduce il controllo nativo dei dati inseriti nei form direttamente dal browser, evitando funzioni di controllo scritte a mano in JS.
+
+Ad esempio, il campo di input per l'email (**`input type="email"`**) verifica automaticamente che la stringa inserita rispetti la sintassi di un indirizzo e-mail valido prima dell'invio del modulo. L'attributo booleano `multiple` consente l'inserimento di più indirizzi.
+```html
+<form name="registrazione" method="post" action="/send">
+    <label>Email:
+        <input type="email" name="email" placeholder="nome@dominio.it" required>
+    </label>
+    <input type="submit" value="Registrati">
+</form>
+```
+
+Il tipo di input di ricerca (**`input type="search"`**) è un campo di ricerca che, in base all'interfaccia utente o al browser, aggiunge una "X" per azzerare il testo inserito o mostra bordi arrotondati.
+```html
+<form name="ricerca" method="post" action="/search">
+    <label>Cerca:
+        <input type="search" name="keyword" placeholder="HTML5, CSS3..." required maxlength="50" autocomplete="on">
+    </label>
+    <input type="submit" value="Ricerca">
+</form>
+```
+### Contenuti multimediali
+Per quanto riguarda il campo audiovisivo, HTML5 mette a disposizione tag nativi propri:
+- **`<audio>`**: integra un lettore audio nativo.
+  ```html
+  <audio controls>
+      <source src="audio.mp3" type="audio/mpeg">
+      Il tuo browser non supporta l'elemento audio.
+  </audio>
+  ```
+- **`<canvas>`**: elemento contenitore utilizzabile come "superficie da disegno" tramite script JavaScript: `<canvas id="myCanvas" width="200" height="100"></canvas>`.
+## CSS3 e fogli di stile
+Il CSS3 usa uno stile a **cascata**, ovvero indica la gerarchia con cui il browser applica le regole di stile quando un medesimo elemento è associato a più definizioni.
+Chi sta sopra nella gerarchia prevale riversandosi su chi sta sotto. La gerarchia segue queste regole:
+- Lo stile **inline**: è il primo per priorità e sovrascrive gli altri.
+- Lo stile **interno**: è quello definito nel tag `<style>` dentro la sezione `<head>`.
+- Lo stile **esterno**: è quello definito in un file `.css` collegato a monte del file HTML tramite `<link rel="stylesheet">`.
+
+![[Pasted image 20261221180301.png]]
+## Collegamenti con l'usabilità dal libro (*Facile da usare*)
+Il libro di riferimento del corso (*Facile da usare* di Roberto Polillo, 2010) è antecedente al rilascio ufficiale dello standard HTML5 (2014) e non tratta quindi i singoli tag HTML5, ma collega HTML, CSS e progettazione web a tre aspetti importanti per l'usabilità:
+- **Struttura semantica e accessibilità (W3C/WAI)**: le raccomandazioni del **W3C** (e della sua iniziativa *WAI*, vedi [[10 - Accessibilità]]) rappresentano gli standard di riferimento per le tecnologie del Web. Una pagina web non strutturata in modo ottimale può risultare formalmente accessibile tramite un *lettore di schermo* (*screen reader*), ma faticosa e poco usabile da navigare: per questo in HTML5 sono fondamentali i tag semantici, l'attributo `alt` nelle immagini e il tag `<label>` nei form.
+- **Usabilità dei Web Form e input vincolati**: nella progettazione delle form sul Web il libro raccomanda di descrivere sempre il formato atteso, imporre **input vincolati** per prevenire gli errori di digitazione (vedi [[8 - Gestione degli errori]]) e mostrare eventuali messaggi di errore subito vicino al campo errato senza cancellare i dati già compilati. I nuovi `type` di `<input>` in HTML5 (es. `email`, `date`, `number`) e attributi come `placeholder` e `required` permettono di applicare nativamente queste linee guida.
+- **Proprietà CSS per la tipografia digitale e la leggibilità**: nel capitolo sulla progettazione del testo (Cap. 13), il libro adotta la nomenclatura **CSS** per definire le proprietà che regolano la leggibilità fisica (*legibility*) a schermo:
+  - **Proprietà del font**: `font-style` (`normal`, `italic`, `oblique`), `font-variant` (`normal`, `small-caps`), `font-weight` (`bold`) e `font-size` (corpo del carattere, consigliato non inferiore a 12 pt a video).
+  - **Proprietà del testo**: `text-decoration` (sul Web la sottolineatura `underline` va riservata **esclusivamente ai link** per evitare ambiguità), `letter-spacing`, `word-spacing`, `text-align`, `text-indent` e `line-height` (interlinea).
+  - **Evoluzione dei font sul Web**: prima di CSS3 i siti potevano usare quasi solo la decina di *screen-font* già preinstallati sui computer degli utenti (come *Verdana*, *Arial* o *Georgia*), limite poi superato in CSS3 con il caricamento diretto dei font dal server (*Web Fonts* tramite `@font-face`).
+## Ripasso per l'esame
+![[Pasted image 20261221180404.png]]
