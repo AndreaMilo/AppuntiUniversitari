@@ -85,3 +85,5 @@ Con JavaScript una pagina web non è solo una scheda statica da leggere, ma dive
 2. **Aggiornare i contenuti in tempo reale**: modificare testi, colori o immagini senza dover ricaricare l'intera pagina (es. la chat che riceve un nuovo messaggio).
 3. **Disegnare sul `<canvas>`**: controllare pixel per pixel la "tela" grafica di HTML5 per creare grafici interattivi, mappe o videogiochi nel browser.
 ### Struttura semantica della pagina html5
+Con la semantica di html5 si attribuisce una nuova struttura che non si basa più sull'uso dei blocchi di contenitore generici precedenti (ovvero racchiudere le istruzioni di un area tra i `div`).
+
