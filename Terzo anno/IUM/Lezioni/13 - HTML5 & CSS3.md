@@ -41,7 +41,7 @@ Sia nelle domande aperte che chiuse sono presenti questi punti fondamentali da t
 	- `#name` (con il cancelletto): seleziona l'unico elemento avente l'**ID** `name`.
 	- `tag` (solo nome del tag): seleziona tutti gli elementi di quel determinato **tipo di tag** (es. `p`, `h1`).
 ### Cos'è una classe cosa è un ID
-Secondo w3school il sito più famoso su cui andare ad apprendere tutta la logica di html.
+Secondo w3school [Inserire link cliccabile di W3S] il sito più famoso su cui andare ad apprendere tutta la logica di html.
 >[!NOTE] ID
 > L'ID è un **identificatore unico**. Funziona esattamente come il codice di una matricola, all'intero  di una pagina HTML non possono esistere due elementi con lo stesso ID.
 
@@ -111,6 +111,62 @@ Con la semantica di html5 si attribuisce una nuova struttura che non si basa pi�
    ![[Pasted image 20261221151853.png]]
 2. `Header`: rappresenta l'intestazione di una pagina o di una singola sezione. Può essere presente più volte all'interno del medesimo documento
    ![[Pasted image 20261221152204.png]]
-3. `Section`: Indica una sezione generica all'interno del documento, 
-4. `Aside`:
-5. `Footer`:
+3. `Section`: Indica una sezione generica all'interno del documento, utilizzata per raggruppare argomenti omogenei. Di norma contiene un titolo esplicativo iniziale, per identificare una canzone
+   ![[Pasted image 20261221174936.png]]
+4. `Aside`: racchiude informazioni secondarie collegate al contenuto principale, come barre laterali, box con note correlate e pubblicità
+   ![[Pasted image 20261221175052.png]]
+5. `Footer`: Cotneien le informazioni di piè di pagina, sia generali come il copywright del sito che le noti legali della sezione, i contatti ecc...
+   ![[Pasted image 20261221175136.png]]
+## Gestione dei contenuti e dei Web Form
+L'elemento `<figure>` raggruppa contenuti autonomi come illustrazioni, diagrammi, foto o blocchi di codice. Il tag `<figcaption>` definisce la didascalia esplicativa visibile associata.
+
+``` html
+<figure>
+    <img src="sede-dipartimento.jpg" alt="Dipartimento di Informatica" title="Sede del DIB" width="400" height="200" />
+    <figcaption>Vista esterna della sede del Dipartimento.</figcaption>
+</figure>
+```
+#### Elementi di input
+HTML5 introduce il controllo nativo dei dati inseriti nei form direttamente dal browser, evitando funzioni scritte a mano di Js di controllo.
+
+Ad esempio il campo di input per l'email: **`input type="email"`**, verifica automaticamente che la stringa inserita rispetti la sintassi di un indirizzo e-mail valido prima dell'invio del modulo. L'attributo booleano `multiple` consente l'inserimento di più indirizzi.
+```html
+<form name="registrazione" method="post" action="/send">
+    <label>Email:
+        <input type="email" name="email" placeholder="nome@dominio.it" required>
+    </label>
+    <input type="submit" value="Registrati">
+</form>
+```
+
+Il tipo di input di ricerca:  `input type="search"` è un campo di ricerca che, in base all'interfaccia utente/browser, aggiunge una "X" per azzerare il testo inserito o mostra bordi arrotondati.
+```html
+<form name="ricerca" method="post" action="/search">
+    <label>Cerca:
+        <input type="search" name="keyword" placeholder="HTML5, CSS3..." required maxlength="50" autocomplete="on">
+    </label>
+    <input type="submit" value="Ricerca">
+</form>
+```
+#### Contenuti Multimediali
+Per quanto riguarda il campo audio-visivo HTML5 lo divide in tag già autoctoni suoi:
+- **`<audio>`**: Integra un lettore audio nativo.
+  ```html
+<audio controls>
+    <source src="audio.mp3" type="audio/mpeg">
+    Il tuo browser non supporta l'elemento audio.
+</audio>
+  ```
+
+- **`<canvas>`**: Elemento contenitore utilizzabile come "superficie da disegno" tramite script JavaScript. `<canvas id="myCanvas" width="200" height="100"></canvas>`
+## CSS3 e Fogli di Stile
+Il CSS3 usa uno stile a **cascata**, ovvero indica la gerarchia con cui il browser applica le regole di stile quando un medesimo elemento è associato a più definizioni.
+Chi sta sopra viene applicato per primo riversandosi su chi sta sotto.
+La gerarchia segue queste regole:
+- Lo stile **inline** è il primo e sovrascrive gli altri
+- Lo stile **Interno**, quello definito nel tag `<style>` dentro la sezione di `<head>`
+- Stile **Esterno** è quello collegato al file `.css` che si collega tramite link a monte del file html, `<link rel="stylesheet">`
+
+![[Pasted image 20261221180301.png]]
+## Ripasso per l'esame
+![[Pasted image 20261221180404.png]]
