@@ -48,3 +48,40 @@ Secondo w3school il sito più famoso su cui andare ad apprendere tutta la logica
 - **Utilizzo tipico:** Si usa per identificare elementi unici e strutturali della pagina (es. la barra di navigazione principale, la form di login, il piè di pagina principale).
 - **Sintassi CSS:** Nel foglio di stile CSS si seleziona preceduto dal simbolo del **cancelletto (`#`)**.
 ![[Pasted image 20261221140211.png]]
+
+>[!NOTES] La classe
+> Una classe è un **etichetta di gruppo**. Funziona come una categoria e può essere usata su più elementi. Uno stesso elemento può avere più classi
+
+ Si usa quando più elementi (anche diversi tra loro) devono condividere lo stesso stile visivo o lo stesso comportamento (es. tutti i bottoni del sito, tutti i paragrafi di evidenziamento, tutte le immagini con bordo). Nel foglio di stile CSS si seleziona preceduto dal punto (`.`).
+ ![[Pasted image 20261221144420.png]]
+ In termini di **priorità CSS (specificità)**, le regole definite tramite **ID** sono più "forti" di quelle definite tramite **Classe**.
+Se lo stesso elemento ha uno stile definito sia tramite ID che tramite classe che vanno in conflitto (es. `#testo { color: red; }` e `.testo { color: blue; }`), prevarrà lo stile indicato dall'**ID** (diventerà rosso).
+## Evoluzione e vantaggi di HTML5
+Agli esordi del Web, le pagine erano costituiti da semplici ipertesti testuali. Con l'aumento delle prestazioni della rete e il cambio di esigenze degli utenti, i contenuti multimediali complessi venivano integrati tramite plugin proprietari (es. **Adobe Flash**). Nel 2014 il W3C ha rilasciato lo standard **HTML5**, abbandonando i plugin esterni a favore di soluzioni native, più leggere ed efficienti.
+
+I vabtaggi fondamentali di html5 sono:
+- **Interattività nativa**: gestione di animazioni, audio e video senza l'uso di pulg in esterni
+- **Pulizia del codice**: sintassi snella che migliora la velocità di caricamento e la leggibilità da parte dei motori di ricerca
+- **Semantica intuitiva**: i tag defiscono le porizioni strutturali del documento (`<header>`, `<nav>`, `<article>`, `<section>`, `<footer>`)
+- **Form efficaci**: controlli e validazioni native dei dati nei campi di input senza dover richiamare JS esterni
+- **Compatibilità cross-browser**: supporto uniforme garantito dai moderni browser destkop e mobile
+- **Cache non in linea**: possibilità di visualizzare il sito web (in parte) anche senza internet
+- **Abbandono dei tradiozni cookie**: introduzione di `LocalStorage` e `SessionStorage` per salvare dati in locale con maggiore velocità, capacità e sicurezza.
+- **Geolocalizzazione**: funzionalità nativa utilizzabile in qualsiasi punto della pagina per definire la posizione
+- **SEO**: informazioni semantiche strutturate nei dati di ricerca che aggiungo informazioni oltre ai classici tag title e description
+- **Fogli di stile moderni CSS3**: Gestione nativa di elementi estetici come bordi arrotondati, sfumature, ombreggature ed effetti di transizione. 
+  >[!NOTE] Nota di Andrea 
+  >    Alcuni plug in come bootstrap lo facevano al tempo, ora è integrato
+### JavaScript
+**JavaScript (JS)** è il **linguaggio di programmazione del Web** che rende le pagine HTML **dinamiche e interattive**.
+Per capire la differenza all'interno di un sito web:
+- **HTML** crea la **struttura** (il "scheletro": testi, titoli, immagini).
+- **CSS** definisce lo **stile** (l'estetica: colori, font, layout).
+- **JavaScript** aggiunge il **comportamento** (la "mente": cosa succede quando l'utente interagisce).
+
+Con JavaScript una pagina web non è solo una scheda statica da leggere, ma diventa un'applicazione attiva in grado di:
+
+1. **Rendere la pagina reattiva agli eventi**: mostrare menu a comparsa al click, validare i form prima dell'invio, creare animazioni o gallerie di immagini.
+2. **Aggiornare i contenuti in tempo reale**: modificare testi, colori o immagini senza dover ricaricare l'intera pagina (es. la chat che riceve un nuovo messaggio).
+3. **Disegnare sul `<canvas>`**: controllare pixel per pixel la "tela" grafica di HTML5 per creare grafici interattivi, mappe o videogiochi nel browser.
+### Struttura semantica della pagina html5
