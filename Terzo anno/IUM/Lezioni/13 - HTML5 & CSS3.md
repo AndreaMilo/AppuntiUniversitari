@@ -42,5 +42,9 @@ Sia nelle domande aperte che chiuse sono presenti questi punti fondamentali da t
 	- `tag` (solo nome del tag): seleziona tutti gli elementi di quel determinato **tipo di tag** (es. `p`, `h1`).
 ### Cos'è una classe cosa è un ID
 Secondo w3school il sito più famoso su cui andare ad apprendere tutta la logica di html.
->[!NOTE] Classe VS ID
-> 
+>[!NOTE] ID
+> L'ID è un **identificatore unico**. Funziona esattamente come il codice di una matricola, all'intero  di una pagina HTML non possono esistere due elementi con lo stesso ID.
+
+- **Utilizzo tipico:** Si usa per identificare elementi unici e strutturali della pagina (es. la barra di navigazione principale, la form di login, il piè di pagina principale).
+- **Sintassi CSS:** Nel foglio di stile CSS si seleziona preceduto dal simbolo del **cancelletto (`#`)**.
+![[Pasted image 20261221140211.png]]
