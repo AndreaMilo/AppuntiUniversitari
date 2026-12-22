@@ -223,5 +223,19 @@ La domanda numero uno chiede:
 >- La legge di vicinanza dice che elementi vicini nello spazio vengono percepiti come parte di uno stesso gruppo.
 >- La legge di chiusura dice che la mente completa contorni interrotti o parziali percependo comunque figure chiuse e unitarie.
 
+Ne sussegue il disegno con le leggi di chiusura e vicinanza non rispettati e rispettati:
+![[Pasted image 20261222131020.png]]
+Nella prima metà del foglio:
+- _Violazione vicinanza:_ `Cognome:` è più vicino al campo `[ Mario ]` che al proprio campo `[ Rossi ]`, creando ambiguità.
 
+- _Violazione chiusura:_ linee interrotte incoerenti e scarso allineamento impediscono di percepire `Riepilogo` e `Dati spedizione` come due blocchi separati.
 
+Nella seconda metà del foglio:
+- _Rispetto vicinanza:_ ogni etichetta è adiacente al proprio input, con ampio spazio bianco tra coppie distinte.
+
+- _Rispetto chiusura:_ i due contenitori hanno bordi/allineamenti coerenti (o anche solo angoli accennati) che la mente chiude immediatamente in due unità visive distinte.
+### Domanda n.4
+> Riportare la definizione di UX secondo l'ISO 9241 e discutere brevemente su di essa. Successivamente riportare la definizione di usabilità secondo l'ISO 9126 e la definizione di usabilità data da Jackob Nielsen, confrontandole tra loro e discutendo analogie e differenze. Infine, illustrare i motivi per cui oggi c'è maggior enfasi sull'UX che sull'usabilità
+
+>[!SUCCESS] Risposta
+>
