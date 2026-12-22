@@ -76,7 +76,6 @@ I vantaggi fondamentali di HTML5 sono:
 
 >[!NOTE] Nota di Andrea
 >Alcuni plugin come Bootstrap lo facevano al tempo, ora è integrato.
-
 ### JavaScript
 **JavaScript (JS)** è il **linguaggio di programmazione del Web** che rende le pagine HTML **dinamiche e interattive**.
 Per capire la differenza all'interno di un sito web:
