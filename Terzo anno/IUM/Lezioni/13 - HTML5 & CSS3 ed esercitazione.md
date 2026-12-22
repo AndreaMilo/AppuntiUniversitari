@@ -171,9 +171,22 @@ Chi sta sopra nella gerarchia prevale riversandosi su chi sta sotto. La gerarchi
 Il libro di riferimento del corso (*Facile da usare* di Roberto Polillo, 2010) è antecedente al rilascio ufficiale dello standard HTML5 (2014) e non tratta quindi i singoli tag HTML5, ma collega HTML, CSS e progettazione web a tre aspetti importanti per l'usabilità:
 - **Struttura semantica e accessibilità (W3C/WAI)**: le raccomandazioni del **W3C** (e della sua iniziativa *WAI*, vedi [[10 - Accessibilità]]) rappresentano gli standard di riferimento per le tecnologie del Web. Una pagina web non strutturata in modo ottimale può risultare formalmente accessibile tramite un *lettore di schermo* (*screen reader*), ma faticosa e poco usabile da navigare: per questo in HTML5 sono fondamentali i tag semantici, l'attributo `alt` nelle immagini e il tag `<label>` nei form.
 - **Usabilità dei Web Form e input vincolati**: nella progettazione delle form sul Web il libro raccomanda di descrivere sempre il formato atteso, imporre **input vincolati** per prevenire gli errori di digitazione (vedi [[8 - Gestione degli errori]]) e mostrare eventuali messaggi di errore subito vicino al campo errato senza cancellare i dati già compilati. I nuovi `type` di `<input>` in HTML5 (es. `email`, `date`, `number`) e attributi come `placeholder` e `required` permettono di applicare nativamente queste linee guida.
-- **Proprietà CSS per la tipografia digitale e la leggibilità**: nel capitolo sulla progettazione del testo (Cap. 13), il libro adotta la nomenclatura **CSS** per definire le proprietà che regolano la leggibilità fisica (*legibility*) a schermo:
+- **Proprietà CSS per la tipografia digitale e la leggibilità**: il libro adotta la nomenclatura **CSS** per definire le proprietà che regolano la leggibilità fisica (*legibility*) a schermo:
   - **Proprietà del font**: `font-style` (`normal`, `italic`, `oblique`), `font-variant` (`normal`, `small-caps`), `font-weight` (`bold`) e `font-size` (corpo del carattere, consigliato non inferiore a 12 pt a video).
   - **Proprietà del testo**: `text-decoration` (sul Web la sottolineatura `underline` va riservata **esclusivamente ai link** per evitare ambiguità), `letter-spacing`, `word-spacing`, `text-align`, `text-indent` e `line-height` (interlinea).
   - **Evoluzione dei font sul Web**: prima di CSS3 i siti potevano usare quasi solo la decina di *screen-font* già preinstallati sui computer degli utenti (come *Verdana*, *Arial* o *Georgia*), limite poi superato in CSS3 con il caricamento diretto dei font dal server (*Web Fonts* tramite `@font-face`).
 ## Ripasso per l'esame
 ![[Pasted image 20261221180404.png]]
+
+---
+# Esercizio guidato in vista dell'esame
+In questa esercitazione ci concentreremo prima sulle domande aperte dell'esame, poiché più lunghe e prolisse da argomentare. Susseguirà solo nella parte sottostante e successiva alla risposta diretta delle domande a crocette.
+![[Pasted image 20261222121919.png]]
+### Domanda n.1
+La domanda numero uno chiede:
+>Che cos'è un prototipo? Illustrare il suo ruolo nella progettazione human-centred
+
+>[!SUCCESS] Risposta
+>Il prototipo è una rappresentazione concreta, parziale o semplificata di un sistema interattivo realizzata prima dell'implementazione finale. Si classifica per **fedeltà** e per **estensione**.
+>Nell'HCD ha il ruolo di: comunicazione, valutazione precoce e iterativa eseguendo test di usabilità quando correggere gli errori ha un costo minimo e permette l'esplorazione di strade alternative.
+### Domanda n.2
