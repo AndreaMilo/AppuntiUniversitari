@@ -167,6 +167,42 @@ Chi sta sopra nella gerarchia prevale riversandosi su chi sta sotto. La gerarchi
 - Lo stile **esterno**: è quello definito in un file `.css` collegato a monte del file HTML tramite `<link rel="stylesheet">`.
 
 ![[Pasted image 20261221180301.png]]
+### Selettori composti e scala completa di specificità
+Oltre ai selettori semplici per singolo tag, classe (`.`) o ID (`#`), i fogli di stile permettono di combinare più criteri e risolvono eventuali conflitti tramite una precisa scala di priorità:
+- **Selettore composto `tag.classe` (senza spazi)**: restringe la regola ai soli elementi di quel tag specifico che possiedono quella classe. Ad esempio, `div.spostamento` seleziona esclusivamente i tag `<div>` con `class="spostamento"`, mentre viene ignorato su `<form class="spostamento">` o `<p class="spostamento">`. *(Attenzione: inserendo uno spazio, come in `div .spostamento`, il significato cambia in selettore discendente, cioè "qualunque elemento con classe `spostamento` contenuto dentro un `<div>`").*
+- **Scala completa di priorità (specificità) in caso di conflitto**: quando più regole CSS puntano allo stesso elemento HTML definendo proprietà contrastanti, prevale il selettore più specifico secondo l'ordine:
+
+$$\text{stile inline} \;>\; \text{ID } (\texttt{\#}) \;>\; \text{classe } (\texttt{.}) \text{ / } \texttt{tag.classe} \;>\; \text{tag } (\texttt{h2, p, div})$$
+
+A parità di specificità prevale sempre **l'ultima regola scritta** in ordine sequenziale nel codice.
+### Proprietà CSS ricorrenti per l'aspetto e il layout
+Per rappresentare visivamente come il browser disegna gli elementi stilizzati, le proprietà CSS più frequenti riguardano bordi, colori e posizionamento:
+- **Bordi (`border` / `border-style`)**:
+  - `border-style` definisce il tratto del contorno: `solid` (linea continua), `dotted` (punteggiata), `dashed` (tratteggiata) o `double` (doppia).
+  - Nella **forma compatta** si specificano in un'unica istruzione spessore, stile e colore, ad esempio `border: 5px solid red;`.
+  - Se non viene dichiarato esplicitamente un `border-color`, il bordo **eredita automaticamente il `color` del testo** dell'elemento: ad esempio, con `h2 { border-style: dotted; color: blue; }` sia la scritta sia il bordo punteggiato dell'`<h2>` risultano blu.
+- **Colori (`color` e `background-color`)**: `color` modifica solo il colore del testo (e di default quello del bordo, se non specificato altrimenti), mentre `background-color` colora lo sfondo dell'intero box.
+- **Posizionamento e spaziature (`position`, `margin`, `padding`)**:
+  - `position: relative; left: 30px; top: 10px;` sposta l'elemento rispetto alla sua posizione normale nella pagina (nell'esempio, verso destra di `30px` e verso il basso di `10px`).
+  - `margin` crea spazio **esterno** al bordo (separando l'elemento dagli altri), mentre `padding` crea spazio **interno** tra il bordo e il contenuto.
+## Comportamento degli elementi nel layout e rendering su browser
+Per interpretare un codice HTML/CSS e disegnarne correttamente la resa grafica su un browser, oltre alle regole di stile occorre considerare come i diversi tag occupano lo spazio nella pagina e come vengono visualizzati gli attributi dei form.
+### Elementi Block vs Inline
+Ogni elemento HTML segue di default una delle due modalità principali di disposizione nel layout:
+- **Elementi Block** (`<h1>`–`<h6>`, `<p>`, `<div>`, `<form>`, `<header>`, `<footer>`, `<ul>`/`<ol>`): iniziano sempre su una **nuova riga** e si estendono per **tutta la larghezza disponibile** della pagina o del contenitore (di conseguenza, un loro eventuale bordo attraversa l'intera larghezza della pagina).
+- **Elementi Inline** (`<label>`, `<input>`, `<span>`, `<a>`, `<img>`): restano **affiancati sulla stessa riga** finché c'è spazio disponibile; per andare a capo è necessario inserire il tag `<br>`.
+### Differenza tra `value` e `placeholder` nei Web Form
+All'interno dei campi di input di un `<form>`, gli attributi `value` e `placeholder` hanno un comportamento visivo e funzionale diverso:
+- **`value` (es. `value="Mario"`)**: inserisce un **testo reale precompilato** (in nero) dentro la casella; se l'utente preme il tasto di invio senza modificare nulla, viene effettivamente inviato il valore `"Mario"`. Sui pulsanti (`type="submit"` o `type="button"`), `value` imposta invece la scritta mostrata sul bottone (es. `value="Registra"`).
+- **`placeholder` (es. `placeholder="nome@dominio.it"`)**: mostra solo un **suggerimento temporaneo** in grigio chiaro che non costituisce un dato compilato e sparisce appena l'utente inizia a digitare.
+
+>[!NOTE] Checklist anti-trappola per gli esercizi di disegno HTML/CSS
+>Prima di disegnare la visualizzazione su browser di un codice HTML/CSS all'esame conviene verificare sempre quattro punti:
+>1. **Prefissi dei selettori in `<style>`**: controllare se davanti al nome c'è il **punto (`.`)** per le classi o il **cancelletto (`#`)** per gli ID (senza prefisso la regola cerca un tag HTML con quel nome, ignorando eventuali classi omonime).
+>2. **Selettori vincolati a un tag specifico**: verificare se il selettore è composto (`div.classe`, `p#id`) e se corrisponde davvero al tag effettivo usato nel `<body>`.
+>3. **Ritorni a capo ed elementi Block/Inline**: contare i `<br>` (uno = a capo, due = riga vuota) e distinguere gli elementi **block** (bordo largo tutta la pagina) da quelli **inline**.
+>4. **Stili inline nel `<body>`**: verificare che sui tag nel `<body>` non siano presenti attributi `style="..."` che sovrascrivano le regole definite in `<head>`.
+
 ## Collegamenti con l'usabilità dal libro (*Facile da usare*)
 Il libro di riferimento del corso (*Facile da usare* di Roberto Polillo, 2010) è antecedente al rilascio ufficiale dello standard HTML5 (2014) e non tratta quindi i singoli tag HTML5, ma collega HTML, CSS e progettazione web a tre aspetti importanti per l'usabilità:
 - **Struttura semantica e accessibilità (W3C/WAI)**: le raccomandazioni del **W3C** (e della sua iniziativa *WAI*, vedi [[10 - Accessibilità]]) rappresentano gli standard di riferimento per le tecnologie del Web. Una pagina web non strutturata in modo ottimale può risultare formalmente accessibile tramite un *lettore di schermo* (*screen reader*), ma faticosa e poco usabile da navigare: per questo in HTML5 sono fondamentali i tag semantici, l'attributo `alt` nelle immagini e il tag `<label>` nei form.
@@ -181,6 +217,7 @@ Il libro di riferimento del corso (*Facile da usare* di Roberto Polillo, 2010) �
 ---
 # Esercizio guidato in vista dell'esame
 In questa esercitazione ci concentreremo prima sulle domande aperte dell'esame, poiché più lunghe e prolisse da argomentare. Susseguirà solo nella parte sottostante e successiva alla risposta diretta delle domande a crocette.
+## Risposte Aperte
 ![[Pasted image 20261222121919.png]]
 ### Domanda n.1
 La domanda numero uno chiede:
@@ -272,9 +309,6 @@ Nella seconda metà del foglio:
 Ne sussegue il disegno con commento dello schema grafico:
 ![[Pasted image 20261222134721.png]]
 ### Domanda n.6
-
-
-## Domande a crocette
 >Disegnare la visualizzazione che si ottiene eseguendo il seguente codice HTML su un browser:
 ```html
 <!DOCTYPE html>
@@ -304,3 +338,245 @@ Ne sussegue il disegno con commento dello schema grafico:
 ```
 
 Ne sussegue la rappresentazione grafica di questo html:
+![[Pasted image 20261222141208.png]]
+## Domande a crocette
+![[Pasted image 20261222141504.png]]
+1. **Secondo lo User-Centred design:**
+    
+    - A. l'utente progetta l'applicazione adatta ai suoi scopi e la fa realizzare
+        
+    - B. il primo passo nel progetto di un'applicazione è conoscere il più possibile le caratteristiche dell'utente
+        
+    - C. è l'utente che deve impegnarsi per conoscere al meglio le funzionalità di un programma
+        
+    - D. Non so
+        
+    - **Risposta: B** — Lo User-Centred Design parte dalla conoscenza approfondita delle caratteristiche dell'utente.
+        
+2. **Le WCAG 2.0 si fondano sui seguenti principi:**
+    
+    - A. Percepibilità, comprensibilità, robustezza e affidabilità
+        
+    - B. Percepibilità, utilizzabilità e comprensibilità
+        
+    - C. Percepibilità, utilizzabilità, comprensibilità e robustezza
+        
+    - D. Non so
+        
+    - **Risposta: C** — I principi WCAG 2.0 (POUR) sono percepibilità, utilizzabilità, comprensibilità e robustezza.
+        
+3. **I test sommativi**
+    
+    - A. sono test più completi dei test formativi e utilizzano un numero maggiore di partecipanti
+        
+    - B. sono test più completi dei test formativi e hanno il vantaggio di utilizzare un numero limitato di partecipanti
+        
+    - C. sono test più completi derivanti dalla somma di più test formativi
+        
+    - D. Non so
+        
+    - **Risposta: A** — I test sommativi sono più completi dei formativi e richiedono un numero maggiore di partecipanti per la validità statistica.
+        
+4. **La legge della somiglianza afferma:**
+    
+    - A. Gli elementi del campo visivo che hanno lo stesso colore tendono ad essere raccolti in unità (a parità di altre condizioni)
+        
+    - B. Gli elementi del campo visivo che sono tra loro vicini tendono ad essere raccolti in unità (a parità di altre condizioni)
+        
+    - C. Gli elementi del campo visivo che sono tra loro simili tendono ad essere raccolti in unità (a parità di altre condizioni)
+        
+    - D. Non so
+        
+    - **Risposta: C** — La legge della somiglianza riguarda elementi tra loro simili (non solo per colore); la B descrive la vicinanza.
+        
+5. **Un prototipo orizzontale:**
+    
+    - A. Fornisce solo alcune funzioni realizzate in dettaglio
+        
+    - B. Fornisce le funzioni del prodotto finale, anche se in versione semplificata o limitata
+        
+    - C. Fornisce tutte le funzioni realizzate in dettaglio
+        
+    - D. Non so
+        
+    - **Risposta: B** — Un prototipo orizzontale offre ampiezza di funzioni in versione semplificata o limitata.
+        
+6. **Il Think aloud:**
+    
+    - A. è un metodo di osservazione diretta che richiede agli utenti di commentare le loro azioni mentre eseguono dei compiti con l'applicazione da valutare
+        
+    - B. consiste nel ricercare in letteratura i requisiti degli utenti
+        
+    - C. è un metodo di osservazione degli utenti che consente misure sulla performance dell'utente
+        
+    - D. Non so
+        
+    - **Risposta: A** — Nel _Think Aloud_ l'utente commenta ad alta voce le proprie azioni durante il test (cosa che può alterare i tempi, quindi non serve a misurare la performance pura).
+![[Pasted image 20261222141534.png]]
+7. **L'usabilità dipende da:**
+    
+    - A. obiettivi, compiti, utente
+        
+    - B. obiettivi, utente, contesto d'uso
+        
+    - C. obiettivi, utente
+        
+    - D. Non so
+        
+    - **Risposta: B** — Secondo l'ISO 9241-11 dipende da obiettivi, utente e contesto d'uso.
+        
+8. **La legge Stanca per assicurare l'accesso degli utenti diversamente abili agli strumenti informatici prevede:**
+    
+    - A. Una verifica tecnica
+        
+    - B. Una verifica soggettiva
+        
+    - C. Una verifica tecnica e una verifica soggettiva
+        
+    - D. Non so
+        
+    - **Risposta: C** — La Legge Stanca prevede sia una verifica tecnica sia una verifica soggettiva.
+         
+9. **Il termine "usabilità universale" è stato coniato [per] indicare:**
+    
+    - A. Un prodotto o servizio universalmente usabile può essere utilizzato da tutti gli utenti, a patto che questi non abbiano particolari esigenze
+        
+    - B. Un prodotto o servizio universalmente usabile può essere utilizzato da specifici utenti, in specifici contesti, per raggiungere specifici obiettivi
+        
+    - C. Un prodotto o servizio universalmente usabile può essere utilizzato facilmente da tutti, senza discriminazioni
+        
+    - D. Non so
+        
+    - **Risposta: C** — L'usabilità universale punta a un utilizzo facile per tutti senza discriminazioni (la B definisce l'usabilità classica).
+        
+10. **Cosa si intende per Etnografia:**
+    
+    - A. è una disciplina ben consolidata nel campo delle ricerche psicologiche per raccogliere dati su cultura, comportamento e usi di comunità di persone.
+        
+    - B. è una disciplina ben consolidata nel campo delle ricerche sociali e antropologiche per raccogliere dati su cultura, comportamento e usi di comunità di persone.
+        
+    - C. è una disciplina sviluppata nel campo della progettazione di sistemi interattivi per raccogliere dati su cultura, comportamento e usi di comunità di persone che utilizzeranno un sistema interattivo.
+        
+    - D. Non so
+        
+    - **Risposta: B** — L'etnografia nasce nelle ricerche sociali e antropologiche, poi adottata in IUM.
+        
+11. **Durante la fase di raccolta dei requisiti, i suggerimenti spontanei degli utenti sono:**
+    
+    - A. Informazioni preziose per una corretta evoluzione del prodotto
+        
+    - B. Informazioni irrilevanti per una corretta evoluzione del prodotto
+        
+    - C. Informazioni poco importanti per una corretta evoluzione del prodotto
+        
+    - D. Non so
+        
+    - **Risposta: A** — I suggerimenti spontanei sono informazioni preziose per scoprire bisogni latenti ed evolvere il prodotto.
+        
+12. **Il modello di interazione di Norman descrive:**
+    
+    - A. il processo di sviluppo di un sistema interattivo
+        
+    - B. l'interazione in termini di obiettivi e azioni dell'utente
+        
+    - C. l'interazione in termini di obiettivi e azioni del sistema
+        
+    - D. Non so
+        
+    - **Risposta: B** — Il modello di Norman descrive l'interazione in termini di obiettivi e azioni dell'utente.
+        
+13. **Gli scenari d'uso sono utili per:**
+    
+    - A. Individuare le necessità degli utenti
+        
+    - B. Immaginare un nuovo sistema ed individuare correttamente i requisiti
+        
+    - C. Descrivere l'interfaccia del sistema che si è realizzato
+        
+    - D. Non so
+        
+    - **Risposta: B** — Gli scenari d'uso servono a immaginare un nuovo sistema e individuarne correttamente i requisiti.
+![[Pasted image 20261222141552.png]]
+14. **L'interfaccia utente:**
+    
+    - A. è il risultato dell'elaborazione dei dati in ingresso
+        
+    - B. consente la comunicazione utente/computer e viceversa
+        
+    - C. consente il collegamento di dispositivi hardware periferici al computer
+        
+    - D. Non so
+        
+    - **Risposta: B** — L'interfaccia utente abilita la comunicazione bidirezionale utente/computer.
+        
+15. **I concetti di accessibilità e usabilità:**
+    
+    - A. Sono diversi tra loro
+        
+    - B. Sono diversi tra loro, ma condividono alcuni aspetti
+        
+    - C. Sono sinonimi
+        
+    - D. Non so
+        
+    - **Risposta: B** — Accessibilità e usabilità sono concetti distinti ma condividono diversi aspetti (come evidenziato anche nei tuoi appunti collegati a Polillo).
+        
+16. **La tecnica del Mago di Oz:**
+    
+    - A. Consiste nel realizzare un prototipo interattivo con cui l'utente interagisce
+        
+    - B. Consiste nel realizzare un prototipo statico in cui uno sviluppatore fornisce il prototipo statico all'utente in base alle azioni che l'utente ha svolto
+        
+    - C. Consiste nel realizzare un prototipo interattivo in cui le risposte sono fornite da parte di uno sviluppatore che opera all'insaputa dell'utente
+        
+    - D. Non so
+        
+    - **Risposta: C** — Nel _Mago di Oz_ un operatore umano simula le risposte del prototipo all'insaputa dell'utente.
+        
+17. **Le tecnologie assistive sono:**
+    
+    - A. Strumenti e soluzioni tecniche, hardware e software, che permettono alla persona diversamente abile, di accedere alle informazioni e ai servizi erogati dai sistemi informatici
+        
+    - B. Strumenti hardware che permettono alla persona diversamente abile di accedere alle informazioni e ai servizi erogati dai sistemi informatici
+        
+    - C. Soluzioni software che permettono alla persona diversamente abile di accedere alle informazioni e ai servizi erogati dai sistemi informatici
+        
+    - D. Non so
+        
+    - **Risposta: A** — Le tecnologie assistive includono soluzioni sia hardware sia software.
+        
+18. **Il tag** `**<head>**`**:**
+    
+    - A. Contiene tutte le risorse e i metadati non visibili nella pagina visualizzata nel browser
+        
+    - B. Contiene tutti i contenuti visualizzati in cima alla pagina
+        
+    - C. Deve essere sempre presente nelle pagine html
+        
+    - D. Non so
+        
+    - **Risposta: A** — Come indicato nei tuoi appunti (_Intestazione del documento_ e _CSS3 e fogli di stile_), `<head>` contiene metadati e risorse (`<meta>`, `<title>`, `<style>`) non visualizzati direttamente nella pagina del browser.
+        
+19. **Nei CSS3, il funzionamento a cascata prevede che:**
+    
+    - A. Stili definiti su file esterni e richiamati nella sezione `<head>` sovrascrivono quelli definiti nella pagina html fuori dalla sezione `<head>`
+        
+    - B. Uno stile esterno (richiamato nella sezione `<head>`) sovrascrive quello inline
+        
+    - C. Uno stile definito inline cioè all'interno del codice html sovrascrive quello esterno (richiamato nella sezione `<head>`)
+        
+    - D. Non so
+        
+    - **Risposta: C** — Come riportato nei tuoi appunti su _CSS3 e fogli di stile_, nella cascata lo stile **inline** ha priorità massima e sovrascrive sia lo stile interno (`<style>` in `<head>`) sia quello esterno (`<link>`).
+        
+20. **Il tag** `**<audio>**`**:**
+    
+    - A. Consente di inserire solo un certo tipo di file audio nel sito riproducendoli in un opportuno audio player e la loro compatibilità dipende dal dispositivo/browser utilizzato
+        
+    - B. Utilizza meccanismi basati sulla tecnologia flash per riprodurre gli audio
+        
+    - C. Consente di inserire qualsiasi file audio nel sito riproducendolo in un opportuno audio player
+        
+    - D. Non so
+        
+    - **Risposta: A** — Come già sintetizzato nei tuoi _Punti tipici che appaiono all'esame_, `<audio>` riproduce nativamente (senza Flash) formati specifici la cui compatibilità dipende da browser e dispositivo.
