@@ -238,4 +238,35 @@ Nella seconda metà del foglio:
 > Riportare la definizione di UX secondo l'ISO 9241 e discutere brevemente su di essa. Successivamente riportare la definizione di usabilità secondo l'ISO 9126 e la definizione di usabilità data da Jackob Nielsen, confrontandole tra loro e discutendo analogie e differenze. Infine, illustrare i motivi per cui oggi c'è maggior enfasi sull'UX che sull'usabilità
 
 >[!SUCCESS] Risposta
->
+> - ISO 9241 UX: l'ISO nel punto 210 dice che Le percezioni e le reazioni di un utente che derivano dall'uso o dall'aspettativa d'uso di un prodotto, sistema o servizio. Si evince quindi che è soggettiva e abbraccia il **prima** (l'aspettativa), il **durante** (interazione) e il **dopo** (ricordo).
+> - ISO 9126: l'ISO sull'usabilità è la capacità di un software di essere compreso, appreso, utilizzato e risultare attraente in condizioni specificate.
+> - Jackob Nielsen sull'usabilità: sono le 5 dimensioni misurabili empiricamente, quindi apprendibilità, efficienza, memorizzabilità, errori, soddisfazione.
+> - Perché oggi prevale l'UX all'usabilità: perché l'usabilità ormai è un requisito dato per scontato (che non dovrebbe essere); la tecnologia è pervasiva nella vita quotidiana e lavorative e la scelta degli utenti dipende sempre più dagli aspetti emotivi, estetici ed edonici lungo l'intero percorso d'uso.
+
+>[!SUCCESS] Analogie e differenze tra usabilità di Nielsen e dell'ISO 9126
+>- Analogie: entrambe includono apprendibilità, facilità operativa e una dimensione di piacevolenza, poiché l'attrattività è soddisfazione
+>- Differenze: ISO 9126 ha un taglio ingegneristico orientato al prodotto software ed esplicita la comprensibilità, Nielsen invece ha un taglio incentrato sull'interazione empirica con l'utente e integra efficienza d'uso, caratteristica separata dalla logica di calcolo dell'ISO 9126, oltre ad includere memorizzabilità e gestione degli errori.
+### Domanda n.5
+>Descrivere le principali caratteristiche del modello di progettazione human-centred (o user-centred) proposto dall’ISO 9241-210 (precedentemente ISO 13407), discutere brevemente la sua importanza, riportare la sua rappresentazione grafica commentandola e descrivere le principali differenze con la progettazione system-centred.
+
+>[!SUCCESS] Principali caratteristiche del modello human-centred ed importanza
+>I sei principi chiavi dell'ex ISO 13407 sono:
+>- Comprensione esplicita di utenti, compiti e contesto d'uso
+>- Coinvolgimento attivo degli utenti lungo l'intero ciclo
+>- Progettazione guidata da valutazioni centrate sull'utente
+>- Processo iterattivo
+>- Attenzione all'intera User Experience
+>- Team multidisciplinare
+>  
+>L'importanza del modello di progettazione human-centred è la riduzione del rischio di rigetto del prodotto, taglia i costi di manutenzione/riprogettazione tardiva, migliora l'efficacia, accessibilità e soddisfazione.
+
+>[!SUCCESS] Differenze con la progettazione system-centred
+>|Aspetto|System-Centred|Human-Centred (ISO 9241-210)|
+|---|---|---|
+|**Focus**|Tecnologia, prestazioni, funzioni.|Utente, bisogni, limiti, contesto.|
+|**Adattamento**|L'utente si adatta al sistema.|Il sistema si adatta all'utente.|
+|**Utenti**|Assenti o solo nel collaudo finale.|Coinvolti in modo continuo.|
+|**Processo**|Lineare / a cascata.|Iterativo e incrementale.|
+|**Team**|Prevalentemente tecnico.|Multidisciplinare.|
+
+Ne sussegue il disegno con commento dello schema grafico:
