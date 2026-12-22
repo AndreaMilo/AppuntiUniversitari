@@ -270,3 +270,4 @@ Nella seconda metà del foglio:
 |**Team**|Prevalentemente tecnico.|Multidisciplinare.|
 
 Ne sussegue il disegno con commento dello schema grafico:
+![[Pasted image 20261222134721.png]]
