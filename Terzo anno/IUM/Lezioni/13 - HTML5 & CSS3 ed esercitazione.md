@@ -271,3 +271,36 @@ Nella seconda metà del foglio:
 
 Ne sussegue il disegno con commento dello schema grafico:
 ![[Pasted image 20261222134721.png]]
+### Domanda n.6
+
+
+## Domande a crocette
+>Disegnare la visualizzazione che si ottiene eseguendo il seguente codice HTML su un browser:
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  title { border-style: solid; }
+  h2 { border-style: dotted; color: blue; }
+  div.spostamento {
+    position: relative;
+    left: 30px;
+    border: 5px solid red;
+  }
+</style>
+</head>
+<body>
+  <h2 class="title">Form HTML</h2>
+  <form action="/action_page.php" class="spostamento">
+    <label for="fname">Nome: </label><br>
+    <input type="text" id="fname" name="fname" value="Mario"><br>
+    <label for="Iname">Cognome:</label><br>
+    <input type="text" id="lname" name="Iname" value="Rossi"><br><br>
+    <input type="submit" value="Registra">
+  </form>
+</body>
+</html>
+```
+
+Ne sussegue la rappresentazione grafica di questo html:
