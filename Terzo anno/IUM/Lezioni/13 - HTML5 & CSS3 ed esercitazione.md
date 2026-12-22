@@ -190,3 +190,38 @@ La domanda numero uno chiede:
 >Il prototipo è una rappresentazione concreta, parziale o semplificata di un sistema interattivo realizzata prima dell'implementazione finale. Si classifica per **fedeltà** e per **estensione**.
 >Nell'HCD ha il ruolo di: comunicazione, valutazione precoce e iterativa eseguendo test di usabilità quando correggere gli errori ha un costo minimo e permette l'esplorazione di strade alternative.
 ### Domanda n.2
+>descrivere le tecniche di raccolta requisiti con vantaggi/svantaggi e criteri di scelta, indicare quali sono riusabili in altre fasi del ciclo di sviluppo e riportare l'applicazione al caso di studio
+
+>[!SUCCESS] Leggenda delle tecniche
+>|Tecnica|Cos'è|Vantaggi|Svantaggi|Quando sceglierla|
+|---|---|---|---|---|
+|**Interviste** _(strutturate, semi-strutturate, libere)_|Colloquio 1-a-1 con utenti o stakeholder.|Alta profondità; flessibilità nel seguire spunti imprevisti; si colgono tono ed espressioni.|Costose in tempo; campione limitato; rischio bias dell'intervistatore.|Nelle fasi esplorative iniziali o con figure chiave (esperti di dominio).|
+|**Focus Group**|Discussione guidata con 6–10 partecipanti.|Fa emergere consenso, conflitti e nuove idee dal confronto; rapido.|Effetto _groupthink_ (voci dominanti); poca profondità sui casi singoli.|Per raccogliere percezioni condivise, opinioni su concept e priorità generali.|
+|**Questionari**|Domande scritte (chiuse/aperte) distribuite su larga scala.|Economici; raggiungono molti utenti; analisi statistica rapida sulle chiuse.|Nessun chiarimento in tempo reale; basso tasso di risposta; scarsa profondità.|Per dati quantitativi su campioni ampi o validazione di ipotesi già note.|
+|**Osservazione diretta** _(sul campo / etnografia)_|Osservazione degli utenti mentre lavorano nel contesto reale.|Mostra ciò che gli utenti _fanno davvero_ e i vincoli ambientali/sociali.|Lunga e costosa; effetto Hawthorne; grande mole di dati da analizzare.|Con compiti complessi, conoscenza tacita o forte dipendenza dal contesto.|
+|**Osservazione indiretta** _(diari, log)_|Raccolta dati asincrona senza presenza continua del ricercatore.|Poco intrusiva; copre lunghi periodi in modo naturale.|I diari dipendono dall'impegno dell'utente; i log mostrano _cosa_ accade ma non _perché_.|Studi longitudinali o utenti distribuiti geograficamente.|
+|**Analisi documentale / Prodotti simili**|Studio di manuali, normative e sistemi concorrenti.|Non impegna gli utenti; rapida; chiarisce vincoli e standard di dominio.|Documenti spesso obsoleti o distanti dalla pratica reale.|Come passo preliminare prima di interviste o osservazioni.|
+
+
+>[!SUCCESS] Uso in altre fasi del ciclo di sviluppo
+>- Osservazione diretta (think aloud) nei test di usabilità per rilevare blocchi reali; SUS per misurare la soddisfazione post-test; interviste/focus group di debriefing per capire il perché degli errori.
+>- Progettazione, focus group e workshop per validare i prototipi
+>- Osservazione indiretta per individuare funzioni poco usate o colli di bottiglia per le versioni successive
+>  
+>Per il caso di studio dipende da come si sono svolte le varie fasi
+### Domanda n.3
+> Spiegare cosa sono le leggi della Gestalt, quando sono state sviluppate e da chi, motivare perché sono importanti per il progetto di interfacce utente. Riportare la Legge di vicinanza e la Legge di chiusura. Disegnare uno schizzo di pagina web che viola le due leggi, spiegando il perché, e disegnare la stessa pagina in cui le due leggi sono rispettate. In alternativa si può disegnare uno schizzo di pagina web che viola una legge e uno che ne viola un’altra, considerando cioè una legge per volta, e poi ridisegnare gli schizzi di pagina web rispettando ogni legge.
+
+>[!SUCCESS] Risposta all'origine e al significato delle Leggi
+>Le leggi della Gestalt sono principi della psicologia percettiva nati in Germania negli anni '20 del Novecento ad opera di Max Wertheimer, Köhler e Koffka. Descrivono come la mente organizzi automaticamente gli stimoli visivi in totalità dotate di senso.
+>La legge esprime che: il tutto è diverso dalla somma delle sue parti
+
+>[!SUCCESS] Perché sono importanti per le interfacce utente
+>Perché riducono il carico cognitivo sfruttando meccanismi percettivi innati per comunicare gerarchia, raggruppamenti e relazioni tra comandi senza appesantire l'interfaccia.
+
+>[!SUCCESS] Legge di vicinanza e chiusura
+>- La legge di vicinanza dice che elementi vicini nello spazio vengono percepiti come parte di uno stesso gruppo.
+>- La legge di chiusura dice che la mente completa contorni interrotti o parziali percependo comunque figure chiuse e unitarie.
+
+
+
