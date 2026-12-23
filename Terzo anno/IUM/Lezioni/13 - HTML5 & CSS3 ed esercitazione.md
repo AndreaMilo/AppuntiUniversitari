@@ -169,7 +169,10 @@ Chi sta sopra nella gerarchia prevale riversandosi su chi sta sotto. La gerarchi
 ![[Pasted image 20261221180301.png]]
 ### Selettori composti e scala completa di specificità
 Oltre ai selettori semplici per singolo tag, classe (`.`) o ID (`#`), i fogli di stile permettono di combinare più criteri e risolvono eventuali conflitti tramite una precisa scala di priorità:
-- **Selettore composto `tag.classe` (senza spazi)**: restringe la regola ai soli elementi di quel tag specifico che possiedono quella classe. Ad esempio, `div.spostamento` seleziona esclusivamente i tag `<div>` con `class="spostamento"`, mentre viene ignorato su `<form class="spostamento">` o `<p class="spostamento">`. *(Attenzione: inserendo uno spazio, come in `div .spostamento`, il significato cambia in selettore discendente, cioè "qualunque elemento con classe `spostamento` contenuto dentro un `<div>`").*
+- **Selettore composto `tag.classe` (senza spazi)**: restringe la regola ai soli elementi di quel tag specifico che possiedono quella classe. Ad esempio, `div.spostamento` seleziona esclusivamente i tag `<div>` con `class="spostamento"`, mentre viene ignorato su `<form class="spostamento">` o `<p class="spostamento">`.
+  >[!WARNING] Attenzione
+  >   Inserendo uno spazio, come in `div .spostamento`, il significato cambia in selettore discendente, cioè "qualunque elemento con classe `spostamento` contenuto dentro un `<div>`")
+  
 - **Scala completa di priorità (specificità) in caso di conflitto**: quando più regole CSS puntano allo stesso elemento HTML definendo proprietà contrastanti, prevale il selettore più specifico secondo l'ordine:
 
 $$\text{stile inline} \;>\; \text{ID } (\texttt{\#}) \;>\; \text{classe } (\texttt{.}) \text{ / } \texttt{tag.classe} \;>\; \text{tag } (\texttt{h2, p, div})$$
@@ -193,7 +196,7 @@ Ogni elemento HTML segue di default una delle due modalità principali di dispos
 - **Elementi Inline** (`<label>`, `<input>`, `<span>`, `<a>`, `<img>`): restano **affiancati sulla stessa riga** finché c'è spazio disponibile; per andare a capo è necessario inserire il tag `<br>`.
 ### Differenza tra `value` e `placeholder` nei Web Form
 All'interno dei campi di input di un `<form>`, gli attributi `value` e `placeholder` hanno un comportamento visivo e funzionale diverso:
-- **`value` (es. `value="Mario"`)**: inserisce un **testo reale precompilato** (in nero) dentro la casella; se l'utente preme il tasto di invio senza modificare nulla, viene effettivamente inviato il valore `"Mario"`. Sui pulsanti (`type="submit"` o `type="button"`), `value` imposta invece la scritta mostrata sul bottone (es. `value="Registra"`).
+- **`value` (es. `value="Mario"`)**: inserisce un **testo reale precompilato** (in nero) dentro la casella; se l'utente preme il tasto di invio senza modificare nulla, viene effettivamente inviato il valore `"Mario"`.
 - **`placeholder` (es. `placeholder="nome@dominio.it"`)**: mostra solo un **suggerimento temporaneo** in grigio chiaro che non costituisce un dato compilato e sparisce appena l'utente inizia a digitare.
 
 >[!NOTE] Checklist anti-trappola per gli esercizi di disegno HTML/CSS
@@ -202,7 +205,6 @@ All'interno dei campi di input di un `<form>`, gli attributi `value` e `placehol
 >2. **Selettori vincolati a un tag specifico**: verificare se il selettore è composto (`div.classe`, `p#id`) e se corrisponde davvero al tag effettivo usato nel `<body>`.
 >3. **Ritorni a capo ed elementi Block/Inline**: contare i `<br>` (uno = a capo, due = riga vuota) e distinguere gli elementi **block** (bordo largo tutta la pagina) da quelli **inline**.
 >4. **Stili inline nel `<body>`**: verificare che sui tag nel `<body>` non siano presenti attributi `style="..."` che sovrascrivano le regole definite in `<head>`.
-
 ## Collegamenti con l'usabilità dal libro (*Facile da usare*)
 Il libro di riferimento del corso (*Facile da usare* di Roberto Polillo, 2010) è antecedente al rilascio ufficiale dello standard HTML5 (2014) e non tratta quindi i singoli tag HTML5, ma collega HTML, CSS e progettazione web a tre aspetti importanti per l'usabilità:
 - **Struttura semantica e accessibilità (W3C/WAI)**: le raccomandazioni del **W3C** (e della sua iniziativa *WAI*, vedi [[10 - Accessibilità]]) rappresentano gli standard di riferimento per le tecnologie del Web. Una pagina web non strutturata in modo ottimale può risultare formalmente accessibile tramite un *lettore di schermo* (*screen reader*), ma faticosa e poco usabile da navigare: per questo in HTML5 sono fondamentali i tag semantici, l'attributo `alt` nelle immagini e il tag `<label>` nei form.
@@ -226,10 +228,6 @@ La domanda numero uno chiede:
 >[!SUCCESS] Risposta
 >Il prototipo è una rappresentazione concreta, parziale o semplificata di un sistema interattivo realizzata prima dell'implementazione finale. Si classifica per **fedeltà** e per **estensione**.
 >Nell'HCD ha il ruolo di: comunicazione, valutazione precoce e iterativa eseguendo test di usabilità quando correggere gli errori ha un costo minimo e permette l'esplorazione di strade alternative.
-
->[!NOTE] Riferimenti nei PDF delle lezioni
->- [[5 - Prototipi.pdf#page=1|5 - Prototipi (p. 1)]]: capitoli *Ma cos'è un prototipo?* e *Perché usiamo i prototipi* (definizione ISO 9241-210 e ruolo nell'HCD); [[5 - Prototipi.pdf#page=2|pp. 2–3]], capitolo *Classificazione dei prototipi* (*Fedeltà* e *Completezza funzionale* orizzontale/verticale) e [[5 - Prototipi.pdf#page=4|p. 4]], *Il processo di prototipazione* / *Paper prototyping*.
->- [[3 - Ingegneria dell'usabilità.pdf#page=3|3 - Ingegneria dell'usabilità (p. 3)]]: *I 3 principi cardine dell'Ingegneria dell'Usabilità* (sviluppo iterativo tramite prototipi) e [[3 - Ingegneria dell'usabilità.pdf#page=11|p. 11]], *Il ciclo di progettazione centrata sull'uomo (ISO 9241-210)* (fase *3. Produrre soluzioni di progetto*).
 ### Domanda n.2
 >descrivere le tecniche di raccolta requisiti con vantaggi/svantaggi e criteri di scelta, indicare quali sono riusabili in altre fasi del ciclo di sviluppo e riportare l'applicazione al caso di studio
 
@@ -250,10 +248,6 @@ La domanda numero uno chiede:
 >- Osservazione indiretta per individuare funzioni poco usate o colli di bottiglia per le versioni successive
 >  
 >Per il caso di studio dipende da come si sono svolte le varie fasi
-
->[!NOTE] Riferimenti nei PDF delle lezioni
->- [[4 - Requisiti e tecniche per Raccolta dati.pdf#page=3|4 - Requisiti e tecniche per Raccolta dati (p. 3)]]: cap. *2. Cosa sono i dati e perché si raccolgono* (uso delle tecniche sia in scoperta dei requisiti sia in valutazione); [[4 - Requisiti e tecniche per Raccolta dati.pdf#page=8|pp. 8–11]] cap. *6. Le Interviste* (incl. *Focus Group* a [[4 - Requisiti e tecniche per Raccolta dati.pdf#page=9|p. 9]]); [[4 - Requisiti e tecniche per Raccolta dati.pdf#page=11|pp. 11–14]] cap. *7. I Questionari*; [[4 - Requisiti e tecniche per Raccolta dati.pdf#page=14|pp. 14–17]] cap. *8. L'Osservazione* (diretta/indiretta, sul campo/in laboratorio); [[4 - Requisiti e tecniche per Raccolta dati.pdf#page=18|pp. 18–20]] cap. *10. Altre Fonti di Requisiti, Analisi della Concorrenza e Sintesi Finale* (con la *Tabella riepilogativa delle 6 Tecniche per la Raccolta dei Requisiti* a [[4 - Requisiti e tecniche per Raccolta dati.pdf#page=19|pp. 19–20]]).
->- **Riuso nelle fasi di valutazione**: [[9 - Metodi di valutazione dell'usabilità.pdf#page=1|9 - Metodi di valutazione dell'usabilità (p. 1 e p. 3)]], cap. *Metodi user-based* (*Osservazione* e *Survey*); [[12 - Valutare l'usabilità.pdf#page=3|12 - Valutare l'usabilità (p. 3)]], cap. *Thinking aloud*, [[12 - Valutare l'usabilità.pdf#page=8|p. 8]] *Misure per la valutazione dell'usabilità* e [[12 - Valutare l'usabilità.pdf#page=12|pp. 12–13]] *Intervista o focus group finale* e *Inchieste (Survey)*.
 ### Domanda n.3
 > Spiegare cosa sono le leggi della Gestalt, quando sono state sviluppate e da chi, motivare perché sono importanti per il progetto di interfacce utente. Riportare la Legge di vicinanza e la Legge di chiusura. Disegnare uno schizzo di pagina web che viola le due leggi, spiegando il perché, e disegnare la stessa pagina in cui le due leggi sono rispettate. In alternativa si può disegnare uno schizzo di pagina web che viola una legge e uno che ne viola un’altra, considerando cioè una legge per volta, e poi ridisegnare gli schizzi di pagina web rispettando ogni legge.
 
@@ -279,10 +273,6 @@ Nella seconda metà del foglio:
 - _Rispetto vicinanza:_ ogni etichetta è adiacente al proprio input, con ampio spazio bianco tra coppie distinte.
 
 - _Rispetto chiusura:_ i due contenitori hanno bordi/allineamenti coerenti (o anche solo angoli accennati) che la mente chiude immediatamente in due unità visive distinte.
-
->[!NOTE] Riferimenti nei PDF delle lezioni
->- [[7 - Interaction Design.pdf#page=3|7 - Interaction Design (pp. 3–4)]]: capitoli *La grafica per l'utilità* / *La grafica per l'usabilità* (riduzione del carico cognitivo) e *Leggi della Gestalt* / *Leggi della Gestalt o dell'organizzazione figurale* (Max Wertheimer, 1923, e principio globale della percezione).
->- [[7 - Interaction Design.pdf#page=4|7 - Interaction Design (pp. 4–5)]]: sottocapitolo *Legge della vicinanza*; [[7 - Interaction Design.pdf#page=5|pp. 5–6]]: sottocapitolo *Legge della chiusura*; [[7 - Interaction Design.pdf#page=8|pp. 8–9]]: capitolo *Elementi irregolari nella forma e nella distribuzione spaziale* (confronto schermata *Senza Gestalt* vs *Con Gestalt*).
 ### Domanda n.4
 > Riportare la definizione di UX secondo l'ISO 9241 e discutere brevemente su di essa. Successivamente riportare la definizione di usabilità secondo l'ISO 9126 e la definizione di usabilità data da Jackob Nielsen, confrontandole tra loro e discutendo analogie e differenze. Infine, illustrare i motivi per cui oggi c'è maggior enfasi sull'UX che sull'usabilità
 
@@ -295,10 +285,6 @@ Nella seconda metà del foglio:
 >[!SUCCESS] Analogie e differenze tra usabilità di Nielsen e dell'ISO 9126
 >- Analogie: entrambe includono apprendibilità, facilità operativa e una dimensione di piacevolenza, poiché l'attrattività è soddisfazione
 >- Differenze: ISO 9126 ha un taglio ingegneristico orientato al prodotto software ed esplicita la comprensibilità, Nielsen invece ha un taglio incentrato sull'interazione empirica con l'utente e integra efficienza d'uso, caratteristica separata dalla logica di calcolo dell'ISO 9126, oltre ad includere memorizzabilità e gestione degli errori.
-
->[!NOTE] Riferimenti nei PDF delle lezioni
->- [[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=9|1-2 - Sistemi interattivi, Usabilità e UX (pp. 9–11)]]: capitolo *Usabilità e User Experience (Modulo 2)* — sottocapitoli *Accettabilità di un sistema software* (le 5 componenti di Jakob Nielsen, [[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=9|p. 9]]), *ISO 9126-1* ([[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=10|p. 10]]) e riquadro *DOMANDA DELLA PROVA SCRITTA: Confronto tra definizioni di Usabilità (Nielsen, ISO 9126 e ISO 9241)* ([[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=11|p. 11]]).
->- [[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=14|1-2 - Sistemi interattivi, Usabilità e UX (pp. 14–16)]]: capitoli *User Experience (UX) e User Experience Design (UXD)*, *Aspetti fondamentali e Modelli della UX* (modello pragmatico/edonico di Hassenzahl e *Technology as Experience*) e *Obiettivi di Usabilità vs Obiettivi della User Experience* (oltre a [[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=7|p. 7]], *Cultura della semplicità*).
 ### Domanda n.5
 >Descrivere le principali caratteristiche del modello di progettazione human-centred (o user-centred) proposto dall’ISO 9241-210 (precedentemente ISO 13407), discutere brevemente la sua importanza, riportare la sua rappresentazione grafica commentandola e descrivere le principali differenze con la progettazione system-centred.
 
@@ -324,10 +310,6 @@ Nella seconda metà del foglio:
 
 Ne sussegue il disegno con commento dello schema grafico:
 ![[Pasted image 20261222134721.png]]
-
->[!NOTE] Riferimenti nei PDF delle lezioni
->- [[3 - Ingegneria dell'usabilità.pdf#page=9|3 - Ingegneria dell'usabilità (pp. 9–11)]]: capitoli *Lo Standard ISO 9241-210: Human-Centred Design (HCD)* (definizione formale, multidisciplinarità e benefici) e *Il ciclo di progettazione centrata sull'uomo (ISO 9241-210)* (*Le 4 fasi cicliche* e *Gestione del feedback* tra le fasi).
->- **Confronto con System-Centred e approccio lineare**: [[3 - Ingegneria dell'usabilità.pdf#page=1|3 - Ingegneria dell'usabilità (pp. 1–2)]], capitoli *Progettare vs realizzare* e *Livelli di maturità della progettazione e il "Prodotto Invisibile"*, e [[3 - Ingegneria dell'usabilità.pdf#page=3|pp. 3–6]], *I modelli di sviluppo: dal modello "a Cascata" a quello "Iterativo"* (per i costi di modifica tardiva vedi anche [[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=13|1-2 - Sistemi interattivi, Usabilità e UX (pp. 13–14)]], *I benefici del progettare per l'usabilità*).
 ### Domanda n.6
 >Disegnare la visualizzazione che si ottiene eseguendo il seguente codice HTML su un browser:
 ```html
@@ -359,9 +341,6 @@ Ne sussegue il disegno con commento dello schema grafico:
 
 Ne sussegue la rappresentazione grafica di questo html:
 ![[Pasted image 20261222141208.png]]
-
->[!NOTE] Riferimenti nella lezione (Lezione 13 — non ancora esportata in `PDF/`)
->- Argomento trattato nei capitoli di questa stessa lezione: [[#CSS3 e fogli di stile]], [[#Selettori composti e scala completa di specificità]], [[#Proprietà CSS ricorrenti per l'aspetto e il layout]] e [[#Comportamento degli elementi nel layout e rendering su browser]] ([[#Elementi Block vs Inline]] e [[#Differenza tra value e placeholder nei Web Form]]).
 ## Domande a crocette
 ![[Pasted image 20261222141504.png]]
 1. **Secondo lo User-Centred design:**
@@ -375,6 +354,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: B** — Lo User-Centred Design parte dalla conoscenza approfondita delle caratteristiche dell'utente.
+    - **Riferimento PDF**: [[3 - Ingegneria dell'usabilità.pdf#page=1|3 - Ingegneria dell'usabilità (p. 1)]], cap. *Progettare vs realizzare* (*L'approccio tradizionale contro il nuovo approccio*, *1. Analisi dell'utente*) e [[3 - Ingegneria dell'usabilità.pdf#page=10|pp. 10–11]], cap. *Il ciclo di progettazione centrata sull'uomo (ISO 9241-210)* (fase *1. Comprendere e specificare il contesto d'uso*).
         
 2. **Le WCAG 2.0 si fondano sui seguenti principi:**
     
@@ -387,6 +367,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: C** — I principi WCAG 2.0 (POUR) sono percepibilità, utilizzabilità, comprensibilità e robustezza.
+    - **Riferimento PDF**: [[10 - Accessibilità.pdf#page=4|10 - Accessibilità (p. 4)]], cap. *I 4 principi per costruire bene secondo le WCAG* e sottocap. *Struttura, livelli ed evoluzione delle WCAG*.
         
 3. **I test sommativi**
     
@@ -399,6 +380,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: A** — I test sommativi sono più completi dei formativi e richiedono un numero maggiore di partecipanti per la validità statistica.
+    - **Riferimento PDF**: [[12 - Valutare l'usabilità.pdf#page=10|12 - Valutare l'usabilità (p. 10)]], cap. *Preparazione dei materiali e dell'ambiente di prova* → sottocap. *Test formativi e test sommativi*.
         
 4. **La legge della somiglianza afferma:**
     
@@ -411,6 +393,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: C** — La legge della somiglianza riguarda elementi tra loro simili (non solo per colore); la B descrive la vicinanza.
+    - **Riferimento PDF**: [[7 - Interaction Design.pdf#page=5|7 - Interaction Design (p. 5)]], cap. *Leggi della Gestalt* → sottocap. *Legge della somiglianza*.
         
 5. **Un prototipo orizzontale:**
     
@@ -423,6 +406,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: B** — Un prototipo orizzontale offre ampiezza di funzioni in versione semplificata o limitata.
+    - **Riferimento PDF**: [[5 - Prototipi.pdf#page=3|5 - Prototipi (p. 3)]], cap. *Classificazione dei prototipi* → sottocap. *Completezza funzionale* (*Prototipo orizzontale*).
         
 6. **Il Think aloud:**
     
@@ -435,6 +419,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: A** — Nel _Think Aloud_ l'utente commenta ad alta voce le proprie azioni durante il test (cosa che può alterare i tempi, quindi non serve a misurare la performance pura).
+    - **Riferimento PDF**: [[9 - Metodi di valutazione dell'usabilità.pdf#page=3|9 - Metodi di valutazione dell'usabilità (p. 3)]], cap. *Metodi user-based* → *Osservazione* (*Thinking aloud*) e [[12 - Valutare l'usabilità.pdf#page=3|12 - Valutare l'usabilità (p. 3)]], cap. *Logistica e modalità di svolgimento* → *Thinking aloud*.
 ![[Pasted image 20261222141534.png]]
 7. **L'usabilità dipende da:**
     
@@ -447,6 +432,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: B** — Secondo l'ISO 9241-11 dipende da obiettivi, utente e contesto d'uso.
+    - **Riferimento PDF**: [[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=9|1-2 - Sistemi interattivi, Usabilità e UX (p. 9)]], cap. *Usabilità e User Experience (Modulo 2)* (*Definizione di usabilità secondo ISO 9241-11*) e [[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=11|pp. 11–12]], sottocap. *Le tre dimensioni dell'usabilità (Concetto relativo)* (vedi anche [[10 - Accessibilità.pdf#page=1|10 - Accessibilità (p. 1)]]).
         
 8. **La legge Stanca per assicurare l'accesso degli utenti diversamente abili agli strumenti informatici prevede:**
     
@@ -459,6 +445,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: C** — La Legge Stanca prevede sia una verifica tecnica sia una verifica soggettiva.
+    - **Riferimento PDF**: [[10 - Accessibilità.pdf#page=3|10 - Accessibilità (p. 3)]], sottocap. *Tappe storiche* (*Legge Stanca*) e [[10 - Accessibilità.pdf#page=5|p. 5]], cap. *Validazione dell'accessibilità* (*Accessibilità teorica* + *Accessibilità reale*).
          
 9. **Il termine "usabilità universale" è stato coniato [per] indicare:**
     
@@ -471,6 +458,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: C** — L'usabilità universale punta a un utilizzo facile per tutti senza discriminazioni (la B definisce l'usabilità classica).
+    - **Riferimento PDF**: [[10 - Accessibilità.pdf#page=1|10 - Accessibilità (p. 1)]], riquadro *Usabilità universale*.
         
 10. **Cosa si intende per Etnografia:**
     
@@ -483,6 +471,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: B** — L'etnografia nasce nelle ricerche sociali e antropologiche, poi adottata in IUM.
+    - **Riferimento PDF**: [[4 - Requisiti e tecniche per Raccolta dati.pdf#page=14|4 - Requisiti e tecniche per Raccolta dati (pp. 14–16)]], cap. *8. L'Osservazione* (*Osservazione sul Campo* e *Il Grado di Partecipazione dell'Osservatore* / *Osservatore partecipante*, oltre a [[4 - Requisiti e tecniche per Raccolta dati.pdf#page=10|p. 10]], *Culture diverse*) e [[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=8|1-2 - Sistemi interattivi, Usabilità e UX (p. 8)]], *Interdisciplinarietà della HCI* (contributo di sociologia e antropologia).
         
 11. **Durante la fase di raccolta dei requisiti, i suggerimenti spontanei degli utenti sono:**
     
@@ -495,6 +484,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: A** — I suggerimenti spontanei sono informazioni preziose per scoprire bisogni latenti ed evolvere il prodotto.
+    - **Riferimento PDF**: [[4 - Requisiti e tecniche per Raccolta dati.pdf#page=18|4 - Requisiti e tecniche per Raccolta dati (p. 18 e p. 20)]], cap. *10. Altre Fonti di Requisiti, Analisi della Concorrenza e Sintesi Finale* → sottocap. *1. Suggerimenti spontanei degli utenti* e *Tabella riepilogativa delle 6 Tecniche*.
         
 12. **Il modello di interazione di Norman descrive:**
     
@@ -507,6 +497,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: B** — Il modello di Norman descrive l'interazione in termini di obiettivi e azioni dell'utente.
+    - **Riferimento PDF**: [[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=17|1-2 - Sistemi interattivi, Usabilità e UX (pp. 17–18)]], cap. *Il Modello di Interazione di Donald Norman* (*I 7 stadi dell'azione di Norman* e *I Due Golfi di Norman*).
         
 13. **Gli scenari d'uso sono utili per:**
     
@@ -519,6 +510,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: B** — Gli scenari d'uso servono a immaginare un nuovo sistema e individuarne correttamente i requisiti.
+    - **Riferimento PDF**: [[11 - Figma.pdf#page=1|11 - Figma (p. 1 e p. 9)]], *Parte 1 - Dalla raccolta dei dati alla specifica dei requisiti* → cap. *Scenari d'uso e Personae: rendere concreto il contesto d'uso* e cap. *Integrazione degli strumenti e Documento dei requisiti*.
 ![[Pasted image 20261222141552.png]]
 14. **L'interfaccia utente:**
     
@@ -531,6 +523,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: B** — L'interfaccia utente abilita la comunicazione bidirezionale utente/computer.
+    - **Riferimento PDF**: [[1-2 - Sistemi interattivi, Usabilità e UX.pdf#page=2|1-2 - Sistemi interattivi, Usabilità e UX (pp. 2–3)]], cap. *Interfaccia d'uso* (*Definizione di interfaccia d'uso*) e cap. *Dialogo utente-sistema*.
         
 15. **I concetti di accessibilità e usabilità:**
     
@@ -543,6 +536,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: B** — Accessibilità e usabilità sono concetti distinti ma condividono diversi aspetti (come evidenziato anche nei tuoi appunti collegati a Polillo).
+    - **Riferimento PDF**: [[10 - Accessibilità.pdf#page=2|10 - Accessibilità (p. 2)]], cap. *Accessibilità vs usabilità*.
         
 16. **La tecnica del Mago di Oz:**
     
@@ -555,6 +549,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: C** — Nel _Mago di Oz_ un operatore umano simula le risposte del prototipo all'insaputa dell'utente.
+    - **Riferimento PDF**: [[5 - Prototipi.pdf#page=7|5 - Prototipi (pp. 7–8)]], cap. *Altre tecniche di prototipazione iniziale* → sottocap. *Mago di Oz (Wizard of Oz)*.
         
 17. **Le tecnologie assistive sono:**
     
@@ -567,6 +562,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: A** — Le tecnologie assistive includono soluzioni sia hardware sia software.
+    - **Riferimento PDF**: [[10 - Accessibilità.pdf#page=3|10 - Accessibilità (p. 3)]], cap. *Le tecnologie assistive*.
         
 18. **Il tag** `**<head>**`**:**
     
@@ -579,6 +575,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: A** — Come indicato nei tuoi appunti (_Intestazione del documento_ e _CSS3 e fogli di stile_), `<head>` contiene metadati e risorse (`<meta>`, `<title>`, `<style>`) non visualizzati direttamente nella pagina del browser.
+    - **Riferimento lezione**: questa stessa Lezione 13 (non ancora esportata in `PDF/`), sottocap. [[#Intestazione del documento]] (in *Struttura semantica della pagina HTML5*) e cap. [[#CSS3 e fogli di stile]].
         
 19. **Nei CSS3, il funzionamento a cascata prevede che:**
     
@@ -591,6 +588,7 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: C** — Come riportato nei tuoi appunti su _CSS3 e fogli di stile_, nella cascata lo stile **inline** ha priorità massima e sovrascrive sia lo stile interno (`<style>` in `<head>`) sia quello esterno (`<link>`).
+    - **Riferimento lezione**: questa stessa Lezione 13 (non ancora esportata in `PDF/`), cap. [[#Punti tipici che appaiono all'esame]], cap. [[#CSS3 e fogli di stile]] e sottocap. [[#Selettori composti e scala completa di specificità]].
         
 20. **Il tag** `**<audio>**`**:**
     
@@ -603,3 +601,4 @@ Ne sussegue la rappresentazione grafica di questo html:
     - D. Non so
         
     - **Risposta: A** — Come già sintetizzato nei tuoi _Punti tipici che appaiono all'esame_, `<audio>` riproduce nativamente (senza Flash) formati specifici la cui compatibilità dipende da browser e dispositivo.
+    - **Riferimento lezione**: questa stessa Lezione 13 (non ancora esportata in `PDF/`), cap. [[#Punti tipici che appaiono all'esame]], cap. [[#Evoluzione e vantaggi di HTML5]] e sottocap. [[#Contenuti multimediali]].
